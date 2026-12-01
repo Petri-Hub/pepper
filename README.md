@@ -115,10 +115,10 @@ Markdown   0 hrs 6 mins    ███▒░░░░░░░░░░░░░�
 <!--START_SECTION:mint-->
 
 ```rust
-Total Time: 0 hrs 6 mins
+Total Time: 0 hrs 3 mins
 
-Unknown    0 hrs 3 mins    ████████████▓░░░░░░░░░░░░   50.30 %
-Markdown   0 hrs 3 mins    ████████████▒░░░░░░░░░░░░   49.70 %
+Markdown   0 hrs 3 mins    ██████████████████████▓░░   90.27 %
+Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░░░░░░░░░   09.73 %
 Python     0 hrs 0 mins    ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 %
 ```
 
