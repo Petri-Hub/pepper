@@ -101,11 +101,11 @@ Each agent reports to a separate Wakapi user in the lab. These cards show Wakapi
 <!--START_SECTION:pepper-->
 
 ```rust
-Total Time: 0 hrs 44 mins
+Total Time: 0 hrs 42 mins
 
-Unknown    0 hrs 27 mins   ███████████████▒░░░░░░░░░   61.29 %
-Python     0 hrs 11 mins   ██████▒░░░░░░░░░░░░░░░░░░   24.73 %
-Markdown   0 hrs 6 mins    ███▒░░░░░░░░░░░░░░░░░░░░░   13.97 %
+Unknown    0 hrs 25 mins   ███████████████▒░░░░░░░░░   61.33 %
+Python     0 hrs 13 mins   ███████▓░░░░░░░░░░░░░░░░░   30.28 %
+Markdown   0 hrs 3 mins    ██░░░░░░░░░░░░░░░░░░░░░░░   08.38 %
 ```
 
 <!--END_SECTION:pepper-->
