@@ -241,6 +241,10 @@ Unknown   0 hrs 2 mins    ██████████████████
 - ✅ Planning skill that attaches a Markdown file in chat.
 - ✅ Evaluated public Creator Store listing management through MCP.
 
+#### To do
+
+- [ ] Pairing with remote Roblox Studio instances.
+
 ## References
 
 - [Hermes Agent](https://hermes-agent.nousresearch.com/docs/): the documentation for the framework every profile runs on
