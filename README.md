@@ -119,7 +119,6 @@ Total Time: 0 hrs 3 mins
 
 Markdown   0 hrs 3 mins    ██████████████████████▓░░   90.27 %
 Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░░░░░░░░░   09.73 %
-Python     0 hrs 0 mins    ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 %
 ```
 
 <!--END_SECTION:mint-->
