@@ -128,9 +128,9 @@ Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░�
 <!--START_SECTION:lemon-->
 
 ```rust
-Total Time: 0 hrs 2 mins
+Total Time: 0 hrs 0 mins
 
-Unknown   0 hrs 2 mins    █████████████████████████   100.00 %
+No activity tracked
 ```
 
 <!--END_SECTION:lemon-->
