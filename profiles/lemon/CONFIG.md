@@ -325,7 +325,7 @@ sessions:
 
 Langfuse records Lemon's turns, model calls and tool use in the shared Hermes project under the `lemon` environment, so the agents can be filtered apart. The lab enables full capture, including prompts, replies and tool payloads.
 
-Lemon Pairing registers the `/pair` command — which asks the lab relay for a single-use pairing code and replies with the companion's loopback URL — and a `pre_tool_call` hook that overwrites `_bridge` on every `mcp__studio__*` call from Hermes' session context so the model cannot route calls to another thread's Studio. It is installed directly from the repository subdirectory (`hermes plugins install Petri-Hub/lemon-pairing/apps/plugin --enable`) and updated with `hermes plugins update lemon-pairing --yes`.
+Lemon Pairing registers the `/pair` command — which asks the lab relay for a single-use pairing code and replies with the companion's loopback URL — and a `pre_tool_call` hook that overwrites `_bridge` on every `mcp__studio__*` call from Hermes' session context so the model cannot route calls to another thread's Studio. It is installed directly from the repository subdirectory (`hermes -p lemon plugins install Petri-Hub/lemon-pairing/apps/plugin --enable --yes-deps`) and updated non-interactively with `--force` added to the same command.
 
 | Plugin | What it gives the agent | Link |
 |---|---|---|

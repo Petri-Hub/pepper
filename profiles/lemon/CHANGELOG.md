@@ -10,7 +10,7 @@ Newest first. Each entry is the ask in plain words, and what it became.
 - Added the `lemon-pairing` plugin (`Petri-Hub/lemon-pairing/apps/plugin`), which registers `/pair` to mint one-time pairing codes and stamps `_bridge` from Hermes' session context onto every `mcp__studio__*` call.
 - Added `LEMON_PAIRING_RELAY_URL` and `LEMON_PAIRING_RELAY_TOKEN` placeholders to `.env.example`, and marked remote Roblox Studio pairing complete on the root README roadmap.
 
-Not applied to the live agent yet: install `Petri-Hub/lemon-pairing/apps/plugin`, set `LEMON_PAIRING_RELAY_URL` and `LEMON_PAIRING_RELAY_TOKEN` in Lemon's live `.env`, update his live `config.yaml`, and verify `/pair` and a Studio tool call end to end. `SOUL.md` and the `onboarding`/`test` skills remain unchanged until the first live playtest succeeds.
+Applied to the live profile on 2026-12-09 after backing up `.env` and `config.yaml`: replaced the earlier experimental `studio-test/pipe.py` entry with `http://lemon-pairing:8080/mcp`, copied `LEMON_PAIRING_RELAY_TOKEN` blind from the relay's `.env` alongside `LEMON_PAIRING_RELAY_URL`, and installed `Petri-Hub/lemon-pairing/apps/plugin` (the gateway hot-reloaded `gateway_commands` and `hooks` without a container restart). Verified live: `hermes -p lemon mcp test studio` connected and discovered `list_connections`, `/pair` minted a one-time code from the relay under Lemon's multiplexed profile secret scope, and the `pre_tool_call` hook blocked unstamped calls and overwrote a forged `_bridge`. `SOUL.md` and the `onboarding`/`test` skills remain unchanged until a real Roblox Studio companion pairs end to end.
 
 ### 2026-11-10 · Architecture skills and a feature-based template
 
