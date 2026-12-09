@@ -10,7 +10,7 @@ Added `mcp_servers.gemini-notebook-mcp` using [`jacob-bd/gemini-notebook-mcp-cli
 
 Instead of pinning `NOTEBOOKLM_HL` in the environment, `SOUL.md` tells Mint to default NotebookLM audio overviews and studio materials to Brazilian Portuguese (`pt-BR`) while still honoring English or another language when she asks. `SOUL.md` also lists NotebookLM under Integrations, explains that audio generation is asynchronous and arrives in chat rather than on the Home Assistant voice satellite, requires her confirmation before deleting or sharing a notebook, and asks Mint to surface expired cookie sessions plainly.
 
-The live configuration, `SOUL.md` sync and Bárbara's `nlm login --manual` cookie bootstrap have not been applied yet; Mint will be authenticated once she is available.
+The configuration and `SOUL.md` are applied live on the running agent, with the MCP server answering `server_info` as `not_configured`, which is the intended state until Bárbara is available. Her plain-profile directory is already created, so the only step left is one `nlm login` from a desktop session and copying the saved profile into `/opt/data/profiles/mint/notebooklm-mcp-cli`.
 
 ### 2026-11-20 · Onyx for Mint's voice
 

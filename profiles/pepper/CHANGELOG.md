@@ -10,7 +10,7 @@ Added `mcp_servers.gemini-notebook-mcp` using [`jacob-bd/gemini-notebook-mcp-cli
 
 `NOTEBOOKLM_MCP_CLI_PATH` is set to `/opt/data/notebooklm-mcp-cli` so plain-file credentials persist on the container's `/opt/data` volume across rebuilds instead of living in `/root`. `NOTEBOOKLM_COOKIES` is left unset and `.env.example` did not change, so `nlm login` and automatic cookie rotation work normally. `SOUL.md` now treats NotebookLM contents as private to Petri and requires confirmation before deleting or sharing a notebook.
 
-The live configuration, `nlm login --manual` cookie bootstrap and `SOUL.md` sync have not been applied or verified on the running agent yet; this PR awaits confirmation before touching the lab container.
+It is applied live on the running agent: `mcp_servers.gemini-notebook-mcp` is in Pepper's live `config.yaml`, the NotebookLM lines are in the live `SOUL.md`, and `hermes mcp test gemini-notebook-mcp` lists all 55 tools. Petri signed in once from his desktop with `nlm login`; the saved profile and the isolated Firefox cookie store were copied into `/opt/data/notebooklm-mcp-cli`, and the live server then answered `server_info` with `auth_status: configured` and listed his notebooks.
 
 ### 2026-11-10 · Verify Modal file delivery
 
