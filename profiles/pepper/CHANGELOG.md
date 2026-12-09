@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-09 · NotebookLM over MCP
+
+> *"Let's wire NotebookLM into Pepper using the one Teacher used, so we can run scheduled jobs over specific tech subjects."*
+
+Added `mcp_servers.gemini-notebook-mcp` using [`jacob-bd/gemini-notebook-mcp-cli`](https://github.com/jacob-bd/gemini-notebook-mcp-cli) (`uvx --from notebooklm-mcp-cli notebooklm-mcp`), the same package behind Teacher in `demiurge`. It uses cookie-based `nlm login` authentication rather than a long-lived Google Android master token, trading a manual cookie refresh every few weeks for a much smaller blast radius on Petri's Google account.
+
+`NOTEBOOKLM_MCP_CLI_PATH` is set to `/opt/data/notebooklm-mcp-cli` so plain-file credentials persist on the container's `/opt/data` volume across rebuilds instead of living in `/root`. `NOTEBOOKLM_COOKIES` is left unset and `.env.example` did not change, so `nlm login` and automatic cookie rotation work normally. `SOUL.md` now treats NotebookLM contents as private to Petri and requires confirmation before deleting or sharing a notebook.
+
+It is applied live on the running agent: `mcp_servers.gemini-notebook-mcp` is in Pepper's live `config.yaml`, the NotebookLM lines are in the live `SOUL.md`, and `hermes mcp test gemini-notebook-mcp` lists all 55 tools. Petri signed in once from his desktop with `nlm login`; the saved profile and the isolated Firefox cookie store were copied into `/opt/data/notebooklm-mcp-cli`, and the live server then answered `server_info` with `auth_status: configured` and listed his notebooks.
+
 ### 2026-11-10 · Verify Modal file delivery
 
 > *"This is done: Recheck Modal sandbox file delivery to chat after the upgrade."*
