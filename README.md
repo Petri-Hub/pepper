@@ -193,7 +193,7 @@ No activity tracked
 - ✅ Home Assistant plugin for the smart devices at home
 - ✅ API server for the Hermes Voice integration in Home Assistant
 - ✅ An Android phone running Ava as his first voice satellite, with Home Assistant in the lab and OpenAI for speech
-- ✅ Gemini Notebook over MCP for study notebooks and audio overviews (Bárbara's sign-in still pending)
+- ✅ Gemini Notebook over MCP for study notebooks and audio overviews, authorized with Bárbara's own account
 
 ### 🍋 Lemon
 
