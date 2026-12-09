@@ -193,6 +193,7 @@ No activity tracked
 - ✅ Home Assistant plugin for the smart devices at home
 - ✅ API server for the Hermes Voice integration in Home Assistant
 - ✅ An Android phone running Ava as his first voice satellite, with Home Assistant in the lab and OpenAI for speech
+- ✅ Gemini Notebook over MCP for study notebooks and audio overviews
 
 ### 🍋 Lemon
 
@@ -267,7 +268,7 @@ No activity tracked
 - [Canva MCP](https://www.canva.dev/docs/mcp/): the hosted server Pepper reaches Canva through
 - [Miro MCP](https://developers.miro.com/docs/connecting-to-miro-mcp): the hosted server Pepper reaches Miro through
 - [FAM MCP](https://pypi.org/project/fam-mcp/): the read-only server Pepper reaches the university portal through
-- [Gemini Notebook MCP](https://github.com/jacob-bd/gemini-notebook-mcp-cli): the MCP server Pepper reaches NotebookLM notebooks and studio artifacts through
+- [Gemini Notebook MCP](https://github.com/jacob-bd/gemini-notebook-mcp-cli): the MCP server Pepper and Mint reach NotebookLM notebooks and studio artifacts through
 - [MCP in Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp): how Pepper's MCP servers are configured and authorized
 - [Modal](https://modal.com/docs): the cloud sandbox Hermes sends her terminal commands to
 - [Docker](https://docs.docker.com/): what runs Pepper's container in the lab

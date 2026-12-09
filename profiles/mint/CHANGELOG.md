@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-09 · NotebookLM over MCP
+
+> *"Connect Mint to NotebookLM too so Bárbara can have podcasts made for her studies, defaulting to Portuguese in the prompt without locking her out of English."*
+
+Added `mcp_servers.gemini-notebook-mcp` using [`jacob-bd/gemini-notebook-mcp-cli`](https://github.com/jacob-bd/gemini-notebook-mcp-cli) (`uvx --from notebooklm-mcp-cli notebooklm-mcp`), matching Pepper. `NOTEBOOKLM_MCP_CLI_PATH` is set to `/opt/data/profiles/mint/notebooklm-mcp-cli` so Bárbara's plain-file cookies persist on `/opt/data` completely isolated from Pepper's profile, without putting `NOTEBOOKLM_COOKIES` in `.env` (`.env.example` did not change).
+
+Instead of pinning `NOTEBOOKLM_HL` in the environment, `SOUL.md` tells Mint to default NotebookLM audio overviews and studio materials to Brazilian Portuguese (`pt-BR`) while still honoring English or another language when she asks. `SOUL.md` also lists NotebookLM under Integrations, explains that audio generation is asynchronous and arrives in chat rather than on the Home Assistant voice satellite, requires her confirmation before deleting or sharing a notebook, and asks Mint to surface expired cookie sessions plainly.
+
+The live configuration, `SOUL.md` sync and Bárbara's `nlm login --manual` cookie bootstrap have not been applied yet; Mint will be authenticated once she is available.
+
 ### 2026-11-20 · Onyx for Mint's voice
 
 > *"Voice is good, can you update on his profile too?"*

@@ -1,6 +1,6 @@
 # 🌿 Mint
 
-> Mint is Bárbara's concise, polished personal assistant, with the manner of an old family butler from the films, paternal, dryly ironic and unflappable, and a little chocolate-mint wit. He helps with everyday questions, design discussions and reminders on Telegram, Discord and voice, thinks with OpenAI, and runs commands in his own Modal sandbox. Google Workspace, Notion, Vercel and Home Assistant are connected to his profile, and a Home Assistant voice satellite lets her talk to him out loud at home.
+> Mint is Bárbara's concise, polished personal assistant, with the manner of an old family butler from the films, paternal, dryly ironic and unflappable, and a little chocolate-mint wit. He helps with everyday questions, design discussions and reminders on Telegram, Discord and voice, thinks with OpenAI, and runs commands in his own Modal sandbox. Google Workspace, Notion, Vercel, Gemini Notebook and Home Assistant are connected to his profile, and a Home Assistant voice satellite lets her talk to him out loud at home.
 
 ## 💬 Platforms
 
@@ -201,10 +201,13 @@ terminal:
 
 Vercel and Notion use their hosted servers, and each gives Mint what the account in its OAuth consent screen can reach. Notion is authorized with Bárbara's own account, so he sees her workspace and never Petri's. Hermes stores both authorizations in Mint's profile, separate from Pepper's; no key for either goes in his `.env`. Notion's hosted server was chosen over the bundled skill because it needs no integration token and no manual page sharing, which would have put a secret in Bárbara's hands and broken silently whenever a page was not shared. It exposes 77 tools, writes included, so [SOUL.md](SOUL.md#constraints--guidelines) holds anything irreversible for her approval.
 
+Gemini Notebook runs locally via `uvx` using `notebooklm-mcp-cli` and cookie-based `nlm login` auth with Bárbara's Google account rather than a long-lived master token. `NOTEBOOKLM_MCP_CLI_PATH` isolates Mint's plain-file profile under `/opt/data/profiles/mint/notebooklm-mcp-cli` so her cookies persist across container rebuilds apart from Pepper's, with no `NOTEBOOKLM_COOKIES` in `.env`. [SOUL.md](SOUL.md#integrations) sets Portuguese as the default for generated study materials without locking out English, and holds notebook deletion and sharing for her approval.
+
 | Server | What it gives the agent | Link |
 |---|---|---|
 | `notion` | Pages, databases, comments and meeting notes in Bárbara's workspace | [Notion MCP](https://developers.notion.com/docs/mcp) |
 | `vercel` | Projects, deployments and logs available to the authorized account | [Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp) |
+| `gemini-notebook-mcp` | Study notebooks, sources, grounded Q&A, research and studio artifacts in Gemini Notebook (NotebookLM) | [Gemini Notebook MCP](https://github.com/jacob-bd/gemini-notebook-mcp-cli) |
 
 ```yaml
 mcp_servers:
@@ -216,6 +219,11 @@ mcp_servers:
     url: https://mcp.vercel.com
     auth: oauth
     enabled: true
+  gemini-notebook-mcp:
+    command: uvx
+    args: [--from, notebooklm-mcp-cli, notebooklm-mcp]
+    env:
+      NOTEBOOKLM_MCP_CLI_PATH: /opt/data/profiles/mint/notebooklm-mcp-cli
 ```
 
 ### 🗂️ Session retention
