@@ -242,10 +242,7 @@ No activity tracked
 - ✅ Retire roblox-with-swe from his work and keep it as a reference.
 - ✅ Planning skill that attaches a Markdown file in chat.
 - ✅ Evaluated public Creator Store listing management through MCP.
-
-#### To do
-
-- [ ] Pairing with remote Roblox Studio instances.
+- ✅ Pair with remote Roblox Studio instances over the lab relay.
 
 ## References
 
@@ -278,3 +275,4 @@ No activity tracked
 - [ai-memory](https://github.com/akitaonrails/ai-memory): long-term context for Pepper through the [community Hermes plugin](https://github.com/MrLuciano/ai-memory-hermes-plugin)
 - [roblox-with-swe](https://github.com/Petri-Hub/roblox-with-swe): the game Lemon helps build
 - [Roblox Assets MCP](https://github.com/Petri-Hub/roblox-assets-mcp): Creator Store search and asset delivery
+- [Lemon Pairing](https://github.com/Petri-Hub/lemon-pairing): relay, companion and Hermes plugin for remote Roblox Studio pairing
