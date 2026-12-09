@@ -6,7 +6,7 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 > *"Add the Lemon Pairing plugin and Studio MCP server to Lemon's profile so a Discord thread can pair with remote Roblox Studio instances for playtesting."*
 
-- Added the `studio` Streamable HTTP MCP server pointing at `http://lemon-pairing:8080/mcp` over the lab Docker network with `Authorization: Bearer ${LEMON_PAIRING_RELAY_TOKEN}`, and enabled the `studio` toolset on Discord.
+- Added the `studio` Streamable HTTP MCP server pointing at `http://lemon-pairing:8080/mcp` over the lab Docker network with `Authorization: Bearer ${LEMON_PAIRING_RELAY_TOKEN}`, and enabled the `studio` toolset on Discord and Telegram.
 - Added the `lemon-pairing` plugin (`Petri-Hub/lemon-pairing/apps/plugin`), which registers `/pair` to mint one-time pairing codes and stamps `_bridge` from Hermes' session context onto every `mcp__studio__*` call.
 - Added `LEMON_PAIRING_RELAY_URL` and `LEMON_PAIRING_RELAY_TOKEN` placeholders to `.env.example`, and marked remote Roblox Studio pairing complete on the root README roadmap.
 

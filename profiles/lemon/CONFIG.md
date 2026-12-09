@@ -150,12 +150,12 @@ platforms:
 
 ### 🧰 Tools
 
-Lemon's Discord and Telegram tools cover research, image analysis, tasks, Roblox assets, terminal and file access, code execution, skill management and text-to-speech replies. Discord also enables `studio` so Lemon can call paired Roblox Studio MCP tools inside game-development threads. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
+Lemon's Discord and Telegram tools cover research, image analysis, tasks, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
 
 ```yaml
 platform_toolsets:
   discord: [web, vision, todo, clarify, roblox-assets, studio, terminal, file, code_execution, skills, tts]
-  telegram: [web, vision, todo, clarify, roblox-assets, terminal, file, code_execution, skills, tts]
+  telegram: [web, vision, todo, clarify, roblox-assets, studio, terminal, file, code_execution, skills, tts]
 ```
 
 ### 📚 Skills
@@ -281,7 +281,7 @@ The `github-app-auth` skill holds these identifiers and mints the tokens. Hermes
 
 Roblox Assets MCP lets Lemon search Creator Store listings, inspect asset metadata, request temporary download links, and upload and manage owned assets. Hermes starts the server over SSH in Lemon's sandbox, so it can read files from his workspace. Its Open Cloud key and configured upload owner are supplied to the sandbox by the lab, not by Hermes. Uploading an asset does not create a public Creator Store listing.
 
-Lemon Pairing (`studio`) connects Lemon to remote Roblox Studio instances on collaborators' computers over the lab's private `lemon-pairing` relay, so he can run allowlisted playtesting and inspection tools without opening ports on anyone's machine. Hermes reaches `/mcp` over the `lab` Docker network with `LEMON_PAIRING_RELAY_TOKEN`, and the `lemon-pairing` plugin stamps each call with the Discord thread so a thread only reaches the Studios paired to it.
+Lemon Pairing (`studio`) connects Lemon to remote Roblox Studio instances on collaborators' computers over the lab's private `lemon-pairing` relay, so he can run allowlisted playtesting and inspection tools without opening ports on anyone's machine. Hermes reaches `/mcp` over the `lab` Docker network with `LEMON_PAIRING_RELAY_TOKEN`, and the `lemon-pairing` plugin stamps each call with the chat or thread so it only reaches the Studios paired to it.
 
 | Server | What it gives the agent | Link |
 |---|---|---|
