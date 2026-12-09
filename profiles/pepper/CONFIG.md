@@ -196,7 +196,7 @@ environment:
 
 ### 🔌 MCP servers
 
-Notion, Vercel, Sentry, Canva and Miro use their hosted MCP servers and Petri's separate OAuth grants. FAM is his read-only portal server, with credentials kept in Pepper's private `.env`. Vercel can affect production and spending, so [SOUL.md](SOUL.md#constraints--guidelines) restricts what she may do with it.
+Notion, Vercel, Sentry, Canva and Miro use their hosted MCP servers and Petri's separate OAuth grants. FAM is his read-only portal server, with credentials kept in Pepper's private `.env`. Gemini Notebook runs locally via `uvx` using `notebooklm-mcp-cli` and cookie-based `nlm login` auth instead of a full-account master token, limiting exposure while requiring a manual cookie refresh every few weeks. Its plain-file profile lives under `/opt/data/notebooklm-mcp-cli` so credentials survive container rebuilds without putting `NOTEBOOKLM_COOKIES` in `.env`. Vercel can affect production and spending, and Gemini Notebook holds Petri's notebooks, so [SOUL.md](SOUL.md#constraints--guidelines) restricts what she may do or share with them.
 
 | Server | What it gives the agent | Link |
 |---|---|---|
@@ -206,6 +206,7 @@ Notion, Vercel, Sentry, Canva and Miro use their hosted MCP servers and Petri's 
 | `canva` | Designs, folders, brand templates, assets and comments | [Canva MCP](https://www.canva.dev/docs/mcp/) |
 | `miro` | Boards, spaces and frames, read and write | [Miro MCP](https://developers.miro.com/docs/connecting-to-miro-mcp) |
 | `fam` | Grades, assignments, schedule and other data from FAM's student portal, read-only | [FAM MCP](https://github.com/Petri-Hub/fam-mcp) |
+| `gemini-notebook-mcp` | Notebooks, sources, grounded Q&A, research and studio artifacts in Gemini Notebook (NotebookLM) | [Gemini Notebook MCP](https://github.com/jacob-bd/gemini-notebook-mcp-cli) |
 
 ```yaml
 mcp_servers:
@@ -243,6 +244,11 @@ mcp_servers:
     env:
       FAM_USERNAME: "${FAM_USERNAME}"
       FAM_PASSWORD: "${FAM_PASSWORD}"
+  gemini-notebook-mcp:
+    command: uvx
+    args: [--from, notebooklm-mcp-cli, notebooklm-mcp]
+    env:
+      NOTEBOOKLM_MCP_CLI_PATH: /opt/data/notebooklm-mcp-cli
 ```
 
 ### 🗂️ Session retention

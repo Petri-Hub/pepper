@@ -89,6 +89,7 @@ Tracked files hold placeholders only. Local, gitignored profile `.env` files hol
 | <img src="assets/canva-icon.png" width="20" height="20" alt="" /> | [Canva](https://www.canva.dev/docs/mcp/) | My designs, folders and brand templates, over Canva's hosted MCP server |
 | <img src="https://cdn.simpleicons.org/miro" width="20" height="20" alt="" /> | [Miro](https://developers.miro.com/docs/connecting-to-miro-mcp) | My boards and spaces, reached over Miro's hosted MCP server |
 | <img src="https://www.fam.br/wp-content/uploads/2022/08/favicon-96x96-1.png" width="20" height="20" alt="" /> | [FAM MCP](https://github.com/Petri-Hub/fam-mcp) | My grades, assignments, schedule and other university portal data, through my read-only MCP server published on PyPI |
+| <img src="https://cdn.simpleicons.org/notebooklm/9198A1" width="20" height="20" alt="" /> | [Gemini Notebook MCP](https://github.com/jacob-bd/gemini-notebook-mcp-cli) | My NotebookLM notebooks, sources, research and audio overviews, through `notebooklm-mcp-cli` |
 | <img src="https://cdn.simpleicons.org/modal/9198A1" width="20" height="20" alt="" /> | [Modal](https://modal.com/docs) | The cloud sandbox her shell commands run in, so nothing she executes touches the lab host |
 | <img src="https://cdn.simpleicons.org/docker" width="20" height="20" alt="" /> | [Docker](https://docs.docker.com/) | The container in the lab that Pepper lives in |
 
@@ -148,6 +149,7 @@ No activity tracked
 - ✅ Notion, Vercel and Sentry over MCP for pages, deployments and issues
 - ✅ Canva and Miro over MCP for designs, boards and templates
 - ✅ Read-only FAM MCP and website skills for inbox and assignments
+- ✅ Gemini Notebook over MCP for research notebooks and audio overviews
 - ✅ Crons and reminders delivered through Telegram or Discord
 - ✅ A Modal sandbox with her own image, tools and Python libraries
 - ✅ Modal sandbox files delivered to chat after the upgrade
@@ -265,6 +267,7 @@ No activity tracked
 - [Canva MCP](https://www.canva.dev/docs/mcp/): the hosted server Pepper reaches Canva through
 - [Miro MCP](https://developers.miro.com/docs/connecting-to-miro-mcp): the hosted server Pepper reaches Miro through
 - [FAM MCP](https://pypi.org/project/fam-mcp/): the read-only server Pepper reaches the university portal through
+- [Gemini Notebook MCP](https://github.com/jacob-bd/gemini-notebook-mcp-cli): the MCP server Pepper reaches NotebookLM notebooks and studio artifacts through
 - [MCP in Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp): how Pepper's MCP servers are configured and authorized
 - [Modal](https://modal.com/docs): the cloud sandbox Hermes sends her terminal commands to
 - [Docker](https://docs.docker.com/): what runs Pepper's container in the lab
