@@ -150,11 +150,11 @@ platforms:
 
 ### 🧰 Tools
 
-Lemon's Discord and Telegram tools cover research, image analysis, tasks, Roblox assets, terminal and file access, code execution, skill management and text-to-speech replies. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
+Lemon's Discord and Telegram tools cover research, image analysis, tasks, Roblox assets, terminal and file access, code execution, skill management and text-to-speech replies. Discord also enables `studio` so Lemon can call paired Roblox Studio MCP tools inside game-development threads. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
 
 ```yaml
 platform_toolsets:
-  discord: [web, vision, todo, clarify, roblox-assets, terminal, file, code_execution, skills, tts]
+  discord: [web, vision, todo, clarify, roblox-assets, studio, terminal, file, code_execution, skills, tts]
   telegram: [web, vision, todo, clarify, roblox-assets, terminal, file, code_execution, skills, tts]
 ```
 
@@ -281,9 +281,12 @@ The `github-app-auth` skill holds these identifiers and mints the tokens. Hermes
 
 Roblox Assets MCP lets Lemon search Creator Store listings, inspect asset metadata, request temporary download links, and upload and manage owned assets. Hermes starts the server over SSH in Lemon's sandbox, so it can read files from his workspace. Its Open Cloud key and configured upload owner are supplied to the sandbox by the lab, not by Hermes. Uploading an asset does not create a public Creator Store listing.
 
+Lemon Pairing (`studio`) connects Lemon to remote Roblox Studio instances on collaborators' computers over the lab's private `lemon-pairing` relay, so he can run allowlisted playtesting and inspection tools without opening ports on anyone's machine. Hermes reaches `/mcp` over the `lab` Docker network with `LEMON_PAIRING_RELAY_TOKEN`, and the `lemon-pairing` plugin stamps each call with the Discord thread so a thread only reaches the Studios paired to it.
+
 | Server | What it gives the agent | Link |
 |---|---|---|
 | `roblox-assets` | Creator Store search, delivery and owned asset lifecycle management | [Roblox Assets MCP](https://github.com/Petri-Hub/roblox-assets-mcp) |
+| `studio` | Allowlisted Roblox Studio MCP tools from remote Studios paired to the thread | [Lemon Pairing](https://github.com/Petri-Hub/lemon-pairing) |
 
 ```yaml
 mcp_servers:
@@ -301,6 +304,10 @@ mcp_servers:
       - /opt/data/profiles/lemon/ssh/lemon_sandbox_ed25519
       - lemon@lemon-sandbox
       - /opt/roblox-assets-mcp/bin/roblox-assets-mcp
+  studio:
+    url: http://lemon-pairing:8080/mcp
+    headers:
+      Authorization: "Bearer ${LEMON_PAIRING_RELAY_TOKEN}"
 ```
 
 Use the actual private-key path configured for Lemon's terminal if it differs. Before enabling this configuration, add the sandbox's verified persistent SSH host public key to the specified `known_hosts` file under the hostname `lemon-sandbox`; the lab's sandbox README describes the key's location. Keep any existing entries. SSH must be able to authenticate non-interactively, and the host key must match after container replacement. SSH carries MCP protocol messages over standard input and output; do not add a terminal (`-T`) or commands that print banners to standard output.
@@ -318,14 +325,18 @@ sessions:
 
 Langfuse records Lemon's turns, model calls and tool use in the shared Hermes project under the `lemon` environment, so the agents can be filtered apart. The lab enables full capture, including prompts, replies and tool payloads.
 
+Lemon Pairing registers the `/pair` command — which asks the lab relay for a single-use pairing code and replies with the companion's loopback URL — and a `pre_tool_call` hook that overwrites `_bridge` on every `mcp__studio__*` call from Hermes' session context so the model cannot route calls to another thread's Studio. It is installed directly from the repository subdirectory (`hermes plugins install Petri-Hub/lemon-pairing/apps/plugin --enable`) and updated with `hermes plugins update lemon-pairing --yes`.
+
 | Plugin | What it gives the agent | Link |
 |---|---|---|
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
+| `lemon-pairing` | `/pair` command for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
 
 ```yaml
 plugins:
   enabled:
     - langfuse
+    - lemon-pairing
 ```
 
 ```bash
@@ -333,6 +344,11 @@ HERMES_LANGFUSE_PUBLIC_KEY=…
 HERMES_LANGFUSE_SECRET_KEY=…
 HERMES_LANGFUSE_BASE_URL=https://us.cloud.langfuse.com
 HERMES_LANGFUSE_ENV=lemon
+```
+
+```bash
+LEMON_PAIRING_RELAY_URL=http://lemon-pairing:8080
+LEMON_PAIRING_RELAY_TOKEN=…
 ```
 
 ### ⏱️ Wakapi
