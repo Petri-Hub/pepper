@@ -48,7 +48,9 @@ make check-architecture
 make build
 ```
 
-Run the Jest test on Open Cloud with `make test-on-ocale` once, so the group knows the test flow works. It uses the shared test place configured in your sandbox; see the `test` skill. If a step fails, report the error; don't leave a half-made project behind without saying so.
+Run the Jest test on Open Cloud with `make test-on-ocale` once, so the group knows the test flow works. It uses the shared test place configured in your sandbox; see the `test` skill. If Open Cloud answers `Server is busy`, wait two minutes and run it once more. If a step fails, report the error; don't leave a half-made project behind without saying so.
+
+**Tell the thread as you go.** Creating a project takes several minutes, mostly in the tool and package downloads, and the group sees nothing until the end unless you speak. The steps are fixed, so send one short line when each of steps 1, 3 and 4 starts and when the whole thing is done, for example "Instalando as ferramentas e os pacotes do projeto (uns 2 minutos)" and "Rodando as verificações". Each line says what is happening now and, when you know it, how long it usually takes. Do not narrate every command.
 
 ## 4. Make it a Git repository
 

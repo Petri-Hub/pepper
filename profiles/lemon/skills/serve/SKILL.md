@@ -40,9 +40,29 @@ If the default port is in use, choose an available port with `--rojo-port`. Keep
 
 ## Share
 
-Wait for `Studio URL`, which Rojo Share prints after checking that Rojo responds through the tunnel. The earlier `Tunnel URL` does not confirm that the preview is ready. Send the Studio URL and expiry to the people in the thread, and explain how to connect the Rojo Studio plugin if needed. The URL gives its holder access to the development server while the preview is running; do not post it elsewhere.
+Wait for `Studio URL`, which Rojo Share prints within seconds, after checking that Rojo responds through the tunnel. The earlier `Tunnel URL` does not confirm that the preview is ready. Read the launch log through the session ID the terminal call returned, not the process PID, and do not poll with long sleep loops: if the line is not there after about 30 seconds, read the log once and call `/api/rojo` on the URL with `curl`. A preview that is already live is ready; do not keep the thread waiting on a wrong log.
+
+Send the Studio URL, its port and the expiry to the people in the thread, then explain how to connect the Rojo Studio plugin if needed. The URL gives its holder access to the development server while the preview is running; do not post it elsewhere.
+
+- **Address and port, written separately.** Always print the port next to the URL, on the same line. For a tunnel the port is `443`, for example `https://<tunnel>.trycloudflare.com (port 443)`. In the plugin, the host goes in **Address** and `443` in **Port**. When the local Rojo port differs from the default `34872`, name it too, and name the port again when someone asks about the preview later.
+- **No trailing slash.** Write the address exactly as Rojo Share prints it. A `/` at the end of the address stops Studio from connecting, so never add one, and when you quote it in a sentence, leave punctuation out of the link.
+- **Times in São Paulo time.** Say when the preview expires in the group's local time (UTC-3), not UTC.
 
 If startup fails, tell the thread what happened and do not claim the preview is ready. Cloudflare can rate-limit tunnel creation; avoid repeated retries after a rate-limit error.
+
+## Keep the preview alive
+
+Rojo's file watcher crashes when a file or folder disappears before it processes the event (`change_processor.rs`, `No such file or directory`). When it crashes, Rojo Share stops the tunnel with it, the tunnel address changes and everyone has to reconnect the plugin by hand. Studio keeps showing the last synced state, so a dead preview can look alive and old screenshots can mislead you.
+
+- **Stop the preview first** before any command that creates or removes many files: `git switch`, `git checkout`, `git rm`, `git mv`, `wally install`, `rokit install` and recursive deletes. Run the command, start a new preview and send the new address.
+- **Write files in place.** Do not replace a watched file with a temporary file and a rename.
+- **Check before you share.** Call `/api/rojo` on the address before you send it, and again before you playtest if the thread has been quiet.
+- **Tell people early.** When a preview restarts, say that the address changed and that they must reconnect the plugin; do not wait for them to ask.
+- **A clean exit is a different problem.** `Instance "<name>" is missing some required information.` means the project file has a node without `$className` or `$path`. Fix the project file and start again.
+
+## Check the sync landed before you playtest
+
+A Play session starts from the place as it was when Play began, so a Rojo push that arrives just after you press Play is not in the running game: the script in Studio still holds the previous text. Before you measure anything in Play, read the Source of the feature you changed in the Client DataModel and confirm it carries the new text. If it does not, stop Play and start it again. Editing and pressing Play in the same breath is the usual way to test code that is already replaced on disk. The `playtest` skill describes the full routine.
 
 ## Stop
 
