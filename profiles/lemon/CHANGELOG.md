@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-14 · Prefer Creator Store assets over custom 3D modelling, and v1 live apply
+
+> *"Neither modelling prompt worked, and 3D assets are a better path. Keep the modelling skill for now, but assets is the right way — we just lose control in general."*
+
+A three-thread experiment on the same camcorder reference (baseline Blender, a 7-section loft method, and Creator Store first) showed that even with reference photos from turn 1, 7-section lofting and 14 minutes of iteration (21 vision checks, 23 patches, $0.08), DeepSeek still missed curved/organic 3D forms. Searching the Creator Store returned three free, script-free, visually inspected options in 2 minutes for $0.02 (issue 61).
+
+- Updated `SOUL.md` (`## Assets`) and `skills/modelling/SKILL.md` so Lemon searches the Creator Store first by default for recognizable props, weapons, vehicles and curved/organic objects, stating the control trade-off plainly. Custom Blender modelling stays available for simple geometric pieces, when nothing suitable exists in the store, or when explicitly requested (with an upfront note that curved/organic custom meshes are unreliable).
+- Updated `SOUL.md` (`## Lemon Pairing`) and `CONFIG.md` to reflect that `lemon-pairing` (`Petri-Hub/lemon-pairing` PR #5) now handles both `/pair` and `$pair` through a `post_gateway_admission` hook.
+- Recorded the live apply of the earlier `$` / `planning` change (PR #66) and `lemon-pairing` PR #5 on 2026-12-14 (backups in `backups/20261214-dollar-skills/`, old live `skills/plan` removed, all 29 managed skills and `SOUL.md` verified identical, `lemon-pairing` hot-reloaded `gateway_commands` and `hooks` with no gateway restart, and `/planning` registered with no `/plan` collision).
+
+This assets-first update to `SOUL.md` and `modelling` is not yet applied to the live profile or verified in Discord.
+
 ### 2026-12-14 · Use $ for skill shortcuts and rename plan to planning
 
 > *"What if in SOUL.md and the controls skill we replace `/` with `$` for skills so they don't collide with Hermes' `/plan`, and rename `plan` to `planning`?"*

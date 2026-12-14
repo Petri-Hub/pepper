@@ -12,13 +12,13 @@ Start here for any custom mesh, prop or environment module. This skill sets the 
 | `modelling-blender` | You build, texture, render or export the model in Blender. Every custom model needs it. |
 | `modelling-roblox` | The group wants the finished model in the game. A model that stays a render, a concept or a local export never loads it. |
 
-A ready-made asset often beats a custom model: when the request leaves room, search the Creator Store with `assets-search` before building one. When the group asks explicitly for custom modelling, honor that request. Textures come from `texture` and renders from `rendering`.
+**Creator Store first by default.** For recognizable props, weapons, vehicles or curved/organic forms, search the Creator Store with `assets-search` before building anything in Blender — ready-made assets look better and arrive faster, with the trade-off of less fine control over exact geometry. Keep Blender modelling for simple geometric pieces, cases where nothing in the store fits, or when the group asks explicitly for custom modelling (state up front that curved or organic custom meshes are unreliable). Textures come from `texture` and renders from `rendering`.
 
 This skill is about a **working asset pipeline**; it does not claim a design is attractive or gameplay-ready.
 
 ## 1. Scope and workspace
 
-Work out the asset's use in the game, rough size in studs, style and any reference image from the request. Ask up to three short questions only when shape, style or scope is unclear; otherwise pick defaults and say which. Leave collision, anchoring, texture maps and export details for later stages. When the group asks explicitly for custom modeling, honor that request; do not force a store search or replace the requested work with a store asset.
+Work out the asset's use in the game, rough size in studs, style and any reference image from the request. Ask up to three short questions only when shape, style or scope is unclear; otherwise pick defaults and say which. Leave collision, anchoring, texture maps and export details for later stages. When the group asks explicitly for custom modeling, honor that request; do not force a store search or replace the requested work with a store asset, and say honestly when a curved or organic shape may not turn out well.
 
 Use the thread's worktree and a separate, persistent scratchpad under `/home/lemon/workspace/scratchpad/` for scripts, renders, source `.blend`, original texture images and exports. Do not change another thread's work or clear existing game content for a test. Decide which source files and `.rbxm` belong in the project with its existing conventions; keep IDs, creator, source/license and versions recoverable. Avoid putting generated build files, temporary URLs or credentials in Git.
 

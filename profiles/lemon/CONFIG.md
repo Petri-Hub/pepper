@@ -327,12 +327,12 @@ sessions:
 
 Langfuse records Lemon's turns, model calls and tool use in the shared Hermes project under the `lemon` environment, so the agents can be filtered apart. The lab enables full capture, including prompts, replies and tool payloads.
 
-Lemon Pairing registers the `/pair` command — which asks the lab relay for a single-use pairing code and replies with the companion's loopback URL — and a `pre_tool_call` hook that overwrites `_bridge` on every `mcp__studio__*` call from Hermes' session context so the model cannot route calls to another thread's Studio. It is installed directly from the repository subdirectory (`hermes -p lemon plugins install Petri-Hub/lemon-pairing/apps/plugin --enable --yes-deps`) and updated non-interactively with `--force` added to the same command.
+Lemon Pairing registers the `/pair` command and a `post_gateway_admission` hook for `$pair` — both asking the lab relay for a single-use pairing code and replying with the companion's loopback URL — plus a `pre_tool_call` hook that overwrites `_bridge` on every `mcp__studio__*` call from Hermes' session context so the model cannot route calls to another thread's Studio. It is installed directly from the repository subdirectory (`hermes -p lemon plugins install Petri-Hub/lemon-pairing/apps/plugin --enable --yes-deps`) and updated non-interactively with `--force` added to the same command.
 
 | Plugin | What it gives the agent | Link |
 |---|---|---|
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
-| `lemon-pairing` | `/pair` command for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
+| `lemon-pairing` | `/pair` and `$pair` handlers for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
 
 ```yaml
 plugins:
