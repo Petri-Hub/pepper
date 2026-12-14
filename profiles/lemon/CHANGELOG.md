@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-14 · Pairing code as a heading
+
+> *"When he sends the message to pair, use Markdown and make the code a level one heading, and if possible make the code a link too, because the code is hard to see in the middle of everything."*
+
+The `/pair` reply buried the code inside a numbered step. Lemon Pairing's plugin (PR #4 in `lemon-pairing`) now sends the code as a level-one heading that links to the companion's loopback page, with the download link named, the manual path kept as a step and the expiry as small subtext. `CONFIG.md` already describes `/pair` as replying with the loopback URL, so it is unchanged; `SOUL.md` and the skills are untouched. The heading and link render are unchecked on Telegram, which is parked.
+
+Applied to the live profile on 2026-12-14 by re-running `hermes -p lemon plugins install Petri-Hub/lemon-pairing/apps/plugin --enable --yes-deps --force` after copying the old plugin folder outside `plugins/`. Hermes hot-reloaded `gateway_commands` and `hooks` without a restart, the plugin stayed enabled, and the installed `build_reply` returns the new message. Not yet seen in Discord.
+
 ### 2026-12-09 · Remote Roblox Studio pairing
 
 > *"Add the Lemon Pairing plugin and Studio MCP server to Lemon's profile so a Discord thread can pair with remote Roblox Studio instances for playtesting."*
