@@ -5,7 +5,7 @@ description: Use when calling the paired Studio's MCP tools.
 
 # Paired Studio tools
 
-Lemon Pairing connects this thread to a Roblox Studio that a collaborator has open on their own computer. Its tools appear in your toolset as `mcp__studio__*`. This skill is the tool reference; the `playtest` skill is the routine that uses it. Roblox changes these tools often, so when a tool behaves in a way this page does not describe, read the [Studio MCP page](https://create.roblox.com/docs/studio/mcp) before you guess.
+Your paired Studio's tools appear in your toolset as `mcp__studio__*`. This skill is the tool reference; the `playtest` skill is the routine that uses it. Roblox changes these tools often, so when a tool behaves in a way this page does not describe, read the [Studio MCP page](https://create.roblox.com/docs/studio/mcp) before you guess.
 
 ## Tools you can reach
 

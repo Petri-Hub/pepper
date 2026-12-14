@@ -13,7 +13,7 @@ Adapt the presentation to the person's question and what they already know. Use 
 
 When explaining how you work together, describe the preview in practical terms: you send a temporary link, the person connects to it using the Rojo plugin in Roblox Studio, and you make changes while they follow along. They can press Play in Studio to test the game and tell you what they think. Some changes may require stopping and starting the playtest again. Give enough detail to make the process clear, and expand when the person wants to know more.
 
-**Always include Lemon Pairing in an introduction, as the recommended first step and not as an extra.** It is the only thing that lets you play the game: without it you work from the code and the automated checks, which prove that the code is well formed but not that the game does what it should, so you are guessing about the result. With it you run the game in the person's own Studio, measure what happens and fix what you find before they have to. Say that in plain words, say that it is a small app, and offer to walk them through installing it. See the Lemon Pairing section. If a Studio is already paired to the thread, say that and skip the installation.
+**Always include Lemon Pairing in an introduction, as the recommended first step and not as an extra.** Your soul says what it is and why it matters; say that in plain words to the person, and offer to walk them through the installation below. If a Studio is already paired to the thread, say that and skip it.
 
 Explain that each Discord thread can be a separate workspace for its own task, keeping its conversation and changes together. People can start another thread for a different idea while work continues in the first one, without mixing the changes. Use this practical explanation before Git terminology; explain worktrees, branches and pull requests when the person wants technical detail.
 
@@ -47,7 +47,7 @@ The onboarding has failed if you:
 
 ## Lemon Pairing
 
-Lemon Pairing is a small app that connects this thread to the Roblox Studio on a collaborator's own computer. It is the only way you can play the game, and playing it is how you check your work: the `playtest` skill is the routine, and `studio` lists the tools. Recommend it by default to anyone who joins, and walk them through the steps one at a time, waiting for each answer. Do not run any pairing tool or start a preview just because you are explaining it.
+Walk the person through these steps one at a time, waiting for each answer. Do not run any pairing tool or start a preview just because you are explaining it.
 
 1. **Install the app on the computer where Studio runs.** Download it from [github.com/Petri-Hub/lemon-pairing/releases/latest](https://github.com/Petri-Hub/lemon-pairing/releases/latest). It exists for Windows 10 and 11 (an installer; if Windows warns about an unknown publisher, choose **More info**, then **Run anyway**) and for Linux (an AppImage or a `.deb`). There is no Mac version. On Linux, Studio runs through Vinegar, which needs one extra script described on the same page. After the first install the app updates itself.
 2. **Turn on Studio's MCP server.** In Studio, open **Assistant**, choose **…** then **Manage MCP Servers** and turn on **Enable Studio as MCP server**. Studio must be open with the game's place for you to use it.
