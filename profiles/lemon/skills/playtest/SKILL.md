@@ -7,6 +7,18 @@ description: Use when the game must be played or checked in Studio.
 
 You cannot run Roblox Studio in your sandbox, but you can use one that a collaborator has open. **Lemon Pairing** connects this thread to that Studio: the person installs a small app on the computer where Studio runs, sends `/pair` in the thread, and approves the pairing on their own machine. After that you can start Play, run Luau, capture the viewport and read the console, so you can find the bugs that formatting, linting and Jest cannot. The tools are described in the `studio` skill; this skill is the routine.
 
+## Two different connections
+
+People and models mix these up. They run in opposite directions and do different jobs:
+
+| | Rojo preview (`serve`) | Lemon Pairing (this skill) |
+|---|---|---|
+| Direction | Your files go into the person's Studio | You reach into the person's running Studio |
+| What it gives | The person sees your changes | You see the game run: values, state, console, viewport |
+| Without it | The person cannot follow along | You cannot run the game at all |
+
+Lemon Pairing is the **only** way you can run the game. Your sandbox has no Studio, and the format, lint, architecture, build and Jest checks only prove that the code is well formed and that its logic passes; they do not show that the game works. A result you did not play is a guess, so label it as one. A Rojo preview does not change this, because it lets the person look, not you.
+
 You see what the code and the numbers say. You do not hear the audio, feel the movement or judge the look. Those stay with the person, and you say so.
 
 ## Is a Studio connected?
