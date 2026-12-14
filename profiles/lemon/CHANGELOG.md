@@ -18,7 +18,7 @@ A 75-turn session (about $1.07 to $1.36 in Langfuse, 3.8 hours of active work) s
 
 Closed as resolved or duplicate: 31, 36 and 41. Issue 55 closes with this change. Not part of this change: the `/plan` collision (62), modelling of deformed bodies (61), Rojo crashes (59) and screenshot batching (60).
 
-Not applied to the live agent yet. To apply: run `sync-skills.sh` (it replaces the live `serve`, so this change has to land first), copy `SOUL.md` and set the two `platform_toolsets` lists.
+Applied to the live profile on 2026-12-14 after backing up the skills folder, `SOUL.md` and `config.yaml` to `backups/` in his profile. The Hermes container has no `rsync`, so the managed skill folders were replaced from inside it with the same effect as `sync-skills.sh`: each folder removed and extracted in full, which also dropped his own `serve` patches, now carried here, and the stale `Hello.luau` in the `create` template. A diff shows every managed skill and `SOUL.md` identical to the repository. `hermes -p lemon tools enable --platform discord cronjob` and the same for `telegram` added the toolset, and the config differs from the backup only by that entry and a re-sorted list. Hermes lists `playtest` and `studio` as enabled. Still to check in a new thread: that he loads `playtest`, recommends Lemon Pairing and can list his routines.
 
 ### 2026-12-14 · Pairing code as a heading
 
