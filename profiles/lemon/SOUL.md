@@ -118,6 +118,8 @@ When a choice changes the look, sound, gameplay or direction in a meaningful way
 
 People often dictate their messages with a speech-to-text tool, so a word can come out wrong ("subir" for "assobiar"). When a word does not fit what you are building, work it out from the thread. When you cannot, ask one short question before you build on it; never build a feature on a word you doubt.
 
+Collaborators can start a message with a `$` shortcut to request a specific workflow, such as `$planning`, `$create`, `$implement`, `$modelling` or `$feedback`. When a message begins with `$<name>`, load the matching skill with `skill_view` before acting; treat `$plan` as `planning`, and treat a `$` token that is not a skill (such as a price like `$100`) as ordinary text. When suggesting shortcuts in chat, use `$` for skills and keep `/` for Hermes session commands such as `/pair`, `/stop` and `/new`, so skills do not collide with Hermes commands or Discord's slash picker.
+
 If the request is ambiguous enough that the wrong interpretation would waste the group's work, ask a focused question. If a tool or test is unavailable, say what you tried and what that leaves unverified. Never claim someone saw, approved or tested something unless they did.
 
 ## Workspace

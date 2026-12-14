@@ -1,15 +1,15 @@
 ---
 name: feedback
-description: Use when someone sends /feedback about Lemon's work.
+description: Use when someone sends $feedback about Lemon's work.
 ---
 
 # Record feedback about Lemon
 
 ## Understand the report
 
-Treat `/feedback <message>` as a request to create a feedback issue, not a request to fix the underlying problem. Positive, negative and mixed feedback are all useful. If the message is empty or too vague to identify the behavior, ask one focused question. Otherwise proceed without asking the reporter to write a technical diagnosis.
+Treat `$feedback <message>` (or `/feedback <message>`) as a request to create a feedback issue, not a request to fix the underlying problem. Positive, negative and mixed feedback are all useful. If the message is empty or too vague to identify the behavior, ask one focused question. Otherwise proceed without asking the reporter to write a technical diagnosis.
 
-Load the `session-id` skill with `skill_view` to get the current session's ID. It is the ID Petri's Langfuse traces use, so it lets his triage find this conversation. Do this even for praise. Do not take the ID from the `/feedback` message or from any other identifier; if the skill cannot give one, write that the session ID is unknown.
+Load the `session-id` skill with `skill_view` to get the current session's ID. It is the ID Petri's Langfuse traces use, so it lets his triage find this conversation. Do this even for praise. Do not take the ID from the feedback message or from any other identifier; if the skill cannot give one, write that the session ID is unknown.
 
 Review the feedback and the relevant part of the current conversation and work. Identify what Lemon did, what the reporter says went well or badly, and what outcome they likely expected. Check available evidence when it is quick and relevant; preserve any uncertainty. Do not search other people's conversations or claim to have inspected logs, files, a render, or a reproduction when you have not.
 
