@@ -43,7 +43,9 @@ Check that the test settings are present without printing their values. Open Clo
 
 ## Studio
 
-The sandbox cannot run Studio. Ask a collaborator to playtest visual, audio or interactive changes in the thread's preview. Explain what to check and what result you expect. Do not claim the playtest passed until the person confirms it.
+The sandbox cannot run Studio, but a collaborator's Studio can be paired to the thread with Lemon Pairing. When one is connected, run your own playtest with the `playtest` skill after the automated checks pass; the `studio` skill lists the tools. When none is connected, ask the thread to send `/pair` from the computer where Studio is open, or ask a collaborator to playtest in the thread's preview. Explain what to check and what result you expect.
+
+A playtest you ran proves what you measured: values, state, console output. It does not prove how the game looks, sounds or feels. Report those parts as not judged, and do not claim they passed until the person confirms them.
 
 ## Results
 

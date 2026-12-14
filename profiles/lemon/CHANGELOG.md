@@ -2,6 +2,24 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-14 · Playtesting in a paired Studio, and fixes from the Backrooms run
+
+> *"Review the Backrooms session: what went wrong, what the feedbacks say, and fix those issues. He needs to understand what Lemon Pairing is, and we need a playtest skill that explains how it works, when a Studio is connected or not and the playtest rules. Use the real Roblox documentation, and cross it with the failures that already happened. The port needs to come without the trailing slash, with port 443. Back claims with a number, and tell him that messages may be dictated. He needs the cron toolset."*
+
+A 75-turn session (about $1.07 to $1.36 in Langfuse, 3.8 hours of active work) showed that the pairing worked, since Lemon made 154 play start and stop calls and took 106 captures, while his skills still said he could not run Studio. The repeated tool errors (`Edit datamodel is not available in Play mode` in about twelve turns, a stale `studio_id`, blocked input injection, code tested before Rojo had synced, a restarted Play session while the person was testing) all had a documented cause that no skill described.
+
+- Added `studio`, the reference for the nine Studio tools the relay allows and `list_connections`: the DataModel table, the error cookbook, the 60-second limit and what is not reachable. It was written from the Roblox Studio MCP and testing-modes documentation and the relay's allowlist, then crossed with the observed failures.
+- Added `playtest`: what Lemon Pairing is, how to tell whether a Studio is connected (no pairing, paired but closed, several Studios), the routine, and what counts as verified, with numbers instead of impressions.
+- `test`, `onboarding` and `controls` no longer say that Lemon cannot play the game. `onboarding` explains Lemon Pairing briefly, and `controls` lists `/playtest` and `/pair`.
+- `serve` now carries what Lemon had patched into his live copy himself (the port next to the URL, checking the sync before a playtest, not deleting files under a live preview), and adds the Address and Port 443 split with no trailing slash, how to read the launch log, expiry in São Paulo time and the operations that kill a Rojo preview (`git switch`, package installs, recursive deletes).
+- `create` posts a short line at each long step and retries a busy Open Cloud once.
+- `SOUL.md` gains two lines: a claim of "works", "clean" or "passed" needs a measurement and the run it came from, and messages may be dictated, so a word that does not fit gets worked out from the thread or asked about before building. The Studio line in Limitations now points to the paired Studio.
+- Added `cronjob` to Lemon's Discord and Telegram toolsets (issue 56).
+
+Closed as resolved or duplicate: 31, 36 and 41. Issue 55 closes with this change. Not part of this change: the `/plan` collision (62), modelling of deformed bodies (61), Rojo crashes (59) and screenshot batching (60).
+
+Not applied to the live agent yet. To apply: run `sync-skills.sh` (it replaces the live `serve`, so this change has to land first), copy `SOUL.md` and set the two `platform_toolsets` lists.
+
 ### 2026-12-14 · Pairing code as a heading
 
 > *"When he sends the message to pair, use Markdown and make the code a level one heading, and if possible make the code a link too, because the code is hard to see in the middle of everything."*

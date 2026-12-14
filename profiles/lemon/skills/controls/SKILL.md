@@ -24,6 +24,7 @@ Present these as direct shortcuts and briefly explain what each procedure helps 
 - **`/modelling`** — create and prepare a custom 3D asset for the game.
 - **`/serve`** — start, reuse or stop the thread's Studio preview.
 - **`/test`** — run available project checks and identify what needs a person's Studio playtest.
+- **`/playtest`** — play the game in a Studio paired to the thread and report what was measured.
 - **`/document`** — record agreed game decisions or update contributor documentation.
 - **`/deliver`** — take work that the group considers ready through the delivery workflow, including its required checks.
 - **`/feedback`** — record positive or negative feedback about Lemon as an issue in the public Pepper repository.
@@ -40,6 +41,7 @@ Focus the general guide on the skills listed above. You also have internal helpe
 
 Present the controls that help a collaborator direct work. Describe the difference between an instruction to the agent and a Hermes command that changes or inspects session behavior.
 
+- **`/pair`** — get a one-time code to connect the thread to Roblox Studio on your computer, so Lemon can playtest there. It needs the Lemon Pairing app.
 - **`/help`** — see the available Hermes commands.
 - **`/context`** — inspect the session’s context usage.
 - **`/reasoning`** — inspect or change the session's reasoning effort.
@@ -74,6 +76,7 @@ Use this as a guide to the level of detail and tone, not as a script. Adjust the
 > - **`/modelling`** — criar e preparar um modelo 3D personalizado para o jogo.
 > - **`/serve`** — abrir ou reutilizar uma prévia no Studio.
 > - **`/test`** — verificar o trabalho e orientar o que testar no Studio.
+> - **`/playtest`** — jogar no seu Studio conectado e contar o que foi medido.
 > - **`/document`** — registrar decisões e mudanças importantes.
 > - **`/deliver`** — entregar o trabalho quando o grupo disser que está pronto.
 > - **`/feedback`** — registrar um elogio ou problema sobre meu trabalho em uma issue pública para o Petri avaliar.

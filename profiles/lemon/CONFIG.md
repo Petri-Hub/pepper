@@ -150,12 +150,12 @@ platforms:
 
 ### 🧰 Tools
 
-Lemon's Discord and Telegram tools cover research, image analysis, tasks, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
+Lemon's Discord and Telegram tools cover research, image analysis, tasks, scheduled routines, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. `cronjob` lets him create and manage scheduled jobs for the group; it was missing, so he could not even list his routines. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
 
 ```yaml
 platform_toolsets:
-  discord: [web, vision, todo, clarify, roblox-assets, studio, terminal, file, code_execution, skills, tts]
-  telegram: [web, vision, todo, clarify, roblox-assets, studio, terminal, file, code_execution, skills, tts]
+  discord: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts]
+  telegram: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts]
 ```
 
 ### 📚 Skills
@@ -189,6 +189,8 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`texture-search-in-polyhaven`](skills/texture-search-in-polyhaven/SKILL.md) | Find Poly Haven texture maps. | — |
 | [`serve`](skills/serve/SKILL.md) | Manage a game's Studio preview. | — |
 | [`test`](skills/test/SKILL.md) | Check changes and coordinate Studio playtesting. | — |
+| [`playtest`](skills/playtest/SKILL.md) | Play the game in a Studio paired with Lemon Pairing: connection states, routine and what counts as verified. | — |
+| [`studio`](skills/studio/SKILL.md) | Paired Studio tools: what each one does, DataModel rules and an error cookbook. | — |
 | [`document`](skills/document/SKILL.md) | Record game decisions and contributor guidance. | — |
 | [`deliver`](skills/deliver/SKILL.md) | Deliver a change through checks and a merge, by pull request or locally. | — |
 
