@@ -171,7 +171,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`feedback`](skills/feedback/SKILL.md) | Record feedback about Lemon as a public issue for triage, with the session ID so Petri can find the Langfuse traces. | — |
 | [`session-id`](skills/session-id/SKILL.md) | Give the current session's ID, which `feedback` loads. | — |
 | [`design`](skills/design/SKILL.md) | Explore gameplay and creative decisions with the group. | — |
-| [`plan`](skills/plan/SKILL.md) | Prepare a group plan and a technical handoff. | — |
+| [`planning`](skills/planning/SKILL.md) | Prepare a group plan and a technical handoff. | — |
 | [`create`](skills/create/SKILL.md) | Scaffold a new, empty game as a local Git repository. | — |
 | [`implement`](skills/implement/SKILL.md) | Implement an agreed feature or fix. | — |
 | [`architecture`](skills/architecture/SKILL.md) | Decide who owns what and how features connect, when planning and before building. | — |
@@ -196,7 +196,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 
 Run [`sync-skills.sh`](sync-skills.sh) with Lemon's existing profile skills directory as its argument when applying this configuration; it requires `rsync` and write access to that directory. It replaces every skill directory in `skills/` in full, since the folder holds only repository-managed skills, including files Lemon changed or added inside them. His other skills remain managed by Hermes. The sandbox image supplies the asset-labeling helper used by `assets-answering`.
 
-Invoke the modelling skill with `/modelling`, or ask Lemon to use it in conversation. Hermes reserves `/model` for its built-in model selection command.
+Lemon recommends `$` shortcuts for his workflow skills (`$planning`, `$create`, `$modelling`, `$feedback`) and loads the matching skill through `skill_view`, reserving `/` for Hermes and plugin commands (`/pair`, `/stop`, `/new`). `planning` and `modelling` also avoid Hermes' built-in `/plan` and `/model` commands, so they stay reachable through Hermes' `/skill` autocomplete as well.
 
 The listed disabled skills are hidden from his prompt but remain installed; new skills are enabled unless explicitly disabled. The setup, preview and test skills describe the toolchain every game shares. `create` carries a bare game template, with Rojo, Wally, StyLua, Selene, Jest, the Studio test scripts and `sleitnick/signal` but no README, license or CI; Hermes copies it into his sandbox with the skill. The template builds games as `<family>/<feature>` folders inside `src/server`, `src/client` and `src/shared` and ships `make check-architecture`, a Python checker whose rules live in `architecture.toml`, so a require that points at nothing or a feature reaching into another fails before Studio does.
 

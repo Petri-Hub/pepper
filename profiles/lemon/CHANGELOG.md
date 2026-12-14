@@ -2,6 +2,19 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-14 · Use $ for skill shortcuts and rename plan to planning
+
+> *"What if in SOUL.md and the controls skill we replace `/` with `$` for skills so they don't collide with Hermes' `/plan`, and rename `plan` to `planning`?"*
+
+Hermes reserves `/plan` for its built-in planning command, so Lemon's `plan` skill was skipped at scan time and never appeared in Discord's `/skill` autocomplete either (issue 62).
+
+- Renamed `plan` to `planning` (mirroring `model` → `modelling`) and added a safe `plan` → `planning` migration to `sync-skills.sh`, so Hermes registers it cleanly and Discord's `/skill` autocomplete can reach it.
+- Switched Lemon's workflow shortcuts in `controls` and `feedback` from `/` to `$` (`$create`, `$design`, `$planning`, `$implement`, `$modelling`, `$serve`, `$test`, `$playtest`, `$document`, `$deliver`, `$feedback`), keeping `/` for Hermes and plugin commands (`/pair`, `/stop`, `/new`, etc.).
+- Added a rule to `SOUL.md` so Lemon recognizes a leading `$<name>` as a request to load that skill with `skill_view` (treating `$plan` as `planning` and ignoring non-skills like `$100`) and uses `$` when recommending skill shortcuts in chat.
+- Updated `CONFIG.md` and the root README's `$create` reference.
+
+Kept prompt-only for now (no Hermes plugin or gateway restart); a deterministic `pre_gateway_dispatch` plugin remains an option later if DeepSeek misses `$` shortcuts in long threads. Not yet applied to the live profile or verified in Discord.
+
 ### 2026-12-14 · Playtesting in a paired Studio, and fixes from the Backrooms run
 
 > *"Review the Backrooms session: what went wrong, what the feedbacks say, and fix those issues. He needs to understand what Lemon Pairing is, and we need a playtest skill that explains how it works, when a Studio is connected or not and the playtest rules. Use the real Roblox documentation, and cross it with the failures that already happened. The port needs to come without the trailing slash, with port 443. Back claims with a number, and tell him that messages may be dictated. He needs the cron toolset."*

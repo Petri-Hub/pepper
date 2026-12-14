@@ -26,7 +26,7 @@ for dir in "$source_dir"/*/; do
     names="$names $name"
 done
 
-# Move the former managed skill before syncing its replacement.
+# Move former managed skills before syncing their replacements.
 if [ -e "$target_dir/model" ] || [ -L "$target_dir/model" ]; then
     if [ -L "$target_dir/model" ] || [ ! -f "$target_dir/model/SKILL.md" ] \
         || ! grep -qx 'name: model' "$target_dir/model/SKILL.md" \
@@ -36,6 +36,17 @@ if [ -e "$target_dir/model" ] || [ -L "$target_dir/model" ]; then
         exit 1
     fi
     mv "$target_dir/model" "$target_dir/modelling"
+fi
+
+if [ -e "$target_dir/plan" ] || [ -L "$target_dir/plan" ]; then
+    if [ -L "$target_dir/plan" ] || [ ! -f "$target_dir/plan/SKILL.md" ] \
+        || ! grep -qx 'name: plan' "$target_dir/plan/SKILL.md" \
+        || ! grep -qx '# Plan the work' "$target_dir/plan/SKILL.md" \
+        || [ -e "$target_dir/planning" ]; then
+        echo "Cannot safely migrate the old plan skill; inspect the destination first." >&2
+        exit 1
+    fi
+    mv "$target_dir/plan" "$target_dir/planning"
 fi
 
 for name in $names; do

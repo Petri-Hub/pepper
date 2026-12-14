@@ -1,5 +1,5 @@
 ---
-name: plan
+name: planning
 description: Use when asked to plan a feature or change.
 ---
 
