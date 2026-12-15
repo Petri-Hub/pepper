@@ -39,7 +39,7 @@ After Petri gives the OK, apply the configuration to the running agent and verif
 
 ## Technologies
 
-Hermes runs all three profiles in Docker. Pepper and Mint use OpenAI models and Modal sandboxes; Lemon uses DeepSeek and a dedicated SSH sandbox for Roblox development. MCP connects external tools, AI Memory keeps long-term context, and GitHub Actions publishes sandbox images and refreshes the Wakapi activity cards.
+Hermes runs all three profiles in Docker. Pepper and Mint use OpenAI models and Modal sandboxes; Lemon uses DeepSeek through OpenCode Go and a dedicated SSH sandbox for Roblox development. MCP connects external tools, AI Memory keeps long-term context, and GitHub Actions publishes sandbox images and refreshes the Wakapi activity cards.
 
 ## Constraints and guidelines
 

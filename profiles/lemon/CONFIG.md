@@ -1,6 +1,6 @@
 # 🍋 Lemon
 
-> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. DeepSeek powers his replies. He shows rough drafts early so the group can steer, and merges a change once the group says it is finished.
+> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. DeepSeek powers his replies, through OpenCode Go. He shows rough drafts early so the group can steer, and merges a change once the group says it is finished.
 
 ## 💬 Platforms
 
@@ -15,27 +15,33 @@
 
 ### 🧠 Model
 
-DeepSeek Flash keeps Lemon's Discord conversations and coding help inexpensive. His API key stays in his private profile.
+DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go does not accept images inside tool results, so screenshots reach him as a description from a second call to the same model. When Go hits a usage limit or is unavailable, he keeps answering on the same Flash model through DeepSeek's API, paid per token with `DEEPSEEK_API_KEY`.
 
 ```yaml
 model:
-  provider: deepseek
-  default: deepseek-flash
-  context_length: 150000
+  provider: opencode-go
+  default: deepseek-v4.1-flash
+  context_length: 200000
+```
+
+```yaml
+fallback_providers:
+  - provider: deepseek
+    model: deepseek-flash
 ```
 
 ### 🤔 Reasoning
 
-Low effort reduces reasoning tokens across Lemon's Discord conversations and development work.
+High effort gives Lemon more room to think through Roblox code and playtest failures by default. It spends more of the Go allowance and makes replies slower, which the subscription makes affordable.
 
 ```yaml
 agent:
-  reasoning_effort: low
+  reasoning_effort: high
 ```
 
 ### 🗜️ Context compression
 
-Lemon uses a 150,000-token working context window and starts compressing near 85% of its usable input budget. This leaves room for new messages and reduces the old context sent on later calls; output-token reservation can make the trigger lower than 127,500 tokens.
+Lemon uses a 200,000-token working context window and starts compressing near 85% of its usable input budget. This leaves room for new messages and reduces the old context sent on later calls; output-token reservation can make the trigger lower than 170,000 tokens.
 
 ```yaml
 compression:

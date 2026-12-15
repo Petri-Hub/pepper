@@ -2,6 +2,12 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Stop describing the context window as matching Lemon's
+
+> *"Context goes up to 200k, only for Lemon."*
+
+Documentation only. Lemon moved to a 200,000-token context, so Mint's CONFIG no longer says the two match. No setting of Mint's changed.
+
 ### 2026-12-09 · NotebookLM over MCP
 
 > *"Connect Mint to NotebookLM too so Bárbara can have podcasts made for her studies, defaulting to Portuguese in the prompt without locking her out of English."*

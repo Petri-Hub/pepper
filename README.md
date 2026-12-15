@@ -28,7 +28,7 @@ Messages from Telegram, Discord and voice reach Pepper through the Hermes gatewa
 |:---:|---|---|---|---|
 | <img src="profiles/pepper/avatar.png" width="48" height="48" alt="Pepper avatar" /> | [Pepper](profiles/pepper/CONFIG.md) | My general-purpose assistant: reminders, crons, GitHub, research, errands | OpenAI | Telegram · Discord · voice |
 | <img src="profiles/mint/avatar.png" width="48" height="48" alt="Mint avatar" /> | [Mint](profiles/mint/CONFIG.md) | Bárbara's personal assistant for everyday help and design work | OpenAI | Telegram · Discord · voice |
-| <img src="profiles/lemon/avatar.png" width="48" height="48" alt="Lemon avatar" /> | [Lemon](profiles/lemon/CONFIG.md) | Discord collaborator for a Roblox game, with his own development workspace | DeepSeek | Discord |
+| <img src="profiles/lemon/avatar.png" width="48" height="48" alt="Lemon avatar" /> | [Lemon](profiles/lemon/CONFIG.md) | Discord collaborator for a Roblox game, with his own development workspace | OpenCode Go | Discord |
 
 ## Philosophy
 
@@ -224,8 +224,10 @@ Markdown   0 hrs 0 mins    ░░░░░░░░░░░░░░░░░�
 - ✅ Keep the game's repository in his workspace.
 - ✅ Create Lemon's GitHub App for branches and pull requests.
 - ✅ Langfuse tracing in the shared Hermes project under `lemon`.
-- ✅ Low reasoning and a 500-turn cap.
-- ✅ 150,000-token context with compression at 85%.
+- ✅ A 500-turn cap.
+- ✅ 200,000-token context with compression at 85%.
+- ✅ Run DeepSeek through OpenCode Go with high reasoning.
+- ✅ Fall back to DeepSeek's API when OpenCode Go hits a limit.
 - ✅ São Paulo time.
 - ✅ Context-window percentage shown in final reply footers.
 - ✅ Verbose tool progress available in Discord.

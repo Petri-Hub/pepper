@@ -2,6 +2,21 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Move DeepSeek to OpenCode Go, with 200k context and high reasoning
+
+> *"I've just bought OpenCode Go, wire it only for Lemon. The model remains the same, DeepSeek, but context goes up to 200k, and reasoning at high as default. Add a fallback to DeepSeek API tokens."*
+
+- Changed `model.provider` from `deepseek` to `opencode-go` and `model.default` from `deepseek-flash` to `deepseek-v4.1-flash`, Go's ID for the same Flash model. Side tasks on `auto` follow the main model.
+- Raised `model.context_length` from 150,000 to 200,000. Compression stays at 85%.
+- Raised `agent.reasoning_effort` from `low` to `high`.
+- Added `fallback_providers` with `deepseek-flash` on DeepSeek's API, so Go's 5-hour, weekly and monthly limits move him to per-token billing instead of stopping his replies.
+- Added `OPENCODE_GO_API_KEY` to `.env.example`. `DEEPSEEK_API_KEY` stays, now for the fallback.
+- Hermes disables images in tool results on Go, so `vision_analyze` and Studio captures go through a text description from the same model instead of reaching him natively.
+
+No lab change is needed: the provider is built into Hermes and the key lives in his profile `.env`.
+
+Applied to the live profile on 2026-12-15 without a restart, after backing up `config.yaml` to `backups/20261215-opencode-go/` in his profile. A text reply and a `vision_analyze` call on a test image both succeeded through the running gateway on `opencode-go` with `deepseek-v4.1-flash`. The fallback has not been exercised end to end, and a Studio capture has not been tried in Discord yet.
+
 ### 2026-12-15 · Add zrok2 tunnel redundancy alongside Cloudflare Quick Tunnels
 
 > *"Cloudflare is limiting the tunnels, which makes it so no one can connect in Rojo. Add zrok2 as a tunnel alternative so Lemon can fall back when one provider is rate-limiting."*
