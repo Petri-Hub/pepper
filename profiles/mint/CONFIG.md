@@ -41,7 +41,7 @@ agent:
 
 ### 🗜️ Context compression
 
-Mint uses a 150,000-token working context window and starts compressing near 85% of its usable input budget, matching Lemon. Output-token reservation can make the trigger lower than 127,500 tokens.
+Mint uses a 150,000-token working context window and starts compressing near 85% of its usable input budget. Output-token reservation can make the trigger lower than 127,500 tokens.
 
 ```yaml
 compression:
