@@ -15,7 +15,7 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 No lab change is needed: the provider is built into Hermes and the key lives in his profile `.env`.
 
-Not yet applied to the live profile: `OPENCODE_GO_API_KEY` has to be added to his `.env`, the Go workspace needs the Global region enabled for DeepSeek, and replies, reasoning and screenshots still need verifying in Discord.
+Applied to the live profile on 2026-12-15 without a restart, after backing up `config.yaml` to `backups/20261215-opencode-go/` in his profile. A text reply and a `vision_analyze` call on a test image both succeeded through the running gateway on `opencode-go` with `deepseek-v4.1-flash`. The fallback has not been exercised end to end, and a Studio capture has not been tried in Discord yet.
 
 ### 2026-12-15 · Add zrok2 tunnel redundancy alongside Cloudflare Quick Tunnels
 
