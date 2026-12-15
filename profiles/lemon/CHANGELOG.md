@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Let Lemon edit his projects' AGENTS.md without an approval
+
+> *"He needs to be able to edit the AGENTS.md file. How can we deactivate this protection?"*
+
+Hermes asks a person to approve every write to an agent-instruction file, even with auto-approve on. While Lemon was updating a game's feature table, the prompt went unanswered for five minutes and the edit was blocked (issue 68).
+
+- Set `security.protected_instruction_files` to `false`. There is no per-file option, so it also covers `CLAUDE.md`, `.cursorrules`, project `.hermes/` files and project files named `SOUL.md`. His own soul is outside his sandbox and unaffected.
+
+Applied to the live profile on 2026-12-15 without a restart, after backing up `config.yaml` to `backups/20261215-instruction-files/` in his profile. Through the running gateway he created an `AGENTS.md` with `write_file` and changed it with `patch`, with no approval prompt.
+
 ### 2026-12-15 · Move DeepSeek to OpenCode Go, with 200k context and high reasoning
 
 > *"I've just bought OpenCode Go, wire it only for Lemon. The model remains the same, DeepSeek, but context goes up to 200k, and reasoning at high as default. Add a fallback to DeepSeek API tokens."*
