@@ -37,6 +37,7 @@ printf '%s\n' \
     "MODAL_TOKEN_ID=$MODAL_TOKEN_ID" \
     "MODAL_TOKEN_SECRET=$MODAL_TOKEN_SECRET" > /etc/environment
 
+# Rojo Share tunnel — optional default provider order forwarded to SSH sessions
 if [ -n "${ROJO_SHARE_TUNNEL:-}" ]; then
     printf 'ROJO_SHARE_TUNNEL=%s\n' "$ROJO_SHARE_TUNNEL" >> /etc/environment
 fi
