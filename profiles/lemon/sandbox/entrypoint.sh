@@ -37,6 +37,11 @@ printf '%s\n' \
     "MODAL_TOKEN_ID=$MODAL_TOKEN_ID" \
     "MODAL_TOKEN_SECRET=$MODAL_TOKEN_SECRET" > /etc/environment
 
+# Rojo Share tunnel — optional default provider order forwarded to SSH sessions
+if [ -n "${ROJO_SHARE_TUNNEL:-}" ]; then
+    printf 'ROJO_SHARE_TUNNEL=%s\n' "$ROJO_SHARE_TUNNEL" >> /etc/environment
+fi
+
 # SSH identity — reuse the persistent key or create it on first startup
 if [ ! -s /var/lib/lemon/ssh/ssh_host_ed25519_key ]; then
     ssh-keygen -q -t ed25519 -N '' -f /var/lib/lemon/ssh/ssh_host_ed25519_key

@@ -250,7 +250,7 @@ auxiliary:
 
 ### 🖥️ Workspace
 
-Lemon's terminal and file tools use a persistent lab container over SSH, isolated from the shared Hermes container. Games are checked out under `/home/lemon/workspace/projects`, and only his SSH key grants access. A game made with `create` is a local Git repository without a remote until Petri creates its GitHub repository. roblox-with-swe stays checked out as a reference, but his soul retires it from further work. The image carries Blender, `ripgrep`, `jq`, Rokit and `cloudflared`; the project pins its Roblox tools separately. Blender scripts can use `bpy` through Blender's bundled Python in background mode. Modeling and export run locally; renders, including previews, go to Modal because the lab has no GPU.
+Lemon's terminal and file tools use a persistent lab container over SSH, isolated from the shared Hermes container. Games are checked out under `/home/lemon/workspace/projects`, and only his SSH key grants access. A game made with `create` is a local Git repository without a remote until Petri creates its GitHub repository. roblox-with-swe stays checked out as a reference, but his soul retires it from further work. The image carries Blender, `ripgrep`, `jq`, Rokit, `cloudflared` and `zrok2`; the project pins its Roblox tools separately. Blender scripts can use `bpy` through Blender's bundled Python in background mode. Modeling and export run locally; renders, including previews, go to Modal because the lab has no GPU.
 
 The workspace can run the game's automated tests through OCALE, alongside formatting, linting and build checks. FFmpeg and ffprobe inspect and convert media for audio previews.
 
