@@ -10,6 +10,8 @@ ARG ROKIT_VERSION=1.2.0
 ARG ROKIT_SHA256=951a7f3ec3d2a5e021fd1867d32f69f010ee4c2927f644b759578afc59c65fc0
 ARG CLOUDFLARED_VERSION=2026.10.7
 ARG CLOUDFLARED_SHA256=1f99fb518b83dec2ba8d870a7cc991d82a77e6196295a3d2754ba17ab9f91872
+ARG ZROK_VERSION=2.0.12
+ARG ZROK_SHA256=36ef9f8637ca241d50a9af5055e6625cca66dea58ee4b77863ace6638c8e9302
 
 # Environment — Lemon's home and Rokit shims for project tools
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -51,6 +53,7 @@ RUN python3 -m venv /opt/modal \
 RUN useradd --create-home --shell /bin/bash lemon \
     && install -d -o lemon -g lemon -m 0755 /home/lemon/workspace \
     && install -d -o lemon -g lemon -m 0700 /home/lemon/.ssh \
+    && install -d -o lemon -g lemon -m 0700 /home/lemon/.zrok2 \
     && install -d -m 0700 /var/lib/lemon/ssh
 
 # Rokit — projects pin their own Roblox tool versions
@@ -69,6 +72,15 @@ RUN test "$(dpkg --print-architecture)" = amd64 \
     && echo "${CLOUDFLARED_SHA256}  /tmp/cloudflared" | sha256sum -c - \
     && install -m 0755 /tmp/cloudflared /usr/local/bin/cloudflared \
     && rm /tmp/cloudflared
+
+# zrok — zrok2 is used by Rojo Share alongside cloudflared for tunnel redundancy
+RUN test "$(dpkg --print-architecture)" = amd64 \
+    && curl -fsSL -o /tmp/zrok.tar.gz \
+        "https://github.com/openziti/zrok/releases/download/v${ZROK_VERSION}/zrok_${ZROK_VERSION}_linux_amd64.tar.gz" \
+    && echo "${ZROK_SHA256}  /tmp/zrok.tar.gz" | sha256sum -c - \
+    && tar -xzOf /tmp/zrok.tar.gz zrok2 > /usr/local/bin/zrok2 \
+    && chmod 0755 /usr/local/bin/zrok2 \
+    && rm /tmp/zrok.tar.gz
 
 # Rokit shims — install them in Lemon's home as his own user
 USER lemon

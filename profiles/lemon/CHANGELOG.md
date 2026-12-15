@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Add zrok2 tunnel redundancy alongside Cloudflare Quick Tunnels
+
+> *"Cloudflare is limiting the tunnels, which makes it so no one can connect in Rojo. Add zrok2 as a tunnel alternative so Lemon can fall back when one provider is rate-limiting."*
+
+Cloudflare Quick Tunnels hit undocumented provisioning rate limits (error 1015) from the lab's single IP when Lemon opened previews across concurrent Discord threads. `rojo-share` v0.2.0 now supports both `zrok2` and `cloudflared` behind its WebSocket heartbeat proxy, with `--tunnel` fallback orders and error hints naming alternative providers.
+
+- Added a pinned, SHA256-verified `zrok2` (`2.0.12`) binary and `/home/lemon/.zrok2` state directory to `sandbox/Dockerfile` alongside `cloudflared`, and forwarded optional `ROJO_SHARE_TUNNEL` in `sandbox/entrypoint.sh` so SSH sessions inherit the lab's default tunnel order.
+- Updated `skills/serve/SKILL.md` to start previews with `--tunnel zrok,cloudflare`, document `--tunnel` switching on rate limits or reachability issues, and keep `Studio URL` examples provider-agnostic.
+- Bumped `rojo-share` to `0.2.0` in `skills/create/template/rokit.toml`, and updated `sandbox/README.md` and `CONFIG.md`.
+
+Not yet applied to the live profile or sandbox: the updated `lemon-sandbox` image needs to be published and pulled, the lab still needs a persistent `/home/lemon/.zrok2` volume and one-time `zrok2 enable <token>`, existing games need their `rokit.toml` bumped to `Petri-Hub/rojo-share@0.2.0`, and `serve` needs to be synced to the live Hermes profile.
+
 ### 2026-12-14 · Prefer Creator Store assets over custom 3D modelling, and v1 live apply
 
 > *"Neither modelling prompt worked, and 3D assets are a better path. Keep the modelling skill for now, but assets is the right way — we just lose control in general."*

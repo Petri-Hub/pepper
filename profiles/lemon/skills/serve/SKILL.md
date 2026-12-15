@@ -23,11 +23,11 @@ workspace/
 
 ## Preview
 
-Rojo Share starts Rojo and a Cloudflare Quick Tunnel for the project. Check whether this thread already has a working preview and reuse it. If it does not, start one from the worktree root using a terminal session that can keep the process running:
+Rojo Share starts Rojo, a heartbeat proxy and a temporary public HTTPS tunnel (`zrok2` or Cloudflare Quick Tunnel) for the project. Check whether this thread already has a working preview and reuse it. If it does not, start one from the worktree root using a terminal session that can keep the process running:
 
 ```sh
-# Start the thread's Studio preview.
-rojo-share serve default.project.json
+# Start the thread's Studio preview (prefers zrok2, falls back to Cloudflare).
+rojo-share serve default.project.json --tunnel zrok,cloudflare
 ```
 
 | Setting | Default | Purpose |
@@ -35,6 +35,7 @@ rojo-share serve default.project.json
 | `default.project.json` | — | The project file to sync with Studio. |
 | `--rojo-port` | `34872` | Rojo's local port; concurrent previews need different available ports. |
 | `--duration` | `1h` | How long the preview stays open. |
+| `--tunnel` | `cloudflare` | Tunnel provider (`zrok`, `cloudflare`, `auto`) or comma-separated fallback order such as `zrok,cloudflare` (also reads `ROJO_SHARE_TUNNEL`). |
 
 If the default port is in use, choose an available port with `--rojo-port`. Keep the process, port, worktree and expiry associated with this thread so you can check or stop the right preview later. Do not interrupt another thread's preview.
 
@@ -44,11 +45,11 @@ Wait for `Studio URL`, which Rojo Share prints within seconds, after checking th
 
 Send the Studio URL, its port and the expiry to the people in the thread, then explain how to connect the Rojo Studio plugin if needed. The URL gives its holder access to the development server while the preview is running; do not post it elsewhere.
 
-- **Address and port, written separately.** Always print the port next to the URL, on the same line. For a tunnel the port is `443`, for example `https://<tunnel>.trycloudflare.com (port 443)`. In the plugin, the host goes in **Address** and `443` in **Port**. When the local Rojo port differs from the default `34872`, name it too, and name the port again when someone asks about the preview later.
+- **Address and port, written separately.** Always print the port next to the URL, on the same line. For a tunnel the port is `443`, for example `https://<id>.shares.zrok.io (port 443)` or `https://<tunnel>.trycloudflare.com (port 443)`. In the plugin, the host goes in **Address** and `443` in **Port**. When the local Rojo port differs from the default `34872`, name it too, and name the port again when someone asks about the preview later.
 - **No trailing slash.** Write the address exactly as Rojo Share prints it. A `/` at the end of the address stops Studio from connecting, so never add one, and when you quote it in a sentence, leave punctuation out of the link.
 - **Times in São Paulo time.** Say when the preview expires in the group's local time (UTC-3), not UTC.
 
-If startup fails, tell the thread what happened and do not claim the preview is ready. Cloudflare can rate-limit tunnel creation; avoid repeated retries after a rate-limit error.
+If startup fails, read the error line: Rojo Share names the cause and suggests the alternative `--tunnel` provider when one tunnel fails (for example, Cloudflare rate-limiting new tunnels with error 1015, or `zrok2` hitting its daily quota or not being enabled). Switch to the suggested `--tunnel` option instead of retrying a rate-limited provider in a loop, and if a collaborator reports trouble reaching one tunnel domain, restart with the other `--tunnel` provider. If every available tunnel fails, tell the thread what happened and do not claim the preview is ready.
 
 ## Keep the preview alive
 

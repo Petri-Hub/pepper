@@ -1,6 +1,6 @@
 # Lemon's development image
 
-This Debian Trixie image gives Lemon a persistent Linux workspace with SSH access. It includes Blender, Git, Make, pre-commit, Rokit and `cloudflared`, an asset-preview labeling helper with Pillow, and Roblox Assets MCP 0.4.0 in `/opt/roblox-assets-mcp`. Debian supplies Blender, Python and NumPy; Blender's Python includes `bpy` for scripts run with `blender --background --python script.py`, and its FBX exporter needs NumPy. The MCP package is installed separately in a virtual environment. For a project with a `rokit.toml`, run `rokit install` in its checkout to install its pinned tools. The image has no game-specific tool versions or source files; projects can add other tools as needed.
+This Debian Trixie image gives Lemon a persistent Linux workspace with SSH access. It includes Blender, Git, Make, pre-commit, Rokit, `cloudflared` and `zrok2`, an asset-preview labeling helper with Pillow, and Roblox Assets MCP 0.4.0 in `/opt/roblox-assets-mcp`. Debian supplies Blender, Python and NumPy; Blender's Python includes `bpy` for scripts run with `blender --background --python script.py`, and its FBX exporter needs NumPy. The MCP package is installed separately in a virtual environment. For a project with a `rokit.toml`, run `rokit install` in its checkout to install its pinned tools. The image has no game-specific tool versions or source files; projects can add other tools as needed.
 
 The image currently targets Linux x86-64, matching the lab host and GitHub Actions runner.
 
@@ -27,4 +27,4 @@ The lab will run this image on its Docker network, mount a persistent volume at 
 
 Only the `lemon` user can log in, with a public key. The image contains no checkout, SSH client private key, Roblox credential or GitHub App credential. Those belong to the running service and workspaces.
 
-For remote Studio previews, Rojo Share uses Cloudflare Quick Tunnels through `cloudflared`, alongside the project-pinned Rojo and Rojo Share tools.
+For remote Studio previews, Rojo Share supports both `zrok2` and Cloudflare Quick Tunnels (`cloudflared`), alongside the project-pinned Rojo and Rojo Share tools. Persist `/home/lemon/.zrok2` in the lab separately from the backed-up workspace and run `zrok2 enable <token>` once as `lemon` so the enabled environment survives container replacements without putting the token in the image or repository. Setting an optional `ROJO_SHARE_TUNNEL` environment variable (such as `zrok,cloudflare`) on the container forwards that default tunnel order to SSH sessions.
