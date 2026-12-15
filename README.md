@@ -225,6 +225,7 @@ Markdown   0 hrs 0 mins    ░░░░░░░░░░░░░░░░░�
 - ✅ Create Lemon's GitHub App for branches and pull requests.
 - ✅ Langfuse tracing in the shared Hermes project under `lemon`.
 - ✅ A 500-turn cap.
+- ✅ Let Lemon edit his projects' AGENTS.md without approval.
 - ✅ 200,000-token context with compression at 85%.
 - ✅ Run DeepSeek through OpenCode Go with high reasoning.
 - ✅ Fall back to DeepSeek's API when OpenCode Go hits a limit.

@@ -78,6 +78,15 @@ agent:
   disabled_toolsets: [session_search]
 ```
 
+### 📝 Instruction files
+
+Keeping a game's `AGENTS.md` current is part of Lemon's feature work, and Hermes' default asks a person to approve every write to it, which stalled him for five minutes and then blocked the edit. The setting also covers `CLAUDE.md`, `.cursorrules`, a project's `.hermes/` files and any project file named `SOUL.md`. His own soul lives in the Hermes container, outside his workspace.
+
+```yaml
+security:
+  protected_instruction_files: false
+```
+
 ### 🧠 Built-in memory
 
 Lemon's built-in agent notes and user profile are off while his role takes shape. New sessions omit both memory blocks and the built-in memory tool; the private files remain available for later review. His skills remain enabled.
