@@ -15,13 +15,19 @@
 
 ### 🧠 Model
 
-DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go does not accept images inside tool results, so screenshots reach him as a description from a second call to the same model.
+DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go does not accept images inside tool results, so screenshots reach him as a description from a second call to the same model. When Go hits a usage limit or is unavailable, he keeps answering on the same Flash model through DeepSeek's API, paid per token with `DEEPSEEK_API_KEY`.
 
 ```yaml
 model:
   provider: opencode-go
   default: deepseek-v4.1-flash
   context_length: 200000
+```
+
+```yaml
+fallback_providers:
+  - provider: deepseek
+    model: deepseek-flash
 ```
 
 ### 🤔 Reasoning
