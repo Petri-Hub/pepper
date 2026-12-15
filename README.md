@@ -131,7 +131,7 @@ Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░�
 ```rust
 Total Time: 0 hrs 0 mins
 
-No activity tracked
+Markdown   0 hrs 0 mins    ░░░░░░░░░░░░░░░░░░░░░░░░░   00.00 %
 ```
 
 <!--END_SECTION:lemon-->
