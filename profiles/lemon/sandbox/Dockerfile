@@ -6,6 +6,8 @@ LABEL org.opencontainers.image.title="lemon-sandbox" \
       org.opencontainers.image.source="https://github.com/Petri-Hub/pepper"
 
 # Pinned releases — verify downloads against their published checksums
+ARG BLENDER_VERSION=5.3.1
+ARG BLENDER_SHA256=32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
 ARG ROKIT_VERSION=1.2.0
 ARG ROKIT_SHA256=951a7f3ec3d2a5e021fd1867d32f69f010ee4c2927f644b759578afc59c65fc0
 ARG CLOUDFLARED_VERSION=2026.10.7
@@ -20,13 +22,23 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # System packages — remove generated SSH host keys in the same image layer
 RUN apt-get update && apt-get install --no-install-recommends -y \
-        blender \
         ca-certificates \
         curl \
         ffmpeg \
         fonts-dejavu-core \
         git \
         jq \
+        libgl1 \
+        libice6 \
+        libsm6 \
+        libx11-6 \
+        libxext6 \
+        libxfixes3 \
+        libxi6 \
+        libxkbcommon0 \
+        libxrender1 \
+        libxt6t64 \
+        libxxf86vm1 \
         make \
         openssh-server \
         pre-commit \
@@ -35,10 +47,23 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
         python3-venv \
         ripgrep \
         unzip \
+        xz-utils \
     && rm -f /etc/ssh/ssh_host_*
 
 # Package indexes — remove them after installation
 RUN rm -rf /var/lib/apt/lists/*
+
+# Blender — the official build, at the same version as the Modal render image
+RUN test "$(dpkg --print-architecture)" = amd64 \
+    && curl -fsSL -o /tmp/blender.tar.xz \
+        "https://download.blender.org/release/Blender${BLENDER_VERSION%.*}/blender-${BLENDER_VERSION}-linux-x64.tar.xz" \
+    && echo "${BLENDER_SHA256}  /tmp/blender.tar.xz" | sha256sum -c - \
+    && mkdir /opt/blender \
+    && tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1 --no-same-owner \
+    && rm /tmp/blender.tar.xz \
+    && ln -s /opt/blender/blender /usr/local/bin/blender \
+    && HOME=/tmp blender --background --python-exit-code 1 \
+        --python-expr "import bpy, numpy; assert bpy.app.version_string == '${BLENDER_VERSION}'"
 
 # Roblox Assets MCP — install once in the image, not on each SSH connection
 RUN python3 -m venv /opt/roblox-assets-mcp \
