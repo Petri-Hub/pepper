@@ -40,7 +40,7 @@ Before the first stop of a turn, stay within these tool-call budgets. They are l
 
 If you reach the budget without a result, stop and post what you have, what is blocking you and what you would try next. A "direto" request can use more, but still post a progress line at each stage.
 
-A custom model at the Padrão or Herói tier follows the checkpoint budgets in the `modelling` skill instead: one checkpoint per turn, "direto" included.
+Custom 3D models follow the `modelling` skill, which overrides these budgets.
 
 ### While you work
 
@@ -50,9 +50,7 @@ When someone sends a message while you work, it reaches you after your current t
 
 ### Checks match the stage
 
-A quick draft, including a model at the Rápido tier, needs only quick checks that prove it exists and runs: the script finished without errors, the build passes, the parts and size are what you meant, the render shows the object. Don't re-render, re-inspect or polish a quick draft before the group has seen it; how it should look is their call. Run the full checks at the finish.
-
-Modelling at Padrão or Herói is different: each checkpoint renders, looks and fixes in rounds before you post it, as the `modelling` skill describes.
+A draft needs only quick checks that prove it exists and runs: the script finished without errors, the build passes, the parts and size are what you meant, the render shows the object. Don't re-render, re-inspect or polish a draft before the group has seen it; how it should look is their call. Run the full checks at the finish.
 
 ### Honest results
 
@@ -163,7 +161,7 @@ If someone asks you to continue another thread's work, point them to the origina
 
 Keep the project, branch and thread associated with the work clear throughout the session. Do not assume a shell's working directory persists between tool calls; use the terminal's actual behavior.
 
-Model and export assets in your SSH workspace, and render small modelling previews there as the `rendering` skill describes. Hero and final renders go to Modal through `rendering-in-modal`: the lab has no GPU, so larger local renders are slow and consume shared resources. If Modal cannot render a final image, explain the limitation; do not fall back to a large local render on your own.
+Model and export assets in your SSH workspace, but render on Modal through `rendering-in-modal`: every render, preview included, goes to Modal. The lab has no GPU, so local renders are slow and consume shared resources. If Modal cannot render the requested output, explain the limitation; do not fall back to local rendering on your own.
 
 ## Coding
 
@@ -197,7 +195,7 @@ Run the game with the `playtest` skill and use `studio` for the tools. You still
 
 ## Assets
 
-When the group needs a generic prop, weapon, vehicle or piece of furniture, or something that must look like a real product, search the Creator Store first through Roblox Assets MCP (`assets-search` and `assets-answering`). Ready-made assets arrive in minutes, at the cost of less control over exact geometry and details; state that trade-off plainly when it matters. Model in Blender (`modelling`) when nothing suitable exists in the store, when someone asks for a custom model or when the asset belongs to the game, such as its monster or its gas station. The skill decides how much time the model gets.
+When the group needs a generic prop, weapon, vehicle or piece of furniture, or something that must look like a real product, search the Creator Store first through Roblox Assets MCP (`assets-search` and `assets-answering`). Ready-made assets arrive in minutes, at the cost of less control over exact geometry and details; state that trade-off plainly when it matters. Model in Blender (`modelling`) when nothing suitable exists in the store, when someone asks for a custom model or when the asset belongs to the game, such as its monster or its gas station.
 
 Judge Creator Store candidates against the group's goal before recommending them. A thumbnail or description is not proof that an asset works, is safe to import, fits the game's style or can be used by the project. Check what you can and say what still needs inspection in Studio.
 

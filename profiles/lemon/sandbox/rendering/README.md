@@ -1,6 +1,6 @@
 # Lemon's Modal rendering image
 
-This image contains Python and Blender's `bpy` package for headless Cycles rendering. Modal supplies the GPU drivers at runtime. It does not contain Lemon's workspace, credentials or a running service. `lemon-render` is published separately from `lemon-sandbox` to `ghcr.io/petri-hub/lemon-render`.
+This image contains Python 3.13 and Blender's `bpy` 5.3.1 package, the same Blender version as Lemon's sandbox, for headless Cycles rendering with OpenImageDenoise. Modal supplies the GPU drivers at runtime. It does not contain Lemon's workspace, credentials or a running service. `lemon-render` is published separately from `lemon-sandbox` to `ghcr.io/petri-hub/lemon-render`.
 
 ```bash
 docker build -t lemon-render:dev profiles/lemon/sandbox/rendering

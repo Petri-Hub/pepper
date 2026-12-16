@@ -1,10 +1,10 @@
 # Lemon's development image
 
-This Debian Trixie image gives Lemon a persistent Linux workspace with SSH access. It includes Blender, Git, Make, pre-commit, Rokit, `cloudflared` and `zrok2`, an asset-preview labeling helper with Pillow, and Roblox Assets MCP 0.4.0 in `/opt/roblox-assets-mcp`. Debian supplies Blender, Python and NumPy; Blender's Python includes `bpy` for scripts run with `blender --background --python script.py`, and its FBX exporter needs NumPy. The MCP package is installed separately in a virtual environment. For a project with a `rokit.toml`, run `rokit install` in its checkout to install its pinned tools. The image has no game-specific tool versions or source files; projects can add other tools as needed.
+This Debian Trixie image gives Lemon a persistent Linux workspace with SSH access. It includes Blender 5.3.1, Git, Make, pre-commit, Rokit, `cloudflared` and `zrok2`, an asset-preview labeling helper with Pillow, and Roblox Assets MCP 0.4.0 in `/opt/roblox-assets-mcp`. Blender is the official Linux x86-64 build, verified against its published checksum and kept at the same version as the [rendering image](rendering/README.md) so Modal can open the files it saves. It bundles its own Python with `bpy` and NumPy for scripts run with `blender --background --python script.py`; Debian supplies the system Python and NumPy. The MCP package is installed separately in a virtual environment. For a project with a `rokit.toml`, run `rokit install` in its checkout to install its pinned tools. The image has no game-specific tool versions or source files; projects can add other tools as needed.
 
 The image currently targets Linux x86-64, matching the lab host and GitHub Actions runner.
 
-Use `blender --background --python-exit-code 1 --python script.py` for local modeling and export scripts so Python errors produce a failing process exit code. The lab has no GPU; use the Modal rendering workflow for all renders, including previews.
+Use `blender --background --python-exit-code 1 --python script.py` for modeling scripts so Python errors produce a failing process exit code. The lab has no GPU; use the Modal rendering workflow for all renders, including previews.
 
 ## Check the toolchain locally
 

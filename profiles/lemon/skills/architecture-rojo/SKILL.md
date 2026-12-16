@@ -149,4 +149,6 @@ The example expects the template's `core/characters` and `Packages.Signal`, whic
 - **`script.Parent` in an `init.luau`.** See Paths above.
 - **Requiring through a variable you build.** `require(features[name])` hides the dependency from the checker and from the reader.
 - **Copying the whole example.** A horror game does not need sprint; take the pattern, not the feature.
+- **Forgetting the module return.** Every feature `init.luau` is a ModuleScript: the bootstrap fails with `Module code did not return exactly one value` if the file ends without `return {}` (or a table surface). Add the return even when the feature only runs side effects at load.
+- **Using `Position` on Parts in project or `.model.json` files.** Rojo writes the literal `Position` property instead of a CFrame, so the part lands at the origin and looks buried below the ground. Always write an explicit `CFrame`: `"CFrame": {"CFrame": {"position": [x, y, z], "orientation": [[1,0,0],[0,1,0],[0,0,1]]}}`, then check the built `.rbxlx` contains `CoordinateFrame name="CFrame"` with the expected numbers.
 - **Editing the bootstrap scripts to start a feature.** `init.server.luau` and `init.client.luau` start every feature that has an `init.luau`. A feature that does not start is missing that file.
