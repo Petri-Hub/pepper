@@ -33,6 +33,17 @@ scratchpad/2026-12-18-1234567890-scarecrow/
 
 ## Workflow
 
+```mermaid
+flowchart LR
+  ctx["1. Context<br/>game docs, thread"] --> spec["2. Specification<br/>request.md, spec.md"]
+  spec --> model["3. Modelling<br/>build, render, fix"]
+  model -- "review renders" --> A["Reviewer A<br/>spec and request"]
+  model -- "review renders" --> B["Reviewer B<br/>the look"]
+  A -- report --> fix["Fix structural defects"]
+  B -- report --> fix
+  fix --> deliver["5. Delivery<br/>1440 px renders"]
+```
+
 ### 1. Context (when the model belongs to a game)
 
 Read what the game already looks like before you decide anything: its `AGENTS.md`, README and docs in `projects/<game>`, existing models or screenshots, and the thread's earlier messages. A model built without this drifts from the game's style, scale and mood, and the group has to ask for it again. Skip this phase for a standalone request with no game behind it.
