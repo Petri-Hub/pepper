@@ -177,12 +177,25 @@ platforms:
 
 ### 🧰 Tools
 
-Lemon's Discord and Telegram tools cover research, image analysis, tasks, scheduled routines, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. `cronjob` lets him create and manage scheduled jobs for the group; it was missing, so he could not even list his routines. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call. `delegation` lets him start sub-agents, which the `modelling` skill uses for its two reviewers.
+Lemon's Discord and Telegram tools cover research, image analysis, tasks, scheduled routines, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. `cronjob` lets him create and manage scheduled jobs for the group; it was missing, so he could not even list his routines. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call. `delegation` lets him start sub-agents, which the `modelling` skill uses for its two reviewers. `image_gen` supplies `image_generate`, set up under Image generation.
 
 ```yaml
 platform_toolsets:
-  discord: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts, delegation]
-  telegram: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts, delegation]
+  discord: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts, delegation, image_gen]
+  telegram: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts, delegation, image_gen]
+```
+
+### 🖼️ Image generation
+
+Lemon generates images through Pollinations with one model, `microsoft/mai-image-2.7-flash`, chosen for its low price per image. Hermes has no Pollinations provider, so the OpenAI image plugin points at Pollinations' OpenAI-compatible endpoint and sends the model name as is. The `image_generate` tool takes no model argument, so he can't pick another one.
+
+```yaml
+image_gen:
+  provider: openai
+  openai:
+    base_url: https://gen.pollinations.ai/v1
+    key_env: POLLINATIONS_API_KEY
+    model: microsoft/mai-image-2.7-flash
 ```
 
 ### 🤝 Delegation
