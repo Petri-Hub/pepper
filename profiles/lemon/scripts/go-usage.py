@@ -44,17 +44,28 @@ def describe_reset(reset, now):
     return f"{reset.day} {MONTHS[reset.month - 1]}"
 
 
+def usage_color(percent):
+    if percent >= 80:
+        return "🟥"
+    if percent >= 50:
+        return "🟨"
+    return "🟩"
+
+
+def usage_bar(percent):
+    filled = min(10, max(0, round(percent / 10)))
+    return usage_color(percent) * filled + "⬛" * (10 - filled)
+
+
 def describe_window(label, window, now):
     percent = round(window["percent"])
-    filled = min(10, max(0, round(percent / 10)))
-    bar = "▓" * filled + "░" * (10 - filled)
     reset = datetime.fromisoformat(window["resetsAt"]).astimezone(TIMEZONE)
-    return f"{label:<8}{bar} {percent:>3}%  reseta {describe_reset(reset, now)}"
+    return f"{usage_bar(percent)}  **{label}** {percent}% · {describe_reset(reset, now)}"
 
 
 def build_message(usage, now):
     lines = [describe_window(label, usage[key], now) for key, label in WINDOWS]
-    return "\n".join([f"# [🍋] Uso do OpenCode Go ({now:%H:%M})", "```", *lines, "```"])
+    return "\n".join([f"# [🍋] Uso do OpenCode Go ({now:%H:%M})", *lines])
 
 
 if __name__ == "__main__":

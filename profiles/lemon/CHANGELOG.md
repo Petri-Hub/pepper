@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Color the OpenCode Go usage report
+
+> *"Any suggestion to make it more colorful? And possibly drop the snippet?"*
+
+The usage report no longer uses a code block. Each limit is one line with a bar of emoji squares, green below 50%, yellow from 50% and red from 80%.
+
+Applied to the live profile on 2026-12-15 and verified with one run triggered by hand.
+
 ### 2026-12-15 · Post the OpenCode Go usage twice a day
 
 > *"I want a cron job that continuously tells how much usage we have. Same place as the feedback one, only OpenCode, at 5am and 18h, with the hour big: # [🍋] Uso do OpenCode Go (18:00)."*
