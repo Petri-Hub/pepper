@@ -45,7 +45,7 @@ Wait for `Studio URL`, which Rojo Share prints within seconds, after checking th
 
 Send the Studio URL, its port and the expiry to the people in the thread, then explain how to connect the Rojo Studio plugin if needed. The URL gives its holder access to the development server while the preview is running; do not post it elsewhere.
 
-- **Address and port, written separately.** Always print the port next to the URL, on the same line. For a tunnel the port is `443`, for example `https://<id>.shares.zrok.io (port 443)` or `https://<tunnel>.trycloudflare.com (port 443)`. In the plugin, the host goes in **Address** and `443` in **Port**. When the local Rojo port differs from the default `34872`, name it too, and name the port again when someone asks about the preview later.
+- **Address and port, written separately.** Always print the port next to the URL, on the same line. For a tunnel the port is `443`, for example `https://<id>.shares.zrok.io (port 443)` or `https://<tunnel>.trycloudflare.com (port 443)`. In the plugin, the host goes in **Address** and `443` in **Port**. The Rojo 7 plugin uses HTTPS only when the Address includes the `https://` scheme; a bare host with port `443` sends plain HTTP and the tunnel returns a plain-HTTP-on-HTTPS-port error, so tell people to paste the full `https://...` in Address. When the local Rojo port differs from the default `34872`, name it too, and name the port again when someone asks about the preview later.
 - **No trailing slash.** Write the address exactly as Rojo Share prints it. A `/` at the end of the address stops Studio from connecting, so never add one, and when you quote it in a sentence, leave punctuation out of the link.
 - **Times in São Paulo time.** Say when the preview expires in the group's local time (UTC-3), not UTC.
 
@@ -68,3 +68,5 @@ A Play session starts from the place as it was when Play began, so a Rojo push t
 ## Stop
 
 Keep the preview running between replies. Stop this thread's Rojo Share process when the session explicitly ends or its worktree is removed; Rojo Share stops its Rojo and tunnel processes too. The preview also stops when its duration expires.
+
+When the backend is zrok, killing the background shell can leave the child processes alive (`rojo-share`, `zrok2 share public`, `rojo serve`). After stopping, check `ps -ef | grep -E 'rojo-share|rojo serve|cloudflared|zrok'` and kill any remaining PIDs (use `kill -9` for `zrok2`, which can ignore SIGTERM). Confirm the Studio URL no longer returns 200 on `/api/rojo` and the local Rojo port is closed.
