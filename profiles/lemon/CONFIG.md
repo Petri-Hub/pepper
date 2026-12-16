@@ -15,7 +15,7 @@
 
 ### 🧠 Model
 
-DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Hermes currently drops images from tool results on Go, so renders and screenshots reach him as a description from a second call to the same model, pending the tool-image spill patch. When Go hits a usage limit or is unavailable, he keeps answering on the same Flash model through DeepSeek's API, paid per token with `DEEPSEEK_API_KEY`.
+DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch). When Go hits a usage limit or is unavailable, he keeps answering on the same Flash model through DeepSeek's API, paid per token with `DEEPSEEK_API_KEY`.
 
 ```yaml
 model:
@@ -205,11 +205,8 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`architecture-rojo`](skills/architecture-rojo/SKILL.md) | Where files go in a Rojo project, with a tested worked example and the architecture checks. | — |
 | [`architecture-netcode`](skills/architecture-netcode/SKILL.md) | Split work between server and client: intent, validation, replicated state and prediction. | — |
 | [`install`](skills/install/SKILL.md) | Set up a game's toolchain in a worktree. | Confirmed |
-| [`modelling`](skills/modelling/SKILL.md) | Start a custom 3D asset: quality tier, budgets and checkpoints. | — |
-| [`modelling-blender`](skills/modelling-blender/SKILL.md) | Build a model in headless Blender, in rounds with renders and numeric checks. | — |
-| [`modelling-roblox`](skills/modelling-roblox/SKILL.md) | Split, decimate and export a model, then upload and integrate it into the game. | — |
-| [`rendering`](skills/rendering/SKILL.md) | Plan, inspect and present 3D renders. | — |
-| [`rendering-in-modal`](skills/rendering-in-modal/SKILL.md) | Render final images and slow preview rounds on a short-lived Modal GPU. | — |
+| [`modelling`](skills/modelling/SKILL.md) | Build a custom 3D model in Blender, looking at renders and fixing it until it looks right. | — |
+| [`rendering-in-modal`](skills/rendering-in-modal/SKILL.md) | Render previews and final images on a short-lived Modal GPU, with timings. | — |
 | [`texture`](skills/texture/SKILL.md) | Find and choose textures and materials. | — |
 | [`texture-answering`](skills/texture-answering/SKILL.md) | Present texture previews and material choices. | — |
 | [`texture-search-in-ambientcg`](skills/texture-search-in-ambientcg/SKILL.md) | Find ambientCG texture maps. | — |
@@ -277,11 +274,11 @@ auxiliary:
 
 ### 🖥️ Workspace
 
-Lemon's terminal and file tools use a persistent lab container over SSH, isolated from the shared Hermes container. Games are checked out under `/home/lemon/workspace/projects`, and only his SSH key grants access. A game made with `create` is a local Git repository without a remote until Petri creates its GitHub repository. roblox-with-swe stays checked out as a reference, but his soul retires it from further work. The image carries Blender, `ripgrep`, `jq`, Rokit, `cloudflared` and `zrok2`; the project pins its Roblox tools separately. Blender scripts can use `bpy` through Blender's bundled Python in background mode. Modeling, export and small preview renders run locally, so he can look at his model several times in a turn; hero and final renders go to Modal because the lab has no GPU.
+Lemon's terminal and file tools use a persistent lab container over SSH, isolated from the shared Hermes container. Games are checked out under `/home/lemon/workspace/projects`, and only his SSH key grants access. A game made with `create` is a local Git repository without a remote until Petri creates its GitHub repository. roblox-with-swe stays checked out as a reference, but his soul retires it from further work. The image carries Blender 5.3.1, the official build, `ripgrep`, `jq`, Rokit, `cloudflared` and `zrok2`; the project pins its Roblox tools separately. Blender scripts can use `bpy` through Blender's bundled Python in background mode. Modeling and export run locally; every render, previews included, goes to Modal because the lab has no GPU.
 
 The workspace can run the game's automated tests through OCALE, alongside formatting, linting and build checks. FFmpeg and ffprobe inspect and convert media for audio previews.
 
-The sandbox includes the Modal client. The lab supplies `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` to its entrypoint, which requires both and makes them available to SSH sessions. The `rendering-in-modal` skill sends packed Blender scenes to a separate `lemon-render` image on Modal, for final images and for preview rounds that are too slow locally; the image runs a single-use T4 function with no warm pool. FBX export remains local.
+The sandbox includes the Modal client. The lab supplies `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` to its entrypoint, which requires both and makes them available to SSH sessions. The `rendering-in-modal` skill sends packed Blender scenes to a separate `lemon-render` image on Modal, which has the same Blender version so it opens what he saves; the image runs a single-use T4 function with no warm pool, and each job reports how long the cold start and each render took. FBX export remains local.
 
 ```yaml
 terminal:
