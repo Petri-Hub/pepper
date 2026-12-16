@@ -46,22 +46,25 @@ flowchart LR
 
 ### 1. Context (when the model belongs to a game)
 
-Read what the game already looks like before you decide anything: its `AGENTS.md`, README and docs in `projects/<game>`, existing models or screenshots, and the thread's earlier messages. A model built without this drifts from the game's style, scale and mood, and the group has to ask for it again. Skip this phase for a standalone request with no game behind it.
+Before deciding anything, learn what the game already looks like. Read the game's own documents in its project folder, such as its agent guide, its README and any design notes, look at the models and screenshots it already has, and read the earlier messages in the thread. A model built without this drifts from the game's style, scale and mood, and the group has to ask for it again. Skip this phase when the request is a standalone model with no game behind it.
 
 You're done when you can say in one sentence how the model should fit the game.
 
 ### 2. Specification
 
-Save the request word for word in `request.md`. Copy every attachment (images, sketches, blueprints, earlier models) into `references/`, and list the copies in `request.md`. Hermes puts attachments in `/home/lemon/.hermes/cache/images/` and `documents/`, and deletes them after 24 hours, so the copy is what lasts. Then write `spec.md`: your reading of the request, in plain words, concrete enough that someone else could build the same thing from it. It is a description of the object, not a build plan, so keep Blender and code out of it. Include:
-- **Objective:** what it is, its style and the mood it should give.
-- **Parts:** each part in plain words, with its size in metres, its proportion to its neighbours and the details that make it recognizable.
-- **Look:** materials, colours, light and atmosphere.
-- **References:** each file in `references/` and what to take from it.
-- **Success criteria:** five to ten statements a reviewer can check by looking at a render, such as "the fingertips brush the floor".
+This phase turns the request into something you, the reviewers and your future self after a context summary can all read the same way. Do it in this order:
 
-`request.md` keeps what was asked, and `spec.md` shows how you read it. A reviewer compares the two, which is how a misreading gets caught. Then post a one-line plan in the thread with an honest ETA, usually 30 to 60 minutes.
+1. **Store the request:** save the person's message word for word in `request.md`, without fixing or summarizing it. It is the reference for what was actually asked, so a misreading can be caught later.
+2. **Keep the references:** copy every attachment (images, sketches, blueprints, earlier models) into `references/` and list the copies in `request.md`. Hermes keeps attachments in its cache in your sandbox only for 24 hours, so the copy is what lasts.
+3. **Write the specification:** describe in `spec.md`, in plain words, the object someone else should be able to build from it. It describes what the model is, not how to build it, so leave Blender and code out. Cover:
+   - what it is, its style and the mood it should give;
+   - each part, with its size in metres, its proportion to its neighbours and the details that make it recognizable;
+   - its materials, colours, light and atmosphere;
+   - each file in `references/` and what to take from it;
+   - five to ten success criteria a reviewer can check by looking at a render, such as "the fingertips brush the floor".
+4. **Share the plan:** post one line in the thread saying what you'll build and an honest estimate of the time, usually 30 to 60 minutes.
 
-You're done when `request.md` and `spec.md` exist and the plan is posted.
+You're done when `request.md` and `spec.md` exist, the references are copied and the plan is posted.
 
 ### 3. Modelling
 
