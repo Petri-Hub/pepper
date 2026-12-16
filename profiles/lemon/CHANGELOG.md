@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Post the OpenCode Go usage twice a day
+
+> *"I want a cron job that continuously tells how much usage we have. Same place as the feedback one, only OpenCode, at 5am and 18h, with the hour big: # [🍋] Uso do OpenCode Go (18:00)."*
+
+- Added `scripts/go-usage.py`, which reads Go's usage endpoint with the key from his profile `.env` and prints the three limits with their reset times in São Paulo time.
+- Scheduled it at 05:00 and 18:00 as a no-agent cron job, delivered to `#lemon-routines`.
+- Left out on purpose: the DeepSeek balance, and a tool for Lemon to check usage himself. `/usage` covers checking during the day.
+
+Applied to the live profile on 2026-12-15 without a restart. One run was triggered by hand and delivered to the channel.
+
 ### 2026-12-15 · Let Lemon edit his projects' AGENTS.md without an approval
 
 > *"He needs to be able to edit the AGENTS.md file. How can we deactivate this protection?"*

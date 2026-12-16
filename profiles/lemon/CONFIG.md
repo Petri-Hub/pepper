@@ -147,6 +147,18 @@ cron:
   wrap_response: false
 ```
 
+### 📊 Usage report
+
+Lemon posts how much of the OpenCode Go allowance is used, for the 5-hour, weekly and monthly limits, in `#lemon-routines` at 05:00 and 18:00. It is a script-only job, so no model runs and the report costs nothing from those limits. Copy [`go-usage.py`](scripts/go-usage.py) to the `scripts/` folder of his profile and create the job once; `discord` is his home channel.
+
+```bash
+hermes -p lemon cron create "0 5,18 * * *" \
+  --name "Uso do OpenCode Go" \
+  --deliver discord \
+  --no-agent --script go-usage.py \
+  --timezone America/Sao_Paulo
+```
+
 ### 📡 Messaging
 
 Lemon's Discord bot accepts messages from an 18-person allowlist, with IDs and token in his private `.env`. Gateway restart notices remain on; his home channel is Pepper's Discord channel, though this Hermes version sends home-channel notices only for the default profile.

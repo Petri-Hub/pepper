@@ -31,6 +31,7 @@ After Petri gives the OK, apply the configuration to the running agent and verif
 │       ├── .env.example  # required variable names and placeholders
 │       ├── avatar.png    # the agent's picture
 │       ├── sandbox/      # optional development image
+│       ├── scripts/      # optional scripts run by the agent's cron jobs
 │       ├── skills/       # optional repository-managed shared skills
 │       └── sync-skills.sh # optional skill deployment helper
 ├── README.md            # front page and profile roadmaps
