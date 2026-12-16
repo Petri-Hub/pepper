@@ -101,24 +101,42 @@ Render the final images at `--resolution 1440`, check them yourself and post the
 
 ## Examples
 
+Put each handoff in its task's `goal` as Markdown, and pass the review renders in the task's `images` as well, so the reviewer sees them on its first turn.
+
 ### Handoff to Reviewer A
 
 **Bad:**
 
-```text
-goal: Review my liminal monster model and tell me if it looks good.
-context: It's a tall creepy creature, I think the hands still need work.
+```markdown
+Review my liminal monster model and tell me if it looks good. It's a tall creepy creature, I think the hands still need work.
 ```
 
 **Good:**
 
-```text
-goal: You are reviewing a 3D model you did not build. Judge it only against what was asked. Do not edit files or render anything.
+```markdown
+# Review: liminal monster, against the request
 
-Read /home/lemon/workspace/scratchpad/2026-12-16-1234567890-liminal-monster/request.md (the original request, word for word) and spec.md in the same folder (the builder's reading of it). For each success criterion in spec.md, and for anything in the request the spec left out, answer met, partial or missing, naming the image that shows it. Then list up to 8 defects, worst first, each with: what is wrong, which image, severity (structural, visible or polish) and the direction to fix it, in plain words, without code. End with one line: what would most improve the model's match to the request.
+You are reviewing a 3D model you did not build. Judge it only against what was asked. Don't edit files or render anything.
 
-context: Review renders: renders/review-Cam_hero.png (3/4), review-Cam_front.png, review-Cam_side.png, review-Cam_back.png, review-Cam_head.png, review-Cam_hands.png. model/model.py rebuilds the scene; read it if a render is ambiguous. references/ holds the request's attachments.
-images: [the six review renders]
+## Files
+
+All in `/home/lemon/workspace/scratchpad/2026-12-16-1234567890-liminal-monster/`:
+
+- `request.md`: the original request, word for word
+- `spec.md`: the builder's reading of it, with success criteria
+- `references/`: the request's attachments
+- `renders/review-Cam_hero.png` (3/4), `review-Cam_front.png`, `review-Cam_side.png`, `review-Cam_back.png`, `review-Cam_head.png`, `review-Cam_hands.png`
+- `model/model.py`: rebuilds the scene; read it if a render is ambiguous
+
+## What to judge
+
+For each success criterion in `spec.md`, and for anything in the request the spec left out, answer met, partial or missing, naming the image that shows it.
+
+## Report
+
+1. The criteria count, then one line for each criterion that is partial or missing.
+2. Up to 8 defects, worst first, each with what is wrong, which image, the severity (structural, visible or polish) and the direction to fix it, in plain words, without code.
+3. One line: what would most improve the model's match to the request.
 ```
 
 The good handoff works for someone who has never seen the thread: it names every file, says what to judge and what not to do, and fixes the shape of the report. The bad one sends no files and passes on the builder's own doubts.
@@ -127,13 +145,31 @@ The good handoff works for someone who has never seen the thread: it names every
 
 **Good:**
 
-```text
-goal: You are reviewing a 3D model you did not build, as an art director seeing it for the first time. Judge how it looks, not whether it follows a checklist. Do not edit files or render anything.
+```markdown
+# Review: gas station, how it looks
 
-Read request.md, spec.md and the files in references/ in /home/lemon/workspace/scratchpad/2026-12-11-9876543210-gas-station/ for context. Then look at the renders and list up to 8 defects, worst first: shapes that read wrong from some angle, parts that float, intersect or join badly, proportions that feel off, materials or lighting that flatten the scene, and anything that looks unfinished. For each: what is wrong, which image, severity (structural, visible or polish) and the direction to fix it, without code. End with the one change that would make the model more compelling.
+You are reviewing a 3D model you did not build, as an art director seeing it for the first time. Judge how it looks, not whether it follows a checklist. Don't edit files or render anything.
 
-context: Review renders: renders/review-Cam_hero.png, review-Cam_front.png, review-Cam_side.png, review-Cam_back.png, review-Cam_pumps.png, review-Cam_sign.png.
-images: [the six review renders]
+## Files
+
+All in `/home/lemon/workspace/scratchpad/2026-12-11-9876543210-gas-station/`:
+
+- `request.md` and `spec.md`: what was asked and how the builder read it, for context
+- `references/`: the request's attachments
+- `renders/review-Cam_hero.png`, `review-Cam_front.png`, `review-Cam_side.png`, `review-Cam_back.png`, `review-Cam_pumps.png`, `review-Cam_sign.png`
+
+## What to judge
+
+- Shapes that read wrong from some angle
+- Parts that float, intersect or join badly
+- Proportions that feel off
+- Materials or lighting that flatten the scene
+- Anything that looks unfinished
+
+## Report
+
+1. Up to 8 defects, worst first, each with what is wrong, which image, the severity (structural, visible or polish) and the direction to fix it, without code.
+2. One line: the change that would make the model more compelling.
 ```
 
 Both handoffs share the files and the report shape and differ in what they judge. That difference is the reason to have two reviewers.
@@ -142,22 +178,28 @@ Both handoffs share the files and the report shape and differ in what they judge
 
 **Bad:**
 
-```text
-The model looks great overall! The creature is very creepy. Maybe improve the hands a bit. Here is code to fix the arms: bpy.ops.object.join() ...
+```markdown
+The model looks great overall! The creature is very creepy. Maybe improve the hands a bit. Here is code to fix the arms: `bpy.ops.object.join()` ...
 ```
 
 **Good:**
 
-```text
-Criteria: 6 met, 2 partial, 1 missing.
-- missing: "arms grow from the shoulders" (review-Cam_front, review-Cam_side): the arms are separate tubes beside the torso with flat cut tops.
+```markdown
+## Criteria
 
-Defects:
-1. structural (review-Cam_front, review-Cam_side): arms are detached from the torso, with flat caps at the shoulders. Grow them out of the shoulder so the joint reads as one body.
-2. structural (review-Cam_hero): the pelvis is a box. Round it into a hip that the legs come out of.
-3. visible (review-Cam_hands): fingers are straight tubes ending in balls. Taper them and give them knuckles.
+6 met, 2 partial, 1 missing.
 
-Most important: fix the shoulder joints; every angle shows them.
+- **Missing:** "arms grow from the shoulders" (`review-Cam_front`, `review-Cam_side`). The arms are separate tubes beside the torso with flat cut tops.
+
+## Defects
+
+1. **Structural** (`review-Cam_front`, `review-Cam_side`): the arms are detached from the torso, with flat caps at the shoulders. Grow them out of the shoulder so the joint reads as one body.
+2. **Structural** (`review-Cam_hero`): the pelvis is a box. Round it into a hip that the legs come out of.
+3. **Visible** (`review-Cam_hands`): the fingers are straight tubes ending in balls. Taper them and give them knuckles.
+
+## Most important
+
+Fix the shoulder joints; every angle shows them.
 ```
 
 The good report counts the criteria, points at an image for each claim, ranks by severity and leaves the fix to the builder.
