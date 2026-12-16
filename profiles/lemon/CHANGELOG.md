@@ -2,6 +2,13 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · No fallback model
+
+> *"Deactivate the fallback model."*
+
+- Lemon no longer falls back to DeepSeek's per-token API when OpenCode Go hits a usage limit or is unavailable; he answers only on Go, and stops answering until Go is back.
+- `DEEPSEEK_API_KEY` is no longer used.
+
 ### 2026-12-16 · Image generation through Pollinations
 
 > *"Configure image generation for Lemon, the Pollinations provider; for the model, use only microsoft/mai-image-2.7-flash."*

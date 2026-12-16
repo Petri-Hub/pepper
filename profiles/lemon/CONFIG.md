@@ -15,19 +15,13 @@
 
 ### 🧠 Model
 
-DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch). When Go hits a usage limit or is unavailable, he keeps answering on the same Flash model through DeepSeek's API, paid per token with `DEEPSEEK_API_KEY`.
+DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch).
 
 ```yaml
 model:
   provider: opencode-go
   default: deepseek-v4.1-flash
   context_length: 200000
-```
-
-```yaml
-fallback_providers:
-  - provider: deepseek
-    model: deepseek-flash
 ```
 
 ### 🤔 Reasoning
