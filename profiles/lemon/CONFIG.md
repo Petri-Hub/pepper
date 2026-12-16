@@ -50,12 +50,12 @@ compression:
 
 ### 🔁 Turn limit
 
-The 500-step cap stops a runaway task from consuming credits indefinitely. A 15-minute run budget is the backstop for the working rhythm in his soul: at 12 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off.
+The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is one hour because a detailed 3D model takes 30 to 60 minutes of building and looking at renders in one turn: at 48 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. Normal work stays short through the tool-call budgets in his soul.
 
 ```yaml
 agent:
   max_turns: 500
-  run_budget_seconds: 900
+  run_budget_seconds: 3600
 ```
 
 ### 🧭 Execution guidance

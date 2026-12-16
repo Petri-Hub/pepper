@@ -219,7 +219,7 @@ Unknown    0 hrs 3 mins    ▒░░░░░░░░░░░░░░░░�
 - ✅ Curate his skill index for game development and creative work.
 - ✅ Define his Roblox SOUL and collaboration skills.
 - ✅ Add a game design skill for critique and player experience.
-- ✅ Give Lemon modelling and texture workflows for Roblox assets.
+- ✅ Give Lemon modelling and texture workflows.
 - ✅ Record feedback about Lemon as GitHub issues in Pepper.
 - ✅ Render Blender previews with a short-lived Modal GPU and a dedicated image.
 - ✅ Disable built-in memory and user profile while his role takes shape.
@@ -243,7 +243,7 @@ Unknown    0 hrs 3 mins    ▒░░░░░░░░░░░░░░░░�
 - ✅ Show rough drafts in stages so the group can steer early.
 - ✅ Merge only after the group says a change is finished.
 - ✅ Hermes completion guidance and background skill reviews off.
-- ✅ A 15-minute run budget that asks him to wrap up.
+- ✅ A one-hour run budget that asks him to wrap up.
 - ✅ Architecture skills and a feature-based game template.
 - ✅ Skill descriptions that fit Hermes' 60-character index.
 - ✅ Scaffold new games as local Git repositories with `$create`.
