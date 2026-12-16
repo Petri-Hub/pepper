@@ -2,6 +2,21 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · Modelling as close to the arena as possible
+
+> *"Make him as close to the arena as possible. Remove the skills, make one with as little text as possible that just states his tooling and how he should do it. Upgrade the Blender in his sandbox, larger and better previews, a one-hour run budget. Remove everything that is Roblox and focus on generic modelling."*
+
+The tier and checkpoint design from earlier the same day cut his turns at 12 to 15 minutes and capped previews at 512 px on CPU. The same model did its best work in the arena with a short brief, Blender 5.3.1 and a long uninterrupted run.
+
+- `modelling` is one short skill: write a spec, then build, render, look and fix in one turn until it looks right. It overrides the draft budgets in his soul, which now points to it.
+- `modelling-blender` and `rendering` are deleted. `modelling-roblox` is removed for now, so he has no export or upload workflow for models; Git history keeps it for when that comes back.
+- His sandbox and the Modal render image both move to Blender 5.3.1, the arena's version.
+- Every render goes to Modal again, previews included: 1024 px on the long side, 64 samples, Cycles on the GPU with denoising, and 1440 px for the final. Each job saves its cold start, scene load and render times in a JSON file.
+- The run budget goes from 15 minutes to one hour, so Hermes' wrap-up notice arrives at 48 minutes.
+- Two lessons that existed only in his live `architecture-rojo` and `serve` skills are now in the repository copies, so a sync doesn't erase them.
+
+Not yet applied to the live profile. It needs both new images, the skills and soul copied over, the run budget set, and the deleted skills removed from his profile by hand, since `sync-skills.sh` doesn't delete skills. `procedural-organic-mesh`, which he wrote himself and which exists only live, is deleted in the same step. No render has run on the T4 with this version yet.
+
 ### 2026-12-16 · Quality tiers for custom modelling
 
 > *"This workflow needs to be adaptable. Lemon asks the user which level they want, or understands it from the complexity of the problem. In not every scenario will the model be able to judge, and we can give him some tips. Sometimes we're going to need a one-hour model because it's going to be the single monster on our game, but sometimes it's one monster from ten. Maybe the gas station is more about decoration, so instead of one hour we could go with 30 minutes."*
