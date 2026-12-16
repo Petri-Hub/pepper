@@ -2,6 +2,13 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · Image generation through Pollinations
+
+> *"Configure image generation for Lemon, the Pollinations provider; for the model, use only microsoft/mai-image-2.7-flash."*
+
+- Lemon gets the `image_gen` toolset. Hermes' OpenAI image plugin points at Pollinations' OpenAI-compatible endpoint with `microsoft/mai-image-2.7-flash`, the only model he can use.
+- The key is `POLLINATIONS_API_KEY` in his environment.
+
 ### 2026-12-16 · Adversarial review for modelling
 
 > *"Check if playing adversary review will improve the model quality. Give Lemon the ability to use sub-agents. Contextualization, specification, modelling, a review with two separate agents, then delivery. Every step needs an explanation of why it needs to be done. Keep it high level, with a lot of examples, especially on the review handoffs, and almost no Blender content, to keep DeepSeek with freedom."*
