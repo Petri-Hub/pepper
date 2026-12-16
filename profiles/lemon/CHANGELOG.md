@@ -2,6 +2,12 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · First-time tip only once
+
+> *"This first time tip appears EVERY TIME, no matter how much time passed."*
+
+- Hermes marks the busy-message tip as seen in the default profile's config but checks Lemon's, so the "First-time tip" came back on every message sent while he was working. Both first-time tips are now marked as seen in his own config.
+
 ### 2026-12-16 · No fallback model
 
 > *"Deactivate the fallback model."*

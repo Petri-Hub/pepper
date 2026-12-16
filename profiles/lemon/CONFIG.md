@@ -169,6 +169,17 @@ platforms:
     reactions: true
 ```
 
+### 💡 First-time tips
+
+Hermes appends a "first-time tip" to the first message that arrives while Lemon is busy, and to the first long tool run, then records it as seen. This version records it in the default profile's `config.yaml` but checks Lemon's, so he repeated the busy tip on every message sent mid-run. Both tips are marked as seen in his config.
+
+```yaml
+onboarding:
+  seen:
+    busy_input_prompt: true
+    tool_progress_prompt: true
+```
+
 ### 🧰 Tools
 
 Lemon's Discord and Telegram tools cover research, image analysis, tasks, scheduled routines, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. `cronjob` lets him create and manage scheduled jobs for the group; it was missing, so he could not even list his routines. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call. `delegation` lets him start sub-agents, which the `modelling` skill uses for its two reviewers. `image_gen` supplies `image_generate`, set up under Image generation.
