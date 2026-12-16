@@ -187,12 +187,11 @@ platform_toolsets:
 
 ### 🤝 Delegation
 
-A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. The `modelling` skill starts two reviewers at once, so two concurrent children is the cap. Each child gets 60 steps instead of 250, enough to read a spec, look at renders and write a report, and is stopped after 10 minutes without progress. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
+A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. The `modelling` skill starts two reviewers at once, so two concurrent children is the cap. Each child keeps Hermes' 250 steps and is stopped after 10 minutes without progress. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
 
 ```yaml
 delegation:
   max_concurrent_children: 2
-  max_iterations: 60
   child_timeout_seconds: 600
 ```
 

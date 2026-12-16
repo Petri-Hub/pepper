@@ -11,7 +11,7 @@ In the first run of the minimal skill, the monster's arms stayed detached from i
 - `modelling` has five phases, each with its reason: context from the game's docs when the model belongs to one, a word-for-word `request.md` and a plain-language `spec.md` with success criteria, modelling, one review round, and delivery.
 - The review sends a set of renders to two sub-agents in the background. Reviewer A checks the success criteria and the request; Reviewer B judges the look. Both return ranked defects without code, and he leaves the model alone until both reports are back.
 - The skill shows full handoffs for both reviewers and a good and a bad report, and drops the Blender technique notes.
-- He gets the `delegation` toolset, capped at two children at a time, 60 steps each and 10 minutes without progress.
+- He gets the `delegation` toolset, capped at two children at a time and 10 minutes without progress.
 
 ### 2026-12-16 · Modelling as close to the arena as possible
 
