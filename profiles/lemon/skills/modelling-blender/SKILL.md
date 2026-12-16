@@ -1,28 +1,67 @@
 ---
 name: modelling-blender
-description: Use when building or exporting a model in Blender.
+description: Use when building or checking a model in Blender.
 ---
 
-# Build and export a model in Blender
+# Build a model in Blender
 
-Start with `modelling`: it sets the stages, the review path and the standards, and this skill is the Blender work inside them. Load `modelling-roblox` only when the group wants the finished model in the game.
+`modelling` picks the tier, the checkpoints and the budgets. This skill is what you do inside one checkpoint. Blender runs in your SSH workspace, with `bpy` available to scripts run by Blender.
 
-Use Blender's Python API (`bpy`) in the SSH workspace to model, texture and export a file, and use `rendering-in-modal` for every render, including previews. Blender runs directly inside Lemon's SSH sandbox; do not assume Lemon can run Docker or Studio there. A Blender render is useful evidence, not a Roblox playtest.
+## Before the first build
 
-For exact commands and export checks read [Blender and FBX](references/blender-fbx.md). For image sources, UVs and materials read [Textures](references/textures.md). Read a reference when you reach its stage; a silhouette draft needs none of them.
+1. Create the build folder from `modelling` and write `plan.md`: the tier, a layout table (part, size in studs, position, what it sits on) and the proportions as numbers. Put what can be asserted in `spec.json`.
+2. Read [the difficulty map](references/difficulty-map.md) rows for the parts this asset has. For anything organic, also read [procedural organic modelling](references/procedural-organic.md) before writing geometry.
 
-## Check what the stage needs
+## One model.py
 
-Draft stages need quick checks only: the script ran without errors, the expected parts exist at the intended size, and the render shows the whole object. Look at a draft render once to catch a broken result, such as an empty frame, missing parts or a wrong scale, and fix only that. Judging the shape and style is the group's job; don't re-render a draft to improve its look before they have seen it.
+The whole asset comes from one script that can run any number of times and give the same result:
 
-Use real UV-mapped image textures when textured output is required. Blender's procedural shaders and its render are not Roblox materials.
+- It starts from an empty scene, uses a fixed random seed and saves `model.blend` at the end.
+- One `build_<part>()` per part. `ONLY=head` in the environment builds one part, for fast closeup rounds.
+- 1 Blender unit = 1 stud. Z is up, the front faces -Y, the asset's left is +X.
+- One object per part, named for the part. Anything that isn't the asset (floor, scale reference, helpers) is named `_Something`, so checks and export skip it.
+- It creates one camera per view the tier renders, fitted to the asset's bounding box.
+- Fix it with targeted edits. Don't rewrite a working script.
 
-## Export
+## The loop
 
-Before export, prepare the scene so only the asset, not camera, ground, lights or helpers, is exported. Export FBX locally and run the full [Blender and FBX checks](references/blender-fbx.md): evaluated triangle count, transforms, UVs, material links, image files, correct export selection, size and FBX round-trip. Validate every required part, not merely the presence of one packed image. If a reviewer is available and the task warrants it, have them inspect the FBX, texture mapping and export report before upload; a second agent is not a required gate.
+One round is all six steps. The tier sets how many rounds a checkpoint gets.
 
-## Failure modes to avoid
+1. **Build.** `blender -b --threads 4 --python-exit-code 1 --python model.py`
+2. **Render** the tier's views in one command, as `rendering` describes. A new file name per round.
+3. **Look** at every image, with `vision_analyze` when it isn't already in front of you. A render you didn't open tells you nothing.
+4. **Write the critique** into `plan.md`, against the spec and before any verdict:
+   1. the 3 worst defects: which part, where in the image, what is wrong
+   2. for each, the function or constant in `model.py` that causes it, and the change
+   3. any part cut by the frame or hidden behind another
+5. **Run the tier's checks**, and read [numeric checks](references/numeric-checks.md) when one fails:
 
-- **Polishing a draft.** Re-rendering a draft to improve its look before the group has seen it.
-- **Render as proof.** Presenting a Blender render or a successful export as how the asset looks in Roblox.
-- **Packed-texture shortcut.** Validating that one image exists instead of every part the export needs.
+   ```sh
+   blender -b model.blend --python-exit-code 1 \
+     --python ~/.hermes/skills/modelling-blender/scripts/checks.py -- \
+     --checks 2,3,11,14,15,16,25 --spec spec.json --image renders/r3-34.png --json
+   ```
+
+6. **Fix** the failures first, then the worst defect from the critique. Start the next round.
+
+A part that looks finished at full-body distance often isn't: gaps of a few centimetres and a detached hand are a few pixels. Trust the checks for contact and attachment, and a closeup for shape.
+
+## End of the checkpoint
+
+Stop when the tier's rounds are used, or at about 10 minutes into the turn, whichever comes first. Then:
+
+1. Copy `model.py` to `checkpoints/<n>-model.py`.
+2. Update `plan.md`: what this checkpoint did, open defects, elapsed minutes.
+3. Post the message from `modelling`, with the render and the worst remaining defect.
+
+## References
+
+| Read | When |
+|---|---|
+| [difficulty-map.md](references/difficulty-map.md) | Planning a part, or a part keeps coming out wrong |
+| [procedural-organic.md](references/procedural-organic.md) | Creatures, plants, rocks, cloth, anything curved |
+| [numeric-checks.md](references/numeric-checks.md) | Writing `spec.json`, or a check failed |
+| [textures.md](references/textures.md) | Image textures and UVs |
+| [blender-fbx.md](references/blender-fbx.md) | Blender command details and FBX settings |
+
+For the export checkpoint, load `modelling-roblox`.

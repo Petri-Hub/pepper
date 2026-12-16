@@ -14,7 +14,7 @@ blender --background --threads 4 --python-exit-code 1 --python build_asset.py
 blender --background scene.blend --python-exit-code 1 --python check_asset.py
 ```
 
-`--background` avoids a GUI; `--python-exit-code 1` makes a Python exception fail the command. Use `--help` and the installed Blender's API when a version differs. Build and check the scene locally, but do not render it from these scripts.
+`--background` avoids a GUI; `--python-exit-code 1` makes a Python exception fail the command. Use `--help` and the installed Blender's API when a version differs.
 
 Basic `bpy` operations for scripts:
 
@@ -35,7 +35,7 @@ bpy.ops.wm.save_as_mainfile(filepath="/absolute/scratch/asset.blend")
 
 Use absolute paths in actual scripts and preserve the editable `.blend`, source script and source maps. Do not delete objects in an existing `.blend` unless the task calls for it; start from an empty scene or modify only selected objects. Do not export a whole scene by accident.
 
-Configure a camera, lights and image size in the scene, then use `rendering-in-modal` for every render, including drafts and round-trip inspection. The lab has no GPU, so its CPU renders are slow and use shared resources. A successful Blender render doesn't establish Roblox material or lighting fidelity.
+Configure a camera, lights and image size in the scene, then render as the `rendering` skill describes. A successful Blender render doesn't establish Roblox material or lighting fidelity.
 
 ## Prepare geometry
 
