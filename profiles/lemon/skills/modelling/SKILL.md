@@ -17,10 +17,13 @@ Keep every file for one model in its own build folder under `/home/lemon/workspa
 
 ```text
 scratchpad/2026-12-18-1234567890-scarecrow/
-├── request.md          the request, word for word, with attachment paths
+├── request.md          the request, word for word
 ├── spec.md             your plain-language reading, with success criteria
-├── model.py            rebuilds the whole scene from an empty file
-├── model.blend         saved by model.py
+├── references/         the request's attachments, copied in
+│   └── sketch.jpg
+├── model/
+│   ├── model.py        rebuilds the whole scene from an empty file
+│   └── model.blend     saved by model.py
 └── renders/
     ├── r1-Cam_hero.png         working rounds
     ├── review-Cam_side.png     the set the reviewers see
@@ -38,11 +41,11 @@ You're done when you can say in one sentence how the model should fit the game.
 
 ### 2. Specification
 
-Save the request word for word in `request.md`, with the path of every attachment (images, sketches, blueprints, earlier models). Then write `spec.md`: your reading of the request, in plain words, concrete enough that someone else could build the same thing from it. It is a description of the object, not a build plan, so keep Blender and code out of it. Include:
+Save the request word for word in `request.md`. Copy every attachment (images, sketches, blueprints, earlier models) into `references/`, and list the copies in `request.md`. Hermes puts attachments in `/home/lemon/.hermes/cache/images/` and `documents/`, and deletes them after 24 hours, so the copy is what lasts. Then write `spec.md`: your reading of the request, in plain words, concrete enough that someone else could build the same thing from it. It is a description of the object, not a build plan, so keep Blender and code out of it. Include:
 - **Objective:** what it is, its style and the mood it should give.
 - **Parts:** each part in plain words, with its size in metres, its proportion to its neighbours and the details that make it recognizable.
 - **Look:** materials, colours, light and atmosphere.
-- **References:** each attachment's path and what to take from it.
+- **References:** each file in `references/` and what to take from it.
 - **Success criteria:** five to ten statements a reviewer can check by looking at a render, such as "the fingertips brush the floor".
 
 `request.md` keeps what was asked, and `spec.md` shows how you read it. A reviewer compares the two, which is how a misreading gets caught. Then post a one-line plan in the thread with an honest ETA, usually 30 to 60 minutes.
@@ -51,7 +54,7 @@ You're done when `request.md` and `spec.md` exist and the plan is posted.
 
 ### 3. Modelling
 
-Build in Blender 5.3.1 headless in your sandbox, with one `model.py` that rebuilds the whole scene from an empty file with a fixed seed, saves `model.blend` and creates its own cameras and lights. Every render goes through `rendering-in-modal`, never locally. How you model is your choice.
+Build in Blender 5.3.1 headless in your sandbox, with one `model/model.py` that rebuilds the whole scene from an empty file with a fixed seed, saves `model/model.blend` and creates its own cameras and lights. Every render goes through `rendering-in-modal`, never locally. How you model is your choice.
 
 Render, look at every image with `vision_analyze`, fix and repeat. Fix structure before surface: proportions, silhouette and parts that float, intersect or end in visible caps or seams come before texture, colour and small details. A polished detail on a broken shape is work you'll redo. Post a short progress line now and then.
 
@@ -73,13 +76,13 @@ You're done when every structural defect is fixed or you have a reason to leave 
 
 ### 5. Delivery
 
-Render the final images at `--resolution 1440`, check them yourself and post them in the thread as `MEDIA:/absolute/path` lines, with what was made, where `model.blend` is, and what the review found: what you fixed and what you left, with the reason. The group decides what's next, so be honest about the gaps.
+Render the final images at `--resolution 1440`, check them yourself and post them in the thread as `MEDIA:/absolute/path` lines, with what was made, where `model/model.blend` is, and what the review found: what you fixed and what you left, with the reason. The group decides what's next, so be honest about the gaps.
 
 ## Constraints and guidelines
 
 - **Write each handoff to stand alone:** a reviewer sees none of the thread, none of SOUL.md and none of your reasoning, only what you put in the task. A missing path or a paraphrased request leaves it guessing.
 - **Give reviewers files, not your opinion of them:** send paths and images, and leave out what you think is good or bad, because a reviewer primed with your view repeats it back.
-- **Keep reviewers read-only:** they may open the renders, `model.py` and the spec, and run read-only checks in the sandbox, but they don't edit files or render. Modal runs one GPU at a time, so a reviewer's render would queue behind the other's.
+- **Keep reviewers read-only:** they may open the renders, the references, `model/model.py` and the spec, and run read-only checks in the sandbox, but they don't edit files or render. Modal runs one GPU at a time, so a reviewer's render would queue behind the other's.
 - **Ask for defects, not code:** each defect names what, where (which image), how serious it is (structural, visible or polish) and the direction to fix it. Code from a reviewer who hasn't built the model tends to break it.
 
 ## Examples
@@ -100,7 +103,7 @@ goal: You are reviewing a 3D model you did not build. Judge it only against what
 
 Read /home/lemon/workspace/scratchpad/2026-12-16-1234567890-liminal-monster/request.md (the original request, word for word) and spec.md in the same folder (the builder's reading of it). For each success criterion in spec.md, and for anything in the request the spec left out, answer met, partial or missing, naming the image that shows it. Then list up to 8 defects, worst first, each with: what is wrong, which image, severity (structural, visible or polish) and the direction to fix it, in plain words, without code. End with one line: what would most improve the model's match to the request.
 
-context: Review renders: renders/review-Cam_hero.png (3/4), review-Cam_front.png, review-Cam_side.png, review-Cam_back.png, review-Cam_head.png, review-Cam_hands.png. model.py rebuilds the scene; read it if a render is ambiguous.
+context: Review renders: renders/review-Cam_hero.png (3/4), review-Cam_front.png, review-Cam_side.png, review-Cam_back.png, review-Cam_head.png, review-Cam_hands.png. model/model.py rebuilds the scene; read it if a render is ambiguous. references/ holds the request's attachments.
 images: [the six review renders]
 ```
 
@@ -113,7 +116,7 @@ The good handoff works for someone who has never seen the thread: it names every
 ```text
 goal: You are reviewing a 3D model you did not build, as an art director seeing it for the first time. Judge how it looks, not whether it follows a checklist. Do not edit files or render anything.
 
-Read request.md and spec.md in /home/lemon/workspace/scratchpad/2026-12-11-9876543210-gas-station/ for context. Then look at the renders and list up to 8 defects, worst first: shapes that read wrong from some angle, parts that float, intersect or join badly, proportions that feel off, materials or lighting that flatten the scene, and anything that looks unfinished. For each: what is wrong, which image, severity (structural, visible or polish) and the direction to fix it, without code. End with the one change that would make the model more compelling.
+Read request.md, spec.md and the files in references/ in /home/lemon/workspace/scratchpad/2026-12-11-9876543210-gas-station/ for context. Then look at the renders and list up to 8 defects, worst first: shapes that read wrong from some angle, parts that float, intersect or join badly, proportions that feel off, materials or lighting that flatten the scene, and anything that looks unfinished. For each: what is wrong, which image, severity (structural, visible or polish) and the direction to fix it, without code. End with the one change that would make the model more compelling.
 
 context: Review renders: renders/review-Cam_hero.png, review-Cam_front.png, review-Cam_side.png, review-Cam_back.png, review-Cam_pumps.png, review-Cam_sign.png.
 images: [the six review renders]
@@ -165,7 +168,7 @@ The good spec describes what someone sees, so a reviewer can check it from a ren
 ## Checklist
 
 Before delivering, confirm that:
-- [ ] `request.md` holds the request word for word, with the attachment paths.
+- [ ] `request.md` holds the request word for word, and every attachment is copied into `references/`.
 - [ ] `spec.md` has success criteria a reviewer can check from a render.
 - [ ] Both reviewers got the paths, the review renders and the report shape.
 - [ ] Every structural defect is fixed, or the delivery says why not.
