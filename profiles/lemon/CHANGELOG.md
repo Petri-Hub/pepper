@@ -2,6 +2,23 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · Quality tiers for custom modelling
+
+> *"This workflow needs to be adaptable. Lemon asks the user which level they want, or understands it from the complexity of the problem. In not every scenario will the model be able to judge, and we can give him some tips. Sometimes we're going to need a one-hour model because it's going to be the single monster on our game, but sometimes it's one monster from ten. Maybe the gas station is more about decoration, so instead of one hour we could go with 30 minutes."*
+
+The same DeepSeek model built good assets in a local benchmark and poor ones as Lemon, where it had a 15-call draft budget, one look per render, a no-polish rule and a warning that curved meshes are unreliable.
+
+- `modelling` picks one of three tiers from what the group says and the asset's role: Rápido (about 5 minutes), Padrão (about 30) or Herói (about an hour). It asks one question only when the role is unclear. Each tier has its checkpoints, render rounds, triangle targets and what to simplify.
+- A model is built one checkpoint per turn, inside the existing 15-minute run budget, with its state in a `plan.md` so the next reply picks it up, promotes it or demotes it.
+- `modelling-blender` is a loop of build, render, look, critique, check and fix, with references for what is hard, procedural organic shapes and the numeric checks. `checks.py` runs the 25 checks, such as floating parts, overlaps and triangle counts.
+- `modelling-roblox` exports with `export_parts.py`, which splits by part, decimates under Roblox's 20,000-triangle limit and can bake normal and color maps.
+- Preview rounds render in his sandbox's Blender. Modal keeps hero and final renders, and `render.py` takes `--cameras` to render a round's views in one job.
+- In his soul, the draft budget and the no-polish rule now apply to quick drafts only, and Creator Store first applies to generic props and real-product likeness.
+- Until renders reach him as images, organic models are capped at Padrão. The Hermes patch for that is separate.
+- The time and round numbers come from single benchmark runs or are estimates. No benchmark was run on this version.
+
+Not yet applied to the live profile. It needs `sync-skills.sh` and the new soul copied over. Both scripts were tested on Blender 5.3.1 only and need one run on the sandbox's Blender, `--cameras` has not run on Modal, and local preview times have not been measured in the sandbox.
+
 ### 2026-12-15 · Model name in the footer
 
 > *"Any way we can add the model name before the time and context usage?"*
