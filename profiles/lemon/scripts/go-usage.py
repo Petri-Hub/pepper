@@ -12,8 +12,11 @@ USAGE_URL = "https://opencode.ai/zen/go/v1/usage"
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
 
 WINDOWS = (("rolling", "5 horas"), ("weekly", "Semana"), ("monthly", "Mês"))
-WEEKDAYS = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
-MONTHS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+WEEKDAYS = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
+MONTHS = (
+    "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+)
 
 
 def read_api_key():
@@ -36,12 +39,12 @@ def fetch_usage(api_key):
 def describe_reset(reset, now):
     days = (reset.date() - now.date()).days
     if days == 0:
-        return f"hoje {reset:%H:%M}"
+        return f"hoje às {reset:%H:%M}"
     if days == 1:
-        return f"amanhã {reset:%H:%M}"
+        return f"amanhã às {reset:%H:%M}"
     if days < 7:
-        return f"{WEEKDAYS[reset.weekday()]} {reset:%H:%M}"
-    return f"{reset.day} {MONTHS[reset.month - 1]}"
+        return f"{WEEKDAYS[reset.weekday()]} às {reset:%H:%M}"
+    return f"em {reset.day} de {MONTHS[reset.month - 1]}"
 
 
 def usage_color(percent):
@@ -53,14 +56,15 @@ def usage_color(percent):
 
 
 def usage_bar(percent):
-    filled = min(10, max(0, round(percent / 10)))
+    # At least one square stays colored, since a row of only empty ones looks broken.
+    filled = min(10, max(1, round(percent / 10)))
     return usage_color(percent) * filled + "⬛" * (10 - filled)
 
 
 def describe_window(label, window, now):
     percent = round(window["percent"])
     reset = datetime.fromisoformat(window["resetsAt"]).astimezone(TIMEZONE)
-    return f"{usage_bar(percent)}  **{label}** {percent}% · {describe_reset(reset, now)}"
+    return f"{usage_bar(percent)}  **{label}**, {percent}% utilizado · reseta {describe_reset(reset, now)}"
 
 
 def build_message(usage, now):

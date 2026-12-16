@@ -2,6 +2,15 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Natural wording in the usage report, closed issues in the feedback summary
+
+> *"Keep the squares, in more natural language: 5 hours, 0% used, resets tomorrow. And in the feedback issues cron job, add the issues closed in the last two days."*
+
+- Each line of the OpenCode Go usage report now reads like `5 horas, 0% utilizado · reseta amanhã às 01:38`. The first square stays colored at 0%, since a row of only empty squares looked broken in Discord.
+- The 05:00 feedback summary lists up to eight issues closed in the last two days, compact enough to stay under Discord's 2,000-character limit. The script lives in his workspace, so that change has no file in this repository.
+
+Applied to the live profile and sandbox on 2026-12-15. The usage report was posted to the channel; the feedback summary was checked by running its script without posting.
+
 ### 2026-12-15 · Color the OpenCode Go usage report
 
 > *"Any suggestion to make it more colorful? And possibly drop the snippet?"*
