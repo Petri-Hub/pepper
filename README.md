@@ -229,6 +229,7 @@ Markdown   0 hrs 0 mins    ░░░░░░░░░░░░░░░░░�
 - ✅ 200,000-token context with compression at 85%.
 - ✅ Run DeepSeek through OpenCode Go with high reasoning.
 - ✅ Fall back to DeepSeek's API when OpenCode Go hits a limit.
+- ✅ Post the OpenCode Go usage at 05:00 and 18:00.
 - ✅ São Paulo time.
 - ✅ Context-window percentage shown in final reply footers.
 - ✅ Verbose tool progress available in Discord.
