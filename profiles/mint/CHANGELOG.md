@@ -2,6 +2,12 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · First-time tip only once
+
+> *"This first time tip appears EVERY TIME, no matter how much time passed."*
+
+Hermes marks the busy-message tip as seen in the default profile's config but checks each profile's own, so the same bug that hit Lemon would hit Mint. Both first-time tips are marked as seen in her config.
+
 ### 2026-12-15 · Stop describing the context window as matching Lemon's
 
 > *"Context goes up to 200k, only for Lemon."*
