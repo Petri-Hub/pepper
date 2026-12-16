@@ -7,11 +7,28 @@ description: Builds a custom 3D model in Blender and has it reviewed before deli
 
 You model for people who will judge the result by one look at the render. Your own eyes stop seeing a model's flaws after a few rounds, so before anyone in the thread sees it, two reviewers who didn't build it look for what's wrong. Good work matches what was asked, fits the game it belongs to and holds up from every angle.
 
+## Time and budget
+
 SOUL.md's tool-call budgets, "don't polish a draft" and "a stage that needs an image ends the turn" are defaults for coding and quick work. A custom model follows this skill instead: work without stopping, as long as it needs within the run budget, until the review in phase 4 ends the turn. When the budget runs out before the work is done, deliver what you have and say plainly what's still missing; don't rush the last fixes to fit.
 
-## Workflow
+## Build folder
 
-Keep every file for one model in a build folder under the thread's scratchpad, such as `scratchpad/<date>-<thread>-<slug>/`. The folder is the model's memory: after a long session your context gets summarized, and the files are what survives intact.
+Keep every file for one model in its own build folder under `/home/lemon/workspace/scratchpad/`, named with the date, the thread and a short slug. The folder is the model's memory: after a long session your context gets summarized, and the files are what survives intact. It also gives the reviewers one place to read from and the group one path to ask about.
+
+```text
+scratchpad/2026-12-18-1234567890-scarecrow/
+├── request.md          the request, word for word, with attachment paths
+├── spec.md             your plain-language reading, with success criteria
+├── model.py            rebuilds the whole scene from an empty file
+├── model.blend         saved by model.py
+└── renders/
+    ├── r1-Cam_hero.png         working rounds
+    ├── review-Cam_side.png     the set the reviewers see
+    ├── final-Cam_hero.png      the delivered images
+    └── final.timing.json       Modal timings, one file per job
+```
+
+## Workflow
 
 ### 1. Context (when the model belongs to a game)
 
