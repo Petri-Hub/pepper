@@ -189,6 +189,8 @@ platform_toolsets:
 
 Lemon generates images through Pollinations with one model, `microsoft/mai-image-2.7-flash`, chosen for its low price per image. Hermes has no Pollinations provider, so the OpenAI image plugin points at Pollinations' OpenAI-compatible endpoint and sends the model name as is. The `image_generate` tool takes no model argument, so he can't pick another one.
 
+Hermes names the saved file after the model, and the slash in `microsoft/...` turns that name into a subfolder, `cache/generated/images/openai_microsoft/`, which Hermes doesn't create. Without it every image fails with "Could not save image to cache", so the folder was created by hand in his profile. Hermes never sweeps `cache/generated`, so it stays.
+
 ```yaml
 image_gen:
   provider: openai
