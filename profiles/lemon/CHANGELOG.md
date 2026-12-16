@@ -2,6 +2,17 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-16 · Adversarial review for modelling
+
+> *"Check if playing adversary review will improve the model quality. Give Lemon the ability to use sub-agents. Contextualization, specification, modelling, a review with two separate agents, then delivery. Every step needs an explanation of why it needs to be done. Keep it high level, with a lot of examples, especially on the review handoffs, and almost no Blender content, to keep DeepSeek with freedom."*
+
+In the first run of the minimal skill, the monster's arms stayed detached from its torso for nine render rounds while his own reviews fixed the tongue and the fingertips.
+
+- `modelling` has five phases, each with its reason: context from the game's docs when the model belongs to one, a word-for-word `request.md` and a plain-language `spec.md` with success criteria, modelling, one review round, and delivery.
+- The review sends a set of renders to two sub-agents in the background. Reviewer A checks the success criteria and the request; Reviewer B judges the look. Both return ranked defects without code, and he leaves the model alone until both reports are back.
+- The skill shows full handoffs for both reviewers and a good and a bad report, and drops the Blender technique notes.
+- He gets the `delegation` toolset, capped at two children at a time, 60 steps each and 10 minutes without progress.
+
 ### 2026-12-16 · Modelling as close to the arena as possible
 
 > *"Make him as close to the arena as possible. Remove the skills, make one with as little text as possible that just states his tooling and how he should do it. Upgrade the Blender in his sandbox, larger and better previews, a one-hour run budget. Remove everything that is Roblox and focus on generic modelling."*
@@ -15,7 +26,7 @@ The tier and checkpoint design from earlier the same day cut his turns at 12 to 
 - The run budget goes from 15 minutes to one hour, so Hermes' wrap-up notice arrives at 48 minutes.
 - Two lessons that existed only in his live `architecture-rojo` and `serve` skills are now in the repository copies, so a sync doesn't erase them.
 
-Not yet applied to the live profile. It needs both new images, the skills and soul copied over, the run budget set, and the deleted skills removed from his profile by hand, since `sync-skills.sh` doesn't delete skills. `procedural-organic-mesh`, which he wrote himself and which exists only live, is deleted in the same step. No render has run on the T4 with this version yet.
+Applied live the same day: both images published, the skills and soul copied over, the run budget set, and the deleted skills removed from his profile by hand, since `sync-skills.sh` doesn't delete skills. `procedural-organic-mesh`, which he wrote himself and which existed only live, was deleted in the same step. Test renders on the T4 used OptiX; the GPU wait varied from 6 seconds to 4 minutes.
 
 ### 2026-12-16 · Quality tiers for custom modelling
 
