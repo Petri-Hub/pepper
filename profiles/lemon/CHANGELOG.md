@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-15 · Model name in the footer
+
+> *"Any way we can add the model name before the time and context usage?"*
+
+The footer on Lemon's final replies now starts with the model, for example `deepseek-v4.1-flash · 8% · 2s`.
+
+Applied to the live profile on 2026-12-15 without a restart, after a config backup. The footer renderer was checked with the new fields.
+
 ### 2026-12-15 · Natural wording in the usage report, closed issues in the feedback summary
 
 > *"Keep the squares, in more natural language: 5 hours, 0% used, resets tomorrow. And in the feedback issues cron job, add the issues closed in the last two days."*
