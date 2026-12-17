@@ -46,6 +46,29 @@ Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
 Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
+### 2026-12-16 · Dev controls for testing games
+
+> *"A skill called DevEx, to reflect, audit and improve the development experience of the project, and above all make it easier for the agent to test the game: a spawn control, a high-level API to spawn a monster, checking the lighting. The lighting module should own the lights-off button, not DevEx, or we get spaghetti code. With context, the agent tackles it; without context, it looks at the game's routine and checks what can be done."*
+
+- `devex` gives each game a `dev/devex` feature that holds only a list of controls, a plain panel opened by an `InputAction`, and the entry point `ServerStorage.DevEx.Run`, which Lemon calls with `execute_luau` during a playtest.
+- The feature that owns the state implements and registers each control, such as `world/lighting.off`. The control goes through the game's own functions and returns what it did.
+- Controls exist only in Studio, checked on the server, and never touch data stores.
+- Asked for a specific control, he builds it and proves it in a playtest. Asked for nothing in particular, he learns the game's routine from its docs and code, checks the existing controls, and reports the missing ones ranked by setup time saved. He builds only what the group picks.
+
+Applied to the live profile on 2026-12-16 without a restart.
+
+### 2026-12-16 · Reference and proportion sheets
+
+> *"With image generation he can produce reference sheets and turnarounds of objects. Give him a predefined style so the sheets come out alike, and help him build the proportion sheet so the 3D model's sizes can be corrected."*
+
+The sword's sheet came out dark, with gradients and rim light. Its first proportion sheet was measured in pixels, which worked, but had 2 px lines and labels on top of the blade.
+
+- `refsheet` adds a fixed presentation block to every prompt: four orthographic views on one ground line, a flat medium grey background, shadowless light and no text. Pale or glass objects get dark charcoal grey instead.
+- The proportion sheet is measured by Lemon in code, never drawn by the image model. Each view is normalised by its own height, because the model draws views at different sizes. Real sizes come only from a named anchor.
+- Line and label sizes scale with the image, notes go in a margin, and the numbers are also saved in `proportions.md`.
+
+Applied to the live profile on 2026-12-16 without a restart. Tested with a market stall: the first sheet came out near-white with the views up to 26% apart in size, which led to the medium grey background and the per-view measurement.
+
 ### 2026-12-16 · First-time tip only once
 
 > *"This first time tip appears EVERY TIME, no matter how much time passed."*

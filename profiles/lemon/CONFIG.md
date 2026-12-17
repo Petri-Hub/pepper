@@ -241,6 +241,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`install`](skills/install/SKILL.md) | Set up a game's toolchain in a worktree. | Confirmed |
 | [`modelling`](skills/modelling/SKILL.md) | Build a custom 3D model in Blender from a written spec, with two sub-agent reviewers before delivery. | — |
 | [`rendering-in-modal`](skills/rendering-in-modal/SKILL.md) | Render previews and final images on a short-lived Modal GPU, with timings. | — |
+| [`refsheet`](skills/refsheet/SKILL.md) | Generate a reference sheet of an object in one fixed presentation, and measure it into a proportion sheet. | Confirmed |
 | [`texture`](skills/texture/SKILL.md) | Find and choose textures and materials. | — |
 | [`texture-answering`](skills/texture-answering/SKILL.md) | Present texture previews and material choices. | — |
 | [`texture-search-in-ambientcg`](skills/texture-search-in-ambientcg/SKILL.md) | Find ambientCG texture maps. | — |
@@ -248,6 +249,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`serve`](skills/serve/SKILL.md) | Manage a game's Studio preview. | — |
 | [`test`](skills/test/SKILL.md) | Check changes and coordinate Studio playtesting. | — |
 | [`playtest`](skills/playtest/SKILL.md) | Play the game in a Studio paired with Lemon Pairing: connection states, routine and what counts as verified. | — |
+| [`devex`](skills/devex/SKILL.md) | Build and audit a game's Studio-only dev controls, each owned by the feature it changes. | — |
 | [`studio`](skills/studio/SKILL.md) | Paired Studio tools: what each one does, DataModel rules and an error cookbook. | — |
 | [`document`](skills/document/SKILL.md) | Record game decisions and contributor guidance. | — |
 | [`deliver`](skills/deliver/SKILL.md) | Deliver a change through checks and a merge, by pull request or locally. | — |
