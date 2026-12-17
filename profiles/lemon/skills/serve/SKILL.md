@@ -69,4 +69,25 @@ A Play session starts from the place as it was when Play began, so a Rojo push t
 
 Keep the preview running between replies. Stop this thread's Rojo Share process when the session explicitly ends or its worktree is removed; Rojo Share stops its Rojo and tunnel processes too. The preview also stops when its duration expires.
 
-When the backend is zrok, killing the background shell can leave the child processes alive (`rojo-share`, `zrok2 share public`, `rojo serve`). After stopping, check `ps -ef | grep -E 'rojo-share|rojo serve|cloudflared|zrok'` and kill any remaining PIDs (use `kill -9` for `zrok2`, which can ignore SIGTERM). Confirm the Studio URL no longer returns 200 on `/api/rojo` and the local Rojo port is closed.
+Stopping the background session is not enough: it can leave `rojo serve` or the tunnel running. Stop the preview by the folder it was started from, which is what tells one thread's preview from another's. From this thread's worktree root, before you remove the worktree:
+
+```sh
+# Stop only the preview started from this worktree.
+here=$(pwd -P)
+mine() {
+  for pid in $(pgrep -f '[r]ojo-share serve|[r]ojo serve|[z]rok2 share|[c]loudflared tunnel'); do
+    [ "$(readlink "/proc/$pid/cwd")" = "$here" ] && echo "$pid"
+  done
+}
+kill $(mine) 2>/dev/null; sleep 2
+kill -9 $(mine) 2>/dev/null; sleep 1
+left=$(mine); [ -z "$left" ] && echo "preview stopped" || echo "still running: $left"
+```
+
+The second `kill` is for `zrok2`, which can ignore the first. The brackets in the pattern keep the shell that runs this from matching itself.
+
+## Gotchas
+
+- **Every thread's preview looks the same by name.** All games start with `rojo-share serve default.project.json`, so `pkill -f 'rojo-share serve'`, `pkill -f 'zrok2 share'` or killing whatever `ps | grep rojo` returns takes down the previews of every other thread. This has happened many times: the other group's link starts answering `502` in the middle of their session and they all have to reconnect Studio. Never kill a preview process by name; use the command in Stop.
+- **A preview that is not yours is not a leftover.** Seeing other `rojo serve` or `zrok2` processes is normal, because several threads work at once. Cleaning up before starting your own preview is never a reason to stop them. If the port is taken, pick another with `--rojo-port`.
+- **A `502` with Rojo still answering locally means Rojo Share was killed.** The public address goes through a proxy inside the Rojo Share process, while `rojo serve` survives it as an orphan. Stop the leftovers with the command in Stop, start a new preview and send the new address.
