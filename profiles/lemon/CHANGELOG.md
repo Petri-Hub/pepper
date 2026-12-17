@@ -8,7 +8,7 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 The dictation paragraph in his soul only applied to words that affected something he was building. It now covers any message, including ones where the person corrects themselves halfway through, and has him check the thread, the project or search before asking one short question. It stays in the soul instead of becoming a skill, so it doesn't depend on him deciding to load it.
 
-The live profile still has to get the updated soul.
+Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
 ### 2026-12-17 · Installing a project's tools without a trust prompt
 
@@ -16,7 +16,7 @@ The live profile still has to get the updated soul.
 
 `install` ran `rokit install`, which asks for approval of each untrusted tool and fails in a shell with nobody to answer. The skill only runs `wally install` after that succeeds, so packages were left uninstalled. It now runs `rokit install --no-trust-check`, as `create` already does, which means he installs whatever tools a project's `rokit.toml` pins.
 
-The live profile still has to get the updated skill.
+Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
 ### 2026-12-16 · Modelling as close to the arena as possible
 
