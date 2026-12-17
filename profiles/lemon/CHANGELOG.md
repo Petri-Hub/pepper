@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Tool messages cleaned up on Discord
+
+> *"It would be interesting to have a way to clean up the chat messages that are tool execution, and keep more of your messages and the user's."* (#81)
+
+`display.platforms.discord.cleanup_progress` is on, so Hermes deletes his tool-progress and "working" messages after a successful reply. His narration and replies stay, and a failed run keeps everything. It happens on its own, so there is no `$purge` command.
+
+Hermes v0.23.1 can't delete messages on Discord, so the lab carries the function v0.23.2 added as a patch (Petri-Hub/lab#74).
+
 ### 2026-12-17 · Reading dictated messages
 
 > *Fix #83: a lot of messages are dictated and come out wrong. If it's understandable, go ahead; if not, look it up or clear the doubt with the person.*
