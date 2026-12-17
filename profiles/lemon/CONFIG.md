@@ -1,6 +1,6 @@
 # 🍋 Lemon
 
-> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. DeepSeek powers his replies, through OpenCode Go. He shows rough drafts early so the group can steer, and merges a change once the group says it is finished.
+> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. Muse Ember powers his replies, through OpenCode Go. He shows rough drafts early so the group can steer, and merges a change once the group says it is finished.
 
 ## 💬 Platforms
 
@@ -15,13 +15,14 @@
 
 ### 🧠 Model
 
-DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch).
+Muse Ember 1.1 on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing. His `OPENCODE_GO_API_KEY` stays in his private profile. The model is newer than the Hermes he runs on, so `supports_vision` tells Hermes it can see; without it, images would reach him as another model's description of them. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch).
 
 ```yaml
 model:
   provider: opencode-go
-  default: deepseek-v4.1-flash
+  default: muse-ember-1.1
   context_length: 200000
+  supports_vision: true
 ```
 
 ### 🤔 Reasoning
@@ -54,7 +55,7 @@ agent:
 
 ### 🧭 Execution guidance
 
-Hermes adds three prompt blocks for DeepSeek models that tell Lemon to keep calling tools until the task is complete and verified, and to treat "done" as every criterion verified. In his sessions they kept him working in silence for 6 to 27 minutes before the group saw anything. They are off, and his soul's Working rhythm keeps their useful rules: no invented results, tools for checkable facts, read-back after external writes and acting in the same turn.
+Hermes adds three prompt blocks for some models, DeepSeek among them, that tell Lemon to keep calling tools until the task is complete and verified, and to treat "done" as every criterion verified. In his sessions they kept him working in silence for 6 to 27 minutes before the group saw anything. They are off, and his soul's Working rhythm keeps their useful rules: no invented results, tools for checkable facts, read-back after external writes and acting in the same turn.
 
 ```yaml
 agent:
