@@ -10,7 +10,7 @@ Every game's preview starts with the same command, so when one thread cleaned up
 
 It now stops a preview by the folder it was started from, which is the thread's worktree, and has a Gotchas section with what happened and how it looks from the other side.
 
-The live profile still has to get the updated skill.
+Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
 ### 2026-12-17 · Tool messages cleaned up on Discord
 
