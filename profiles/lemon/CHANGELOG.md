@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Tools he kept looking for
+
+> *"Can you check if he is not trying to use or relying on other things that we should add, because then we do it in one pass."*
+
+A scan of his tool calls since the move to OpenCode Go found programs he reached for that the sandbox didn't have. The image gains Lune 0.11.2, which runs Luau and reads `.rbxm` and `.rbxl` files without Studio, plus `file`, `xxd`, SciPy and `ss` from Debian. `sox`, `node` and `pip` were left out: ffmpeg covers audio, `node` came up once and he has venv.
+
+The live sandbox gets them once the image is published and his container is recreated.
+
 ### 2026-12-17 · Three sub-agents, an hour each
 
 > *"Put the limit back to one hour for each subagent, and he can have at most three at the same time."*
