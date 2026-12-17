@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Muse Ember 1.1 as his model
+
+> *"Help me change his model to Muse Ember 1.1 by default."*
+
+Lemon's default model on OpenCode Go goes from `deepseek-v4.1-flash` to `muse-ember-1.1`. `model.supports_vision` is on, because the model was released after his Hermes version and Hermes would otherwise send his images to another model to be described.
+
+Applied to the live profile on 2026-12-17 without a restart, after a config backup. Tested through his profile with an attached image, an image opened with `vision_analyze` and a run on the default model.
+
 ### 2026-12-17 · Stopping only his own preview
 
 > *"Let's update the skill, and add some text to inform that this happens, like a gotchas section."* (#85)
