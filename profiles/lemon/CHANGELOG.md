@@ -8,7 +8,7 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 `agent.run_budget_seconds` goes from 3600 to 5400. The wrap-up notice that asks him to deliver what he has moves from 48 to 72 minutes, and the turn is still not cut off. Two hours was the first idea; 90 minutes gives the same relief from slow renders with less exposure when a run gets stuck. The 500-step cap stays as the safety limit, and sub-agents are unchanged: 250 steps each and a stop after an hour without progress. The trade-off is that a stuck run can now use up to 90 minutes of the OpenCode Go usage limits before the notice arrives, and Petri can still stop it with `/stop`.
 
-Not applied to the live profile yet; it waits for Petri's OK on this PR.
+Applied to the live profile on 2026-12-17 with `hermes -p lemon config set agent.run_budget_seconds 5400`, after a config backup and with no restart. Hermes reads the value when it creates the agent for a turn, so a thread already mid-turn keeps the old hour until its next turn; the first run longer than an hour is the real check.
 
 ### 2026-12-17 · Seeing what he is doing
 
