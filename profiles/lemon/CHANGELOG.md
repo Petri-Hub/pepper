@@ -10,6 +10,8 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 Hermes v0.23.1 can't delete messages on Discord, so the lab carries the function v0.23.2 added as a patch (Petri-Hub/lab#74).
 
+Applied to the live profile on 2026-12-17, with a Hermes restart while he was idle.
+
 ### 2026-12-17 · Reading dictated messages
 
 > *Fix #83: a lot of messages are dictated and come out wrong. If it's understandable, go ahead; if not, look it up or clear the doubt with the person.*
