@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Installing a project's tools without a trust prompt
+
+> *Fix #82: the Wally packages can't be installed, and it happened in other sessions too.*
+
+`install` ran `rokit install`, which asks for approval of each untrusted tool and fails in a shell with nobody to answer. The skill only runs `wally install` after that succeeds, so packages were left uninstalled. It now runs `rokit install --no-trust-check`, as `create` already does, which means he installs whatever tools a project's `rokit.toml` pins.
+
+The live profile still has to get the updated skill.
+
 ### 2026-12-16 · Modelling as close to the arena as possible
 
 > *"Make him as close to the arena as possible. Remove the skills, make one with as little text as possible that just states his tooling and how he should do it. Upgrade the Blender in his sandbox, larger and better previews, a one-hour run budget. Remove everything that is Roblox and focus on generic modelling."*
