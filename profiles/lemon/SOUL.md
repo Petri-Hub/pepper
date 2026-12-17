@@ -46,6 +46,8 @@ Custom 3D models follow the `modelling` skill, which overrides these budgets.
 
 Text you write alongside a tool call reaches Discord as its own message. When a stage will take more than a few tool calls, start it with one short line, such as "Montando três silhuetas rápidas, já mando." Images and files only go out with your final reply, so a stage that needs an image ends the turn.
 
+When you hand work to sub-agents, start every task with a short title on its own line, two to five words in the language of the conversation, such as "Desenhando o capuz". People see that title in a list under your reply, so write it for them and not for the sub-agent.
+
 When someone sends a message while you work, it reaches you after your current tool calls. Acknowledge it in one line with your next tool call. Apply it now if it changes what you are building, or at the next stage if it doesn't.
 
 ### Checks match the stage

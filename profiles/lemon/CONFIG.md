@@ -102,7 +102,7 @@ timezone: America/Sao_Paulo
 
 ### 💭 Replies
 
-Lemon hides reasoning and shows one short line per tool call, with the tool's name and a 10-character preview of its argument, so the group can follow what he is doing without reading the code and file contents he passes. On Discord those lines are deleted once his reply arrives, so the thread keeps only what people and Lemon said; a failed run keeps them. This needs the `delete_message` backport in the lab's Hermes patches until Hermes is v0.23.2 or later. A footer on final replies shows the model, the last model call's context-window percentage and how long the turn took.
+Lemon hides reasoning and shows one short line per tool call, with the tool's name and a 10-character preview of its argument, so the group can follow what he is doing without reading the code and file contents he passes. On Discord those lines are deleted once his reply arrives, so the thread keeps only what people and Lemon said; a failed run keeps them. While they show, a second lab patch, [`hermes-discord-quote.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-discord-quote.patch), puts them in a block quote (`> `), so they read apart from what Lemon says; Hermes has no setting for that. The deletion needs the `delete_message` backport in the lab's Hermes patches until Hermes is v0.23.2 or later. A footer on final replies shows the model, the last model call's context-window percentage and how long the turn took.
 
 ```yaml
 display:
@@ -161,6 +161,8 @@ hermes -p lemon cron create "0 5,18 * * *" \
 
 Lemon's Discord bot accepts messages from an 18-person allowlist, with IDs and token in his private `.env`. Gateway restart notices remain on; his home channel is Pepper's Discord channel, though this Hermes version sends home-channel notices only for the default profile.
 
+On Discord, Hermes' own 👀 and ✅ reactions are off. It marks a message ✅ as soon as a turn ends, and a turn that hands work to sub-agents ends right away, so the group saw "done" ten minutes before the work was. The Better Chat plugin reacts instead, described under Plugins.
+
 His Telegram bot uses the same allowlist principle. Users who may contact him by DM are listed in `TELEGRAM_ALLOWED_USERS`; group-only access is set separately. Reactions give visual feedback while he works.
 
 ```yaml
@@ -171,6 +173,11 @@ platforms:
   telegram:
     enabled: true
     reactions: true
+```
+
+```yaml
+discord:
+  reactions: false
 ```
 
 ### 💡 First-time tips
@@ -389,16 +396,24 @@ Langfuse records Lemon's turns, model calls and tool use in the shared Hermes pr
 
 Lemon Pairing registers the `/pair` command and a `post_gateway_admission` hook for `$pair` — both asking the lab relay for a single-use pairing code and replying with the companion's loopback URL — plus a `pre_tool_call` hook that overwrites `_bridge` on every `mcp__studio__*` call from Hermes' session context so the model cannot route calls to another thread's Studio. It is installed directly from the repository subdirectory (`hermes -p lemon plugins install Petri-Hub/lemon-pairing/apps/plugin --enable --yes-deps`) and updated non-interactively with `--force` added to the same command.
 
+Better Chat puts one reaction on the first message of each thread, the one the channel shows, so a glance down the channel tells which threads he is busy in: ⏳ while he works, ✅ once the answer is in the thread, ❌ if he could not finish and ❓ while he waits for an answer, either to a `clarify` question or because his reply ends with a question. When he hands work to sub-agents it posts a list under his reply, in small text, headed by "3 agentes trabalhando" with each agent numbered, ticks each one off as it finishes and keeps the lines, with the total time in the header, when all are done. ✅ waits until he has written up what the sub-agents found. The list shows the first line of each sub-agent's task, which his SOUL tells him to write as a short title. It is installed from a pinned commit (`hermes -p lemon plugins install Petri-Hub/hermes-better-chat --ref <commit> --enable --yes-deps`) and updated by running the same command with `--force` and a new commit. It needs sub-agents to run in the background, which is Hermes' default on Discord, and it uses Hermes' private Discord reaction methods, so check a message after each Hermes upgrade.
+
 | Plugin | What it gives the agent | Link |
 |---|---|---|
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
 | `lemon-pairing` | `/pair` and `$pair` handlers for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
+| `better-chat` | A status reaction on the message he is answering and a live sub-agent list, on Discord | [Better Chat](https://github.com/Petri-Hub/hermes-better-chat) |
 
 ```yaml
 plugins:
   enabled:
     - langfuse
     - lemon-pairing
+    - better-chat
+  entries:
+    better-chat:
+      settings:
+        language: pt-BR
 ```
 
 ```bash
