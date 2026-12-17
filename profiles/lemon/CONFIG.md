@@ -45,12 +45,12 @@ compression:
 
 ### 🔁 Turn limit
 
-The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is one hour because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review: at 48 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. Normal work stays short through the tool-call budgets in his soul.
+The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is two hours because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders can take twice that: at 96 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. One hour was reached by slow steps, not by the step cap, since 500 steps in an hour leaves 7 seconds each; two hours leaves 14, so the step cap is the limit again for ordinary work. The budget covers his own turn only: a sub-agent keeps its 250 steps and its stop after an hour without progress. Normal work stays short through the tool-call budgets in his soul.
 
 ```yaml
 agent:
   max_turns: 500
-  run_budget_seconds: 3600
+  run_budget_seconds: 7200
 ```
 
 ### 🧭 Execution guidance

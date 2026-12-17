@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Two hours per run
+
+> *"Can you open a PR to raise the budget to two hours?"*
+
+`agent.run_budget_seconds` goes from 3600 to 7200. The wrap-up notice that asks him to deliver what he has moves from 48 to 96 minutes, and the turn is still not cut off. The 500-step cap stays as the safety limit, and sub-agents are unchanged: 250 steps each and a stop after an hour without progress. The trade-off is that a stuck run can now use up to two hours of the OpenCode Go usage limits before the notice arrives, and Petri can still stop it with `/stop`.
+
+Not applied to the live profile yet; it waits for Petri's OK on this PR.
+
 ### 2026-12-17 · Seeing what he is doing
 
 > *"We need to create a plugin of our own: a tracker with a better sub-agent display and thread tracking with emojis."*
