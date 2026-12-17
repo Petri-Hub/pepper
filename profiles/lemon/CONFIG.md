@@ -102,7 +102,7 @@ timezone: America/Sao_Paulo
 
 ### 💭 Replies
 
-Lemon hides reasoning and shows one short line per tool call, with the tool's name and a 10-character preview of its argument, so the group can follow what he is doing without reading the code and file contents he passes. On Discord those lines are deleted once his reply arrives, so the thread keeps only what people and Lemon said; a failed run keeps them. This needs the `delete_message` backport in the lab's Hermes patches until Hermes is v0.23.2 or later. A footer on final replies shows the model, the last model call's context-window percentage and how long the turn took.
+Lemon hides reasoning and shows one short line per tool call, with the tool's name and a 10-character preview of its argument, so the group can follow what he is doing without reading the code and file contents he passes. On Discord those lines are deleted once his reply arrives, so the thread keeps only what people and Lemon said; a failed run keeps them. While they show, a second lab patch, [`hermes-discord-quote.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-discord-quote.patch), puts them in a block quote (`> `), so they read apart from what Lemon says; Hermes has no setting for that. The deletion needs the `delete_message` backport in the lab's Hermes patches until Hermes is v0.23.2 or later. A footer on final replies shows the model, the last model call's context-window percentage and how long the turn took.
 
 ```yaml
 display:
