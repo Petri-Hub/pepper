@@ -15,19 +15,13 @@
 
 ### 🧠 Model
 
-DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch). When Go hits a usage limit or is unavailable, he keeps answering on the same Flash model through DeepSeek's API, paid per token with `DEEPSEEK_API_KEY`.
+DeepSeek V4.1 Flash on an OpenCode Go subscription gives Lemon's Discord conversations and coding work a flat monthly price with usage limits, instead of per-token billing on DeepSeek's own API. His `OPENCODE_GO_API_KEY` stays in his private profile. Go rejects images inside tool results, so a tool-image spill patch moves them into a user message and renders and screenshots reach him as images; the lab tracks it as [`hermes-vision-spill.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-vision-spill.patch).
 
 ```yaml
 model:
   provider: opencode-go
   default: deepseek-v4.1-flash
   context_length: 200000
-```
-
-```yaml
-fallback_providers:
-  - provider: deepseek
-    model: deepseek-flash
 ```
 
 ### 🤔 Reasoning
@@ -50,7 +44,7 @@ compression:
 
 ### 🔁 Turn limit
 
-The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is one hour because a detailed 3D model takes 30 to 60 minutes of building and looking at renders in one turn: at 48 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. Normal work stays short through the tool-call budgets in his soul.
+The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is one hour because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review: at 48 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. Normal work stays short through the tool-call budgets in his soul.
 
 ```yaml
 agent:
@@ -178,14 +172,50 @@ platforms:
     reactions: true
 ```
 
+### 💡 First-time tips
+
+Hermes appends a "first-time tip" to the first message that arrives while Lemon is busy, and to the first long tool run, then records it as seen. This version records it in the default profile's `config.yaml` but checks Lemon's, so he repeated the busy tip on every message sent mid-run. Both tips are marked as seen in his config.
+
+```yaml
+onboarding:
+  seen:
+    busy_input_prompt: true
+    tool_progress_prompt: true
+```
+
 ### 🧰 Tools
 
-Lemon's Discord and Telegram tools cover research, image analysis, tasks, scheduled routines, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. `cronjob` lets him create and manage scheduled jobs for the group; it was missing, so he could not even list his routines. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call.
+Lemon's Discord and Telegram tools cover research, image analysis, tasks, scheduled routines, Roblox assets, paired Roblox Studio instances, terminal and file access, code execution, skill management and text-to-speech replies. `cronjob` lets him create and manage scheduled jobs for the group; it was missing, so he could not even list his routines. Terminal and file tools work in his SSH sandbox. `execute_code` can script repeated web, file and terminal calls, but cannot call Roblox Assets MCP. The `tts` toolset supplies `text_to_speech`, so the voice configured above is a tool he can actually call. `delegation` lets him start sub-agents, which the `modelling` skill uses for its two reviewers. `image_gen` supplies `image_generate`, set up under Image generation.
 
 ```yaml
 platform_toolsets:
-  discord: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts]
-  telegram: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts]
+  discord: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts, delegation, image_gen]
+  telegram: [web, vision, todo, clarify, cronjob, roblox-assets, studio, terminal, file, code_execution, skills, tts, delegation, image_gen]
+```
+
+### 🖼️ Image generation
+
+Lemon generates images through Pollinations with one model, `microsoft/mai-image-2.7-flash`, chosen for its low price per image. Hermes has no Pollinations provider, so the OpenAI image plugin points at Pollinations' OpenAI-compatible endpoint and sends the model name as is. The `image_generate` tool takes no model argument, so he can't pick another one.
+
+Hermes names the saved file after the model, and the slash in `microsoft/...` turns that name into a subfolder, `cache/generated/images/openai_microsoft/`, which Hermes doesn't create. Without it every image fails with "Could not save image to cache", so the folder was created by hand in his profile. Hermes never sweeps `cache/generated`, so it stays.
+
+```yaml
+image_gen:
+  provider: openai
+  openai:
+    base_url: https://gen.pollinations.ai/v1
+    key_env: POLLINATIONS_API_KEY
+    model: microsoft/mai-image-2.7-flash
+```
+
+### 🤝 Delegation
+
+A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. The `modelling` skill starts two reviewers at once, so two concurrent children is the cap. Each child keeps Hermes' 250 steps and is stopped after 10 minutes without progress. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
+
+```yaml
+delegation:
+  max_concurrent_children: 2
+  child_timeout_seconds: 600
 ```
 
 ### 📚 Skills
@@ -208,7 +238,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`architecture-rojo`](skills/architecture-rojo/SKILL.md) | Where files go in a Rojo project, with a tested worked example and the architecture checks. | — |
 | [`architecture-netcode`](skills/architecture-netcode/SKILL.md) | Split work between server and client: intent, validation, replicated state and prediction. | — |
 | [`install`](skills/install/SKILL.md) | Set up a game's toolchain in a worktree. | Confirmed |
-| [`modelling`](skills/modelling/SKILL.md) | Build a custom 3D model in Blender, looking at renders and fixing it until it looks right. | — |
+| [`modelling`](skills/modelling/SKILL.md) | Build a custom 3D model in Blender from a written spec, with two sub-agent reviewers before delivery. | — |
 | [`rendering-in-modal`](skills/rendering-in-modal/SKILL.md) | Render previews and final images on a short-lived Modal GPU, with timings. | — |
 | [`texture`](skills/texture/SKILL.md) | Find and choose textures and materials. | — |
 | [`texture-answering`](skills/texture-answering/SKILL.md) | Present texture previews and material choices. | — |

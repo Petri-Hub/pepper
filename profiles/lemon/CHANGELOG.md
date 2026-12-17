@@ -38,6 +38,37 @@ Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
 Applied to the live profile on 2026-12-17 without a restart, after a backup.
 
+### 2026-12-16 · First-time tip only once
+
+> *"This first time tip appears EVERY TIME, no matter how much time passed."*
+
+- Hermes marks the busy-message tip as seen in the default profile's config but checks Lemon's, so the "First-time tip" came back on every message sent while he was working. Both first-time tips are now marked as seen in his own config.
+
+### 2026-12-16 · No fallback model
+
+> *"Deactivate the fallback model."*
+
+- Lemon no longer falls back to DeepSeek's per-token API when OpenCode Go hits a usage limit or is unavailable; he answers only on Go, and stops answering until Go is back.
+- `DEEPSEEK_API_KEY` is no longer used.
+
+### 2026-12-16 · Image generation through Pollinations
+
+> *"Configure image generation for Lemon, the Pollinations provider; for the model, use only microsoft/mai-image-2.7-flash."*
+
+- Lemon gets the `image_gen` toolset. Hermes' OpenAI image plugin points at Pollinations' OpenAI-compatible endpoint with `microsoft/mai-image-2.7-flash`, the only model he can use.
+- The key is `POLLINATIONS_API_KEY` in his environment.
+
+### 2026-12-16 · Adversarial review for modelling
+
+> *"Check if playing adversary review will improve the model quality. Give Lemon the ability to use sub-agents. Contextualization, specification, modelling, a review with two separate agents, then delivery. Every step needs an explanation of why it needs to be done. Keep it high level, with a lot of examples, especially on the review handoffs, and almost no Blender content, to keep DeepSeek with freedom."*
+
+In the first run of the minimal skill, the monster's arms stayed detached from its torso for nine render rounds while his own reviews fixed the tongue and the fingertips.
+
+- `modelling` has five phases, each with its reason: context from the game's docs when the model belongs to one, a word-for-word `request.md` and a plain-language `spec.md` with success criteria, modelling, one review round, and delivery.
+- The review sends a set of renders to two sub-agents in the background. Reviewer A checks the success criteria and the request; Reviewer B judges the look. Both return ranked defects without code, and he leaves the model alone until both reports are back.
+- The skill shows full handoffs for both reviewers and a good and a bad report, and drops the Blender technique notes.
+- He gets the `delegation` toolset, capped at two children at a time and 10 minutes without progress.
+
 ### 2026-12-16 · Modelling as close to the arena as possible
 
 > *"Make him as close to the arena as possible. Remove the skills, make one with as little text as possible that just states his tooling and how he should do it. Upgrade the Blender in his sandbox, larger and better previews, a one-hour run budget. Remove everything that is Roblox and focus on generic modelling."*
@@ -51,7 +82,7 @@ The tier and checkpoint design from earlier the same day cut his turns at 12 to 
 - The run budget goes from 15 minutes to one hour, so Hermes' wrap-up notice arrives at 48 minutes.
 - Two lessons that existed only in his live `architecture-rojo` and `serve` skills are now in the repository copies, so a sync doesn't erase them.
 
-Not yet applied to the live profile. It needs both new images, the skills and soul copied over, the run budget set, and the deleted skills removed from his profile by hand, since `sync-skills.sh` doesn't delete skills. `procedural-organic-mesh`, which he wrote himself and which exists only live, is deleted in the same step. No render has run on the T4 with this version yet.
+Applied live the same day: both images published, the skills and soul copied over, the run budget set, and the deleted skills removed from his profile by hand, since `sync-skills.sh` doesn't delete skills. `procedural-organic-mesh`, which he wrote himself and which existed only live, was deleted in the same step. Test renders on the T4 used OptiX; the GPU wait varied from 6 seconds to 4 minutes.
 
 ### 2026-12-16 · Quality tiers for custom modelling
 

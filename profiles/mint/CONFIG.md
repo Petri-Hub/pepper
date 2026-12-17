@@ -154,6 +154,17 @@ platforms:
     gateway_restart_notification: false
 ```
 
+### 💡 First-time tips
+
+Hermes appends a "first-time tip" to the first message that arrives while Mint is busy, and to the first long tool run, then records it as seen. This version records it in the default profile's `config.yaml` but checks Mint's, so the tip would repeat on every message sent mid-run. Both tips are marked as seen in her config.
+
+```yaml
+onboarding:
+  seen:
+    busy_input_prompt: true
+    tool_progress_prompt: true
+```
+
 ### 🐙 GitHub App
 
 Mint's GitHub App works on Bárbara's repositories under his bot identity, so his changes are distinct from hers. He mints a short-lived installation token for each task; the private key stays in his Hermes profile and reaches the sandbox only as a credential file. [SOUL.md](SOUL.md#github) defines his branch, pull request and merge boundaries.
