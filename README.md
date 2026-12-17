@@ -238,6 +238,7 @@ TOML       0 hrs 1 mins    ░░░░░░░░░░░░░░░░░�
 - ✅ São Paulo time.
 - ✅ Context-window percentage shown in final reply footers.
 - ✅ Verbose tool progress available in Discord.
+- ✅ Status reactions and a live sub-agent list in Discord threads.
 - ✅ Cron replies without Hermes wrappers.
 - ✅ Gateway shutdown and restart notices left on.
 - ✅ Home channel set to Pepper's Discord channel.
@@ -285,3 +286,4 @@ TOML       0 hrs 1 mins    ░░░░░░░░░░░░░░░░░�
 - [roblox-with-swe](https://github.com/Petri-Hub/roblox-with-swe): the game Lemon helps build
 - [Roblox Assets MCP](https://github.com/Petri-Hub/roblox-assets-mcp): Creator Store search and asset delivery
 - [Lemon Pairing](https://github.com/Petri-Hub/lemon-pairing): relay, companion and Hermes plugin for remote Roblox Studio pairing
+- [Better Chat](https://github.com/Petri-Hub/hermes-better-chat): Hermes plugin for status reactions and a live sub-agent list on Discord

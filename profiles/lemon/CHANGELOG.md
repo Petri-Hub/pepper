@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Seeing what he is doing
+
+> *"We need to create a plugin of our own: a tracker with a better sub-agent display and thread tracking with emojis."*
+
+Lemon gets the [Better Chat](https://github.com/Petri-Hub/hermes-better-chat) plugin. It reacts on the message he is answering (⏳ working, ✅ done, ❌ failed, ❓ waiting for an answer) and posts a list of his sub-agents under his reply that updates as they finish. Hermes' own Discord reactions are off (`discord.reactions: false`), because they marked a message ✅ as soon as he handed work to sub-agents. His SOUL now tells him to start each sub-agent task with a short title, which is what the list shows. The list is in Portuguese. Tool progress stays as it was.
+
+Applied to the live profile on 2026-12-17 after a config and SOUL backup, with a gateway restart.
+
 ### 2026-12-17 · Tools he kept looking for
 
 > *"Can you check if he is not trying to use or relying on other things that we should add, because then we do it in one pass."*
