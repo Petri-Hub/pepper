@@ -129,13 +129,14 @@ Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░�
 <!--START_SECTION:lemon-->
 
 ```rust
-Total Time: 3 hrs 5 mins
+Total Time: 13 hrs 5 mins
 
-Luau       1 hrs 47 mins   ██████████████▒░░░░░░░░░░   57.92 %
-Python     0 hrs 46 mins   ██████▒░░░░░░░░░░░░░░░░░░   25.00 %
-Markdown   0 hrs 24 mins   ███▒░░░░░░░░░░░░░░░░░░░░░   12.74 %
-Json       0 hrs 5 mins    ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.58 %
-Unknown    0 hrs 3 mins    ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.76 %
+Python     5 hrs 1 mins    █████████▓░░░░░░░░░░░░░░░   38.37 %
+Luau       4 hrs 43 mins   █████████░░░░░░░░░░░░░░░░   36.05 %
+Markdown   2 hrs 17 mins   ████▒░░░░░░░░░░░░░░░░░░░░   17.51 %
+Unknown    0 hrs 38 mins   █▒░░░░░░░░░░░░░░░░░░░░░░░   04.79 %
+Json       0 hrs 25 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   03.17 %
+TOML       0 hrs 1 mins    ░░░░░░░░░░░░░░░░░░░░░░░░░   00.11 %
 ```
 
 <!--END_SECTION:lemon-->
