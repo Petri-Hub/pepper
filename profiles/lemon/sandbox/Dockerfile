@@ -10,6 +10,8 @@ ARG BLENDER_VERSION=5.3.1
 ARG BLENDER_SHA256=32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
 ARG ROKIT_VERSION=1.2.0
 ARG ROKIT_SHA256=951a7f3ec3d2a5e021fd1867d32f69f010ee4c2927f644b759578afc59c65fc0
+ARG LUNE_VERSION=0.11.2
+ARG LUNE_SHA256=319d7ffaca3a0c18ce3bea918f05a9c4d92baec66b9dde4b497d528bdead6b7e
 ARG CLOUDFLARED_VERSION=2026.10.7
 ARG CLOUDFLARED_SHA256=1f99fb518b83dec2ba8d870a7cc991d82a77e6196295a3d2754ba17ab9f91872
 ARG ZROK_VERSION=2.0.12
@@ -25,8 +27,10 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
         ca-certificates \
         curl \
         ffmpeg \
+        file \
         fonts-dejavu-core \
         git \
+        iproute2 \
         jq \
         libgl1 \
         libice6 \
@@ -44,9 +48,11 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
         pre-commit \
         python3-numpy \
         python3-pil \
+        python3-scipy \
         python3-venv \
         ripgrep \
         unzip \
+        xxd \
         xz-utils \
     && rm -f /etc/ssh/ssh_host_*
 
@@ -91,6 +97,14 @@ RUN test "$(dpkg --print-architecture)" = amd64 \
     && rm /tmp/rokit.zip
 
 # Cloudflare Quick Tunnels — cloudflared is used by Rojo Share
+RUN test "$(dpkg --print-architecture)" = amd64 \
+    && curl -fsSL -o /tmp/lune.zip \
+        "https://github.com/lune-org/lune/releases/download/v${LUNE_VERSION}/lune-${LUNE_VERSION}-linux-x86_64.zip" \
+    && echo "${LUNE_SHA256}  /tmp/lune.zip" | sha256sum -c - \
+    && unzip -p /tmp/lune.zip lune > /usr/local/bin/lune \
+    && chmod 0755 /usr/local/bin/lune \
+    && rm /tmp/lune.zip
+
 RUN test "$(dpkg --print-architecture)" = amd64 \
     && curl -fsSL -o /tmp/cloudflared \
         "https://github.com/cloudflare/cloudflared/releases/download/${CLOUDFLARED_VERSION}/cloudflared-linux-amd64" \
