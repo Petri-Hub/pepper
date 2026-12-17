@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Three sub-agents, an hour each
+
+> *"Put the limit back to one hour for each subagent, and he can have at most three at the same time."*
+
+`delegation.max_concurrent_children` goes from 2 to 3, and `delegation.child_timeout_seconds` from 600 to 3600. The timeout counts time without progress, so it is how long a stuck child can sit before it is stopped.
+
+Applied to the live profile on 2026-12-17 without a restart, after a config backup.
+
 ### 2026-12-17 · Muse Ember 1.1 as his model
 
 > *"Help me change his model to Muse Ember 1.1 by default."*
