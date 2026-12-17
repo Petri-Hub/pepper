@@ -34,8 +34,8 @@ The sandbox supplies Rokit. The project keeps its tool and dependency choices in
 From the worktree root:
 
 ```sh
-# Install the project-pinned tools.
-rokit install
+# Install the project-pinned tools. Without the flag, Rokit stops at a trust prompt that nobody can answer here.
+rokit install --no-trust-check
 
 # Install the project dependencies.
 wally install

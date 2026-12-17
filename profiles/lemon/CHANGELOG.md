@@ -2,6 +2,22 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Reading dictated messages
+
+> *Fix #83: a lot of messages are dictated and come out wrong. If it's understandable, go ahead; if not, look it up or clear the doubt with the person.*
+
+The dictation paragraph in his soul only applied to words that affected something he was building. It now covers any message, including ones where the person corrects themselves halfway through, and has him check the thread, the project or search before asking one short question. It stays in the soul instead of becoming a skill, so it doesn't depend on him deciding to load it.
+
+Applied to the live profile on 2026-12-17 without a restart, after a backup.
+
+### 2026-12-17 · Installing a project's tools without a trust prompt
+
+> *Fix #82: the Wally packages can't be installed, and it happened in other sessions too.*
+
+`install` ran `rokit install`, which asks for approval of each untrusted tool and fails in a shell with nobody to answer. The skill only runs `wally install` after that succeeds, so packages were left uninstalled. It now runs `rokit install --no-trust-check`, as `create` already does, which means he installs whatever tools a project's `rokit.toml` pins.
+
+Applied to the live profile on 2026-12-17 without a restart, after a backup.
+
 ### 2026-12-16 · Modelling as close to the arena as possible
 
 > *"Make him as close to the arena as possible. Remove the skills, make one with as little text as possible that just states his tooling and how he should do it. Upgrade the Blender in his sandbox, larger and better previews, a one-hour run budget. Remove everything that is Roblox and focus on generic modelling."*
