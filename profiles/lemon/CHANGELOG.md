@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-17 · Stopping only his own preview
+
+> *"Let's update the skill, and add some text to inform that this happens, like a gotchas section."* (#85)
+
+Every game's preview starts with the same command, so when one thread cleaned up with `pkill -f 'rojo-share serve'` it took down the previews of the other threads. `serve` told him to kill any process that matched `rojo-share`, `rojo serve`, `cloudflared` or `zrok`.
+
+It now stops a preview by the folder it was started from, which is the thread's worktree, and has a Gotchas section with what happened and how it looks from the other side.
+
+Applied to the live profile on 2026-12-17 without a restart, after a backup.
+
 ### 2026-12-17 · Tool messages cleaned up on Discord
 
 > *"It would be interesting to have a way to clean up the chat messages that are tool execution, and keep more of your messages and the user's."* (#81)
