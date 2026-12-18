@@ -48,9 +48,22 @@ Write the plan into `mission.md`: the mission in one sentence, the acceptance cr
 
 In the plan, a delegated task is one line saying what it builds and who does it. Write its full brief when you dispatch it, once the contract and the real paths exist, because a brief written now is full of blanks and goes stale.
 
-Then send the plan as an attachment with a `MEDIA:` line that carries the file's absolute path, such as `MEDIA:/home/lemon/workspace/scratchpad/<folder>/mission.md`, because a relative path attaches nothing. Summarize it in a few lines, and end your turn. Wait for the person's OK before you build. If they change something, update the file and resend it.
+Before the person sees the plan, have it attacked twice. A plan read only by the one who wrote it keeps the blind spots of whoever wrote it, and a mistake caught here costs a few minutes instead of an hour of building. Post one line saying the plan is written and going through review, then run two rounds:
 
-You're done when the person approved the plan.
+- **Round 1:** three sub-agents on your model, each with one lens from the table below. Give each the absolute path of `mission.md`, the paths of the project docs you read in phase 2 and its lens, and ask for the findings that would change the plan, most serious first, each with where it applies and the fix. Don't send your reasoning, so they judge the plan and not your story.
+- **Round 2:** three new sub-agents with the same lenses on the revised plan. They also check that each fix from round 1 really landed and didn't break something else.
+
+| Lens | Asks |
+|---|---|
+| Intent | Does the plan deliver the request and the answers, word for word? Is every acceptance criterion measurable or honestly marked as the person's to judge, and is anything the person asked for missing? |
+| Orchestration | Does each pattern pay its middle-manager tax? Is the routing right, does every parallel piece have its own files and a contract, and does the swarm get only text? |
+| Feasibility | Does it fit the project's architecture docs? Can each check really be run, is the order right, and what is most likely to go wrong? |
+
+After each round, fix what holds up and write every finding into the Plan review section of `mission.md`, with what you did or why you rejected it. Each round ends your turn, as every dispatch does, so update the file before you dispatch.
+
+Then send the reviewed plan as an attachment with a `MEDIA:` line that carries the file's absolute path, such as `MEDIA:/home/lemon/workspace/scratchpad/<folder>/mission.md`, because a relative path attaches nothing. Summarize it in a few lines, including what the review changed, and end your turn. Wait for the person's OK before you build. If they change something, update the file and resend it.
+
+You're done when the plan went through both review rounds and the person approved it.
 
 ### 4. Execute
 
@@ -235,7 +248,7 @@ The good message says what is missing, why it matters to the result and what the
 # Mission: <one sentence>
 
 Project: <project> · Worktree: <path> · Branch: <branch> · Thread: <id>
-Status: <questions | awaiting approval | objective N of M | review | verifying | done | paused at budget>
+Status: <questions | plan review | awaiting approval | objective N of M | review | verifying | done | paused at budget>
 Preview: <running | missing> · Studio: <paired | not paired, gameplay unverified>
 
 ## Request
@@ -253,6 +266,9 @@ Skills: <...> · Pattern: <...> · Route: <Lemon | your model ×N | swarm ×N>
 Owns: <files or areas>
 Done when: <check>
 - [ ] <task> · evidence: <value, output or capture>
+
+## Plan review
+- Round <1 | 2>, <intent | orchestration | feasibility>: <finding> → <fixed: what changed | rejected: why>
 
 ## Decisions
 - <decision>: <reason>
