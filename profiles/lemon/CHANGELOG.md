@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · A reviewed mission plan
+
+> *"Make a two-round review with three sub-agents, three adversarial reviews over the mission file he produced; make the agents judge the mission. He performs the adversarial review before delivering the file to the user."*
+
+`mission` changes in phase 3: before the person sees the plan, three sub-agents on his model attack it, one lens each (intent and acceptance criteria, orchestration and routing, feasibility and verification), and three new ones review the revised plan and check that the round-1 fixes landed. Every finding goes into a Plan review section of `mission.md` with what he did about it, and the status line gains a `plan review` stage. Only then does he attach `mission.md` and ask for the OK, with a summary that says what the review changed.
+
+A `report` skill that turned plans and deliveries into PNG slides was built and tested alongside this, and dropped: the slides didn't reach the quality Petri wanted.
+
+Applied to the live profile on 2026-12-18 by copying the updated `mission` skill into his skills, after a backup of the live copy, with no restart. Hermes lists it as enabled, and the live file matches the repository.
+
 ### 2026-12-18 · Missions for long jobs
 
 > *"The only thing he's lacking is performance on long-horizon tasks. A skill called mission: he understands this is a long task and the user expects a lot of effort, no half-baked results. He creates a tunnel and makes sure Lemon Pairing is connected first, has a required round of questions, plans the work into big sub-steps, combines his skills with orchestration patterns, knows the middle-manager tax, routes simple work to the weaker swarm model and real code to his own, uses adversarial review for judgment, and plays the game end to end. One file, so I can read it."*
