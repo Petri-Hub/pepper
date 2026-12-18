@@ -136,6 +136,8 @@ tts:
 VOICE_TOOLS_OPENAI_KEY=…
 ```
 
+Live conversation in a Discord voice channel is a separate path, handled by the Hermes Talk plugin under Plugins. It keeps this speech-to-text and text-to-speech setup for voice messages and spoken replies in text chats.
+
 ### ⏰ Scheduled replies
 
 His scheduled replies arrive as he wrote them, without Hermes adding a cron title, job ID, separator or footer on any platform.
@@ -413,12 +415,19 @@ Better Chat puts one reaction on the first message of each thread, the one the c
 
 Advanced Delegation is the official plugin from Nous Research, installed from a pinned commit of `hermes-official-plugins` (`hermes -p lemon plugins install advanced-delegation --ref <commit> --enable --yes-deps`) after reading its code: its Python makes no network or model calls and writes no files, and only the scripts of its bundled skill, which is disabled, start processes. Its routes live under Delegation. A chat keeps the delegation mode it started with, so a change applies from `/new`.
 
+Hermes Talk is the community plugin that lets Lemon hold a live conversation in a Discord voice channel with OpenAI Realtime, instead of the chained speech-to-text, model and text-to-speech path that voice messages use. Realtime listens and answers as speech in one model, so replies start sooner and people can interrupt him. It is installed from a pinned commit (`hermes -p lemon plugins install TheSmokeDev/hermes-talk --ref <commit> --enable --yes-deps`), without the optional terminal-audio extra, after skimming the code: the network calls go to OpenAI, and the other providers it knows (xAI, Google, ElevenLabs, a phone service) stay unused unless their keys are set. A call starts with `/voice join` and then `/talk join`, and ends with `/talk leave`.
+
+The voice channel is shared by the group, so the plugin's operator list matters. Anyone in the channel can talk to Lemon and ask questions, but only the Discord users listed in `TALK_DISCORD_OPERATOR_USER_IDS` can make him run tools that change something, and the plugin tells speakers apart by the audio stream, not by the model's guess. The list holds Petri alone, and the real ID lives only in the live profile. It is read when the gateway starts, so changing it needs a restart. The microphone is open with server-side turn detection and there is no wake word, so everyone in the channel is heard.
+
+Talk uses its own key variable, `TALK_OPENAI_API_KEY`, which holds the same OpenAI key Lemon already uses for voice messages. Realtime is billed by audio tokens, so a call costs more than a voice message, and the key's spending limit in the OpenAI project is the ceiling. The voice is `ballad`, the one Lemon already has for text-to-speech, so he sounds the same in both. Realtime offers ten voices (`alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, `cedar`) and all of them also exist in OpenAI TTS, which has a few more. The language is set to Portuguese so the call does not guess it from short phrases.
+
 | Plugin | What it gives the agent | Link |
 |---|---|---|
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
 | `lemon-pairing` | `/pair` and `$pair` handlers for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
 | `better-chat` | A status reaction on the message he is answering and a live sub-agent list, on Discord | [Better Chat](https://github.com/Petri-Hub/hermes-better-chat) |
 | `advanced-delegation` | An optional per-task model route for sub-agents; only `swarm` is offered | [Advanced Delegation](https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation) |
+| `hermes-talk` | Live voice conversation in Discord voice channels with OpenAI Realtime and an operator list for tools that change things | [Hermes Talk](https://github.com/TheSmokeDev/hermes-talk) |
 
 ```yaml
 plugins:
@@ -427,10 +436,14 @@ plugins:
     - lemon-pairing
     - better-chat
     - advanced-delegation
+    - hermes-talk
   entries:
     better-chat:
       settings:
         language: pt-BR
+    hermes-talk:
+      settings:
+        voice_language: Portuguese
 ```
 
 ```bash
@@ -443,6 +456,12 @@ HERMES_LANGFUSE_ENV=lemon
 ```bash
 LEMON_PAIRING_RELAY_URL=http://lemon-pairing:8080
 LEMON_PAIRING_RELAY_TOKEN=…
+```
+
+```bash
+TALK_OPENAI_API_KEY=…
+TALK_DISCORD_OPERATOR_USER_IDS=…
+TALK_VOICE=ballad
 ```
 
 ### ⏱️ Wakapi

@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · Talking in the voice channel
+
+> *"Better voice conversation for Lemon in Discord, with OpenAI Realtime. The voice channel is used by the group, so we need the operator rule. Does it tell voices apart in a group? Use the same key he already has, and pick a voice that exists in both Realtime and TTS."*
+
+Lemon gets the Hermes Talk plugin, pinned to one commit. In a Discord voice channel, `/voice join` and then `/talk join` start a live call where OpenAI Realtime listens and answers as speech, and `/talk leave` ends it. His voice messages and spoken replies in text chats keep using Whisper and OpenAI TTS.
+
+The plugin does tell speakers apart: it follows each person's audio stream, so the operator list works per speaker. Only Petri is on it, through `TALK_DISCORD_OPERATOR_USER_IDS`, so everyone in the channel can talk to Lemon and ask for answers, while tools that change something run only for Petri's voice. The real ID lives only in the live profile. The voice is `ballad`, the same as his TTS voice; all ten Realtime voices also exist in OpenAI TTS, so the choice was about sound and not about availability. The language is Portuguese.
+
+Talk reads its own `TALK_OPENAI_API_KEY`, which carries the same OpenAI key as his voice messages, so the cost shows up on the same OpenAI project, billed by audio tokens. The microphone is open with no wake word. Known limit from the plugin: if the bot leaves and rejoins the channel, the call goes silent until `/talk join` runs again.
+
+Not verified yet: a real call, and whether the model is told who is speaking or only the plugin knows. The gateway needs one restart for the operator list to load.
+
 ### 2026-12-18 · A free model for swarms
 
 > *"I want to test a swarm skill on him. By default his sub-agents should use the same model he uses, but when I use the swarm skill I'll instruct him to call only one specific model."*
