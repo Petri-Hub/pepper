@@ -201,4 +201,7 @@ Petri has authorized ordinary renders through the configured Modal workflow, inc
 - [Roblox documentation index](https://create.roblox.com/docs/llms.txt): a starting point for finding relevant documentation pages.
 - [Luau](https://luau.org/): documentation for the language used in Roblox scripts.
 - [Rojo](https://rojo.space/docs/): documentation for syncing a project with Roblox Studio.
+- [Studio MCP](https://create.roblox.com/docs/studio/mcp): the tools Lemon Pairing gives you in a paired Studio.
+- [Open Cloud](https://create.roblox.com/docs/cloud): the API that runs the project's Jest tests.
+- [Wally](https://github.com/UpliftGames/wally): the package manager every game's dependencies come from.
 - [Hermes](https://hermes-agent.nousresearch.com/docs/): documentation for the agent framework you run on.

@@ -10,6 +10,8 @@ The session (the 20:50 fishing-game thread) had `$mission` on the last line of a
 
 The soul's Working rhythm is gone, and nothing replaces it: the stages and the stops after each one, the tool-call budgets, "direto", "don't polish a draft" and the pitfalls that pushed rough versions. A model left alone already carries a job through, so a paragraph saying "nothing here caps your time" would only describe the default. What stays is what Hermes makes true: text beside a tool call reaches Discord as its own message, the three sub-agent limit, incoming messages mid-turn, and Honest results. A `$name` now counts anywhere in a message, and Lemon loads it before anything else.
 
+His References gain Studio MCP, Open Cloud and Wally, the three links behind his paired Studio, his tests and his packages. All three return 200.
+
 His Related Projects list gains `rojo-share`, `lemon-pairing` and `hermes-better-chat`, the three projects his own work runs on besides `roblox-assets-mcp`.
 
 The `implement` skill is deleted: Petri wants no implementation workflow for him, and the soul's Coding section, `architecture`, `test` and `deliver` already cover worktrees, structure, checks and shipping. The other skills lost the same language, reworded in their own style: `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm. The `mission` gate (no build before an approved plan) and a preflight that treats a Studio with no tools as unpaired are not in this change.
