@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · One preview link per thread
+
+> *"A session where I wasn't even coding: Lemon keeps sending a new preview link and it's driving me nuts. He should never do this. The only causes are a branch or worktree change that makes Rojo fall. He doesn't need to restart it and he shouldn't. A tunnel he deletes or stops is a disconnection and more manual work for the user."*
+
+Issue #100 came from a Discord thread where the collaborator reconnected the Rojo plugin five times in one afternoon. The session log shows three of the five new addresses came from Lemon stopping a healthy preview before ordinary edits, because `serve` told him to stop it before commands that create or remove many files and he applied that to every edit. The other two came from one failed `curl` read as a dead preview, then a relaunch on the busy default port that printed a tunnel address that never worked. It was not rate limiting, and Rojo Share behaved as designed.
+
+`serve` now makes one address the rule for the whole thread. Edits, deletes and new features happen with the preview running, because stopping first turns a possible watcher crash into a certain new address. The served worktree stays on its branch, packages install before the preview starts, and a bulk change is followed by a check of `/api/rojo` instead of a restart. A preview counts as down only when no `rojo-share` process belongs to the worktree and three probes over about 30 seconds fail; a live process means a live preview, and a failed launch never justifies stopping the one that works. The preview starts with `--duration 4h` on a free port, and its address, port, worktree and expiry go in a `preview.md` in the thread's scratchpad so a summarized context does not start a second one. A real restart is announced at once with the cause. `architecture-rojo` no longer tells Lemon to restart a live preview.
+
+The description of `serve` also covers touching a running preview, so he loads it before he acts. SOUL already said to keep the preview running between replies and is unchanged. The cause that remains is Rojo's watcher crashing and taking the tunnel with it; fixing that needs Rojo Share to restart Rojo behind the same tunnel, which belongs in its own repository. Applied to the live profile on the same day, with the earlier files kept in `backups/skills-20261218` there.
+
 ### 2026-12-18 · Talking in the voice channel
 
 > *"Better voice conversation for Lemon in Discord, with OpenAI Realtime. The voice channel is used by the group, so we need the operator rule. Does it tell voices apart in a group? Use the same key he already has, and pick a voice that exists in both Realtime and TTS."*
