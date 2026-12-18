@@ -18,7 +18,7 @@ His Related Projects list gains `rojo-share`, `lemon-pairing` and `hermes-better
 
 The `implement` skill is deleted: Petri wants no implementation workflow for him, and the soul's Coding section, `architecture`, `test` and `deliver` already cover worktrees, structure, checks and shipping. The other skills lost the same language, reworded in their own style: `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm. The `mission` gate (no build before an approved plan) and a preflight that treats a Studio with no tools as unpaired are not in this change.
 
-Applied live: not yet.
+Applied to the live profile on 2026-12-18 by copying the new `SOUL.md` and the changed skills into his profile, after a backup of the live soul (`SOUL.md.bak-20261218-no-rhythm`) and of every skill it replaced (`skill-backups/20261218-no-rhythm`), and removing the live `implement` folder by hand, because the sync script never deletes a skill that exists only in the destination. No restart. Every live file matches the repository by checksum and Hermes no longer lists `implement`. A session that was already open keeps the old soul until it starts fresh with `/new`.
 
 ### 2026-12-18 · A reviewed mission plan
 
