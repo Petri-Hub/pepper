@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · A swarm of helpers
+
+> *"Weaker models aren't good at huge features. The swarm idea is to give many of them a smaller piece each at the same time, instead of one bigger model doing it all. For the map, each shop is a container and one agent works on each. It can be refused: a technical plan shouldn't be split, because each helper only has a piece of the context. And only the user uses it, not him."*
+
+`swarm` is a new skill for `$swarm`. Lemon decides whether the job is many independent pieces, and says why not when it is one piece, depends on shared decisions or needs judgment, such as a technical plan. When it fits, he writes a contract for what the pieces share, gives each piece its own file, and sends one task per piece with `option: swarm`, up to ten at a time and more in waves. Each task stands alone, because a helper sees none of the thread. When the reports return he opens and runs each piece, fixes small defects, sends a failed piece back once and assembles the result himself. A person has to start it: he neither starts a swarm nor proposes one. No credentials and no personal data go to the free model; project content is fine to send.
+
+If the group asks for a swarm that doesn't fit and repeats the request after his reason, he runs it and says what he expects to go wrong. That choice was not settled with Petri and is the skill's default.
+
+Applied to the live profile on 2026-12-18 by copying the new `swarm` folder into his skills, with no restart and nothing replaced. Not yet run on a real job.
+
 ### 2026-12-18 · A free model for swarms
 
 > *"I want to test a swarm skill on him. By default his sub-agents should use the same model he uses, but when I use the swarm skill I'll instruct him to call only one specific model."*
