@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · Missions for long jobs
+
+> *"The only thing he's lacking is performance on long-horizon tasks. A skill called mission: he understands this is a long task and the user expects a lot of effort, no half-baked results. He creates a tunnel and makes sure Lemon Pairing is connected first, has a required round of questions, plans the work into big sub-steps, combines his skills with orchestration patterns, knows the middle-manager tax, routes simple work to the weaker swarm model and real code to his own, uses adversarial review for judgment, and plays the game end to end. One file, so I can read it."*
+
+`mission` is a new skill for `$mission`. Lemon checks the preview and a paired Studio first and waits for them, or for the person to say go without them. He reads the project's docs, then asks a required round of questions with no cap, grouped and numbered with a recommended option each. He writes a mission plan in `mission.md` in the thread's scratchpad: the request word for word, acceptance criteria marked as measured or for the group to judge, and objectives cut where the work has natural seams, as many as it needs, each with its skills, orchestration pattern, model route, owned files and definition of done. An optional Polish and QA objective closes it. He attaches the plan and waits for an OK, then works objective by objective, keeping the file current and rereading it only after a context summary or in a new session, has the work reviewed by sub-agents on his model with separate lenses, plays the whole player path in Studio and reports each criterion with its evidence.
+
+The skill carries the orchestration patterns (solo, builder and verifier, team of reviewers, parallel builders, swarm) with the cost of each handoff, a routing table, and the ways a medium model fails on long work, each with the habit that prevents it. It overrides the stage stops, the three-question cap and the tool-call budgets in his soul, as `modelling` does. Sending `$mission` counts as permission to send simple, text-only pieces to the free swarm route, beside the usual three sub-agents on his model, so `swarm` gains a one-line exception to "only a person starts it".
+
+Not applied to the live profile yet.
+
 ### 2026-12-18 · Talking in the voice channel
 
 > *"Better voice conversation for Lemon in Discord, with OpenAI Realtime. The voice channel is used by the group, so we need the operator rule. Does it tell voices apart in a group? Use the same key he already has, and pick a voice that exists in both Realtime and TTS."*

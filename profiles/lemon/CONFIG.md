@@ -256,6 +256,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`planning`](skills/planning/SKILL.md) | Prepare a group plan and a technical handoff. | — |
 | [`create`](skills/create/SKILL.md) | Scaffold a new, empty game as a local Git repository. | — |
 | [`implement`](skills/implement/SKILL.md) | Implement an agreed feature or fix. | — |
+| [`mission`](skills/mission/SKILL.md) | Run one long, full-effort job: preflight, a required question round, an approved mission plan in `mission.md`, routed sub-agents and an end-to-end playtest. | — |
 | [`swarm`](skills/swarm/SKILL.md) | Split a big job into independent pieces for up to ten helpers on the free swarm model, then integrate and check every result. Only a person starts it. | — |
 | [`architecture`](skills/architecture/SKILL.md) | Decide who owns what and how features connect, when planning and before building. | — |
 | [`architecture-rojo`](skills/architecture-rojo/SKILL.md) | Where files go in a Rojo project, with a tested worked example and the architecture checks. | — |
