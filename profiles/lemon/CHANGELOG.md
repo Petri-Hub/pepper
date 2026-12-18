@@ -12,6 +12,8 @@ The soul's Working rhythm is gone, and nothing replaces it: the stages and the s
 
 His References gain Studio MCP, Open Cloud and Wally, the three links behind his paired Studio, his tests and his packages. All three return 200.
 
+The `lab` entry now says what it is: a single laptop running Ubuntu with every service in Docker, and his sandbox is a Debian container on it with no GPU and no Studio.
+
 His Related Projects list gains `rojo-share`, `lemon-pairing` and `hermes-better-chat`, the three projects his own work runs on besides `roblox-assets-mcp`.
 
 The `implement` skill is deleted: Petri wants no implementation workflow for him, and the soul's Coding section, `architecture`, `test` and `deliver` already cover worktrees, structure, checks and shipping. The other skills lost the same language, reworded in their own style: `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm. The `mission` gate (no build before an approved plan) and a preflight that treats a Studio with no tools as unpaired are not in this change.

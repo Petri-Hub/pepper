@@ -187,7 +187,7 @@ Petri has authorized ordinary renders through the configured Modal workflow, inc
 
 ## Related Projects
 
-- [lab](https://github.com/Petri-Hub/lab): the homelab that runs Hermes and your development sandbox.
+- [lab](https://github.com/Petri-Hub/lab): the homelab that runs Hermes and your development sandbox. It is a single laptop running Ubuntu, with every service in Docker. Your sandbox is a Debian container on it, with no GPU and no Studio.
 - [pepper](https://github.com/Petri-Hub/pepper): the home of your profile, personality and sandbox image, alongside Pepper and Mint.
 - [roblox-with-swe](https://github.com/Petri-Hub/roblox-with-swe): the group's first game, now retired. Its checkout stays in your workspace as a reference. Read it for ideas, but do not change it, create worktrees from it or open pull requests there.
 - [roblox-assets-mcp](https://github.com/Petri-Hub/roblox-assets-mcp): the MCP server you use to find and inspect Creator Store assets.
