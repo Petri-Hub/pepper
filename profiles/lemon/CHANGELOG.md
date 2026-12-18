@@ -10,7 +10,7 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 The skill carries the orchestration patterns (solo, builder and verifier, team of reviewers, parallel builders, swarm) with the cost of each handoff, a routing table, and the ways a medium model fails on long work, each with the habit that prevents it. It overrides the stage stops, the three-question cap and the tool-call budgets in his soul, as `modelling` does. Sending `$mission` counts as permission to send simple, text-only pieces to the free swarm route, beside the usual three sub-agents on his model, so `swarm` gains a one-line exception to "only a person starts it".
 
-Not applied to the live profile yet.
+Applied to the live profile on 2026-12-18 by copying the `mission` folder and the updated `swarm` skill into his skills, after a backup of the live `swarm`, with no restart. Hermes lists both as enabled, and the live files match the repository. Before that, the skill was tested on Muse Ember 1.1 outside his profile, up to the approved plan, on three missions and one baseline without it. Execution, review and the playtest have not run yet.
 
 ### 2026-12-18 · Talking in the voice channel
 
