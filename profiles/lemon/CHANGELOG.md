@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · Talking in the voice channel
+
+> *"Better voice conversation for Lemon in Discord, with OpenAI Realtime. The voice channel is used by the group, so we need the operator rule. Does it tell voices apart in a group? Use the same key he already has, and pick a voice that exists in both Realtime and TTS."*
+
+Lemon gets the Hermes Talk plugin, pinned to one commit. In a Discord voice channel, `/talk join` starts a live call where OpenAI Realtime listens and answers as speech, and `/talk leave` ends it. His voice messages and spoken replies in text chats keep using Whisper and OpenAI TTS.
+
+The plugin does tell speakers apart: it follows each person's audio stream, so the operator list works per speaker. Only Petri is on it, through `TALK_DISCORD_OPERATOR_USER_IDS`, so everyone in the channel can talk to Lemon and ask for answers, while tools that change something run only for Petri's voice. The real ID lives only in the live profile. The model is `gpt-realtime-2.1-mini`, asked for as the cheap option, at about a third of the full model's audio price. The voice is `ballad`, the same as his TTS voice; all ten Realtime voices also exist in OpenAI TTS, so the choice was about sound and not about availability. The language is Portuguese.
+
+Talk reads its own `TALK_OPENAI_API_KEY`, which carries the same OpenAI key as his voice messages, so the cost shows up on the same OpenAI project, billed by audio tokens. The microphone is open with no wake word. Known limit from the plugin: if the bot leaves and rejoins the channel, the call goes silent until `/talk join` runs again.
+
+Applied live on 2026-12-18 at the commit pinned in the install: plugin enabled, variables added after a backup of his `.env` and config, and a container restart, which cut short the turn he was running. The first call dropped after seven seconds: the gateway's API server answered 401 because his profile could not see the gateway key, and the image has no `libopus`. Fixed by copying the key into his `.env` as `TALK_API_SERVER_KEY`, installing `libopus0` in the container and restarting once more with no agent running. Petri also asked for one command instead of two, so `discord_auto_join` is on and `/talk join` is enough. `hermes talk doctor` passes with 8 checks, 0 failures and 3 warnings: the terminal-audio extra and a Hermes realtime-provider hook that Discord calls do not use. A real call then ran for over a minute: `/talk join` connected, the bot received 463 voice frames with none failing to decrypt, and the call's transcript was handed to memory. Still unchecked: whether the model is told who is speaking, and a call with someone other than Petri, to see a tool refused. The `libopus` install is not part of the image, so a recreated container loses it until the lab repository carries it.
+
 ### 2026-12-18 · A swarm of helpers
 
 > *"Weaker models aren't good at huge features. The swarm idea is to give many of them a smaller piece each at the same time, instead of one bigger model doing it all. For the map, each shop is a container and one agent works on each. It can be refused: a technical plan shouldn't be split, because each helper only has a piece of the context. And only the user uses it, not him."*
@@ -10,7 +22,8 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 If the group asks for a swarm that doesn't fit and repeats the request after his reason, he runs it and says what he expects to go wrong. That choice was not settled with Petri and is the skill's default.
 
-Applied to the live profile on 2026-12-18 by copying the new `swarm` folder into his skills, with no restart and nothing replaced. Not yet run on a real job.
+Applied to the live profile on 2026-12-18 by copying the new `swarm` folder into his skills, with no restart and nothing replaced. Petri tried it on a real job and found it good enough to keep; it will be improved with use.
+
 
 ### 2026-12-18 · A free model for swarms
 

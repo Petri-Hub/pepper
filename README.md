@@ -102,11 +102,11 @@ Each agent reports to a separate Wakapi user in the lab. These cards show Wakapi
 <!--START_SECTION:pepper-->
 
 ```rust
-Total Time: 0 hrs 23 mins
+Total Time: 0 hrs 27 mins
 
-Unknown    0 hrs 14 mins   ███████████████▒░░░░░░░░░   61.11 %
-Python     0 hrs 6 mins    ██████▓░░░░░░░░░░░░░░░░░░   26.68 %
-Markdown   0 hrs 3 mins    ███░░░░░░░░░░░░░░░░░░░░░░   12.21 %
+Unknown    0 hrs 18 mins   ████████████████▓░░░░░░░░   66.54 %
+Python     0 hrs 6 mins    █████▓░░░░░░░░░░░░░░░░░░░   22.96 %
+Markdown   0 hrs 3 mins    ██▓░░░░░░░░░░░░░░░░░░░░░░   10.50 %
 ```
 
 <!--END_SECTION:pepper-->
@@ -129,14 +129,15 @@ Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░�
 <!--START_SECTION:lemon-->
 
 ```rust
-Total Time: 13 hrs 5 mins
+Total Time: 19 hrs 50 mins
 
-Python     5 hrs 1 mins    █████████▓░░░░░░░░░░░░░░░   38.37 %
-Luau       4 hrs 43 mins   █████████░░░░░░░░░░░░░░░░   36.05 %
-Markdown   2 hrs 17 mins   ████▒░░░░░░░░░░░░░░░░░░░░   17.51 %
-Unknown    0 hrs 38 mins   █▒░░░░░░░░░░░░░░░░░░░░░░░   04.79 %
-Json       0 hrs 25 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   03.17 %
-TOML       0 hrs 1 mins    ░░░░░░░░░░░░░░░░░░░░░░░░░   00.11 %
+Python       7 hrs 56 mins   ██████████░░░░░░░░░░░░░░░   40.04 %
+Luau         6 hrs 4 mins    ███████▓░░░░░░░░░░░░░░░░░   30.58 %
+Markdown     3 hrs 2 mins    ███▓░░░░░░░░░░░░░░░░░░░░░   15.27 %
+Unknown      0 hrs 57 mins   █▒░░░░░░░░░░░░░░░░░░░░░░░   04.77 %
+Html         0 hrs 46 mins   █░░░░░░░░░░░░░░░░░░░░░░░░   03.87 %
+Json         0 hrs 35 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.92 %
+Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.94 %
 ```
 
 <!--END_SECTION:lemon-->
@@ -253,6 +254,8 @@ TOML       0 hrs 1 mins    ░░░░░░░░░░░░░░░░░�
 - ✅ Planning skill that attaches a Markdown file in chat.
 - ✅ Evaluated public Creator Store listing management through MCP.
 - ✅ Pair with remote Roblox Studio instances over the lab relay.
+- ✅ Live Discord voice conversation with OpenAI Realtime.
+- ✅ Tools that change things limited to an operator in voice calls.
 
 ## References
 
@@ -287,3 +290,4 @@ TOML       0 hrs 1 mins    ░░░░░░░░░░░░░░░░░�
 - [Roblox Assets MCP](https://github.com/Petri-Hub/roblox-assets-mcp): Creator Store search and asset delivery
 - [Lemon Pairing](https://github.com/Petri-Hub/lemon-pairing): relay, companion and Hermes plugin for remote Roblox Studio pairing
 - [Better Chat](https://github.com/Petri-Hub/hermes-better-chat): Hermes plugin for status reactions and a live sub-agent list on Discord
+- [Hermes Talk](https://github.com/TheSmokeDev/hermes-talk): Hermes plugin for live voice calls with OpenAI Realtime
