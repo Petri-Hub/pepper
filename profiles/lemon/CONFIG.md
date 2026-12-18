@@ -220,11 +220,23 @@ image_gen:
 
 A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. Three children at a time leaves room for one more while the two reviewers of the `modelling` skill are running. Each child keeps Hermes' 250 steps and is stopped after an hour without progress, so a slow job isn't cut short. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
 
+A sub-agent inherits his model unless a task asks for a named route. The official [Advanced Delegation](https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation) plugin adds an optional `option` field to each task of `delegate_task`, and the only option offered is `swarm`: `subq-savant-1.4-free` on OpenCode Go, a free model that is weaker than his own but better than none. A task that leaves `option` out, which is every ordinary delegation, runs exactly as before. No `default` is set for that reason. A swarm skill tells him to pass `option: swarm` on every task; the list holds only that name, so he cannot pick any other model, and an invented name is refused before a sub-agent starts. If he forgets the option, the task runs on his own model, which costs more but breaks nothing. A free model may train on what it receives, so a swarm task should carry no private project content.
+
 ```yaml
 delegation:
   max_concurrent_children: 3
   child_timeout_seconds: 3600
+  backend: model_map
+  backends:
+    model_map:
+      options:
+        - name: swarm
+          description: A free model for swarm work only. Use it solely when a swarm skill says so; otherwise leave the option out.
+          provider: opencode-go
+          model: subq-savant-1.4-free
 ```
+
+The `delegation.backend: model_map` mode makes `delegation.model` and `delegation.provider` inactive, which is harmless here because neither is set. The limit of three at a time is one number for every delegation, so a swarm of more than three runs in waves; Hermes has no separate limit per route or per skill.
 
 ### 📚 Skills
 
@@ -265,13 +277,14 @@ Run [`sync-skills.sh`](sync-skills.sh) with Lemon's existing profile skills dire
 
 Lemon recommends `$` shortcuts for his workflow skills (`$planning`, `$create`, `$modelling`, `$feedback`) and loads the matching skill through `skill_view`, reserving `/` for Hermes and plugin commands (`/pair`, `/stop`, `/new`). `planning` and `modelling` also avoid Hermes' built-in `/plan` and `/model` commands, so they stay reachable through Hermes' `/skill` autocomplete as well.
 
-The listed disabled skills are hidden from his prompt but remain installed; new skills are enabled unless explicitly disabled. The setup, preview and test skills describe the toolchain every game shares. `create` carries a bare game template, with Rojo, Wally, StyLua, Selene, Jest, the Studio test scripts and `sleitnick/signal` but no README, license or CI; Hermes copies it into his sandbox with the skill. The template builds games as `<family>/<feature>` folders inside `src/server`, `src/client` and `src/shared` and ships `make check-architecture`, a Python checker whose rules live in `architecture.toml`, so a require that points at nothing or a feature reaching into another fails before Studio does.
+The listed disabled skills are hidden from his prompt but remain installed; `advanced-delegation:model-routing` is the plugin's own skill, which tells an agent to send each sub-agent task to the cheapest model that passes and would have him use the free swarm route for ordinary work; new skills are enabled unless explicitly disabled. The setup, preview and test skills describe the toolchain every game shares. `create` carries a bare game template, with Rojo, Wally, StyLua, Selene, Jest, the Studio test scripts and `sleitnick/signal` but no README, license or CI; Hermes copies it into his sandbox with the skill. The template builds games as `<family>/<feature>` folders inside `src/server`, `src/client` and `src/shared` and ships `make check-architecture`, a Python checker whose rules live in `architecture.toml`, so a require that points at nothing or a feature reaching into another fails before Studio does.
 
 Every skill description fits the 60 characters Hermes shows in its skill index and begins with its trigger. Longer descriptions are clipped there, which hides the part Lemon routes on; the repository-managed skills bypass Hermes' own check when `sync-skills.sh` copies them, so the limit is kept by hand.
 
 ```yaml
 skills:
   disabled:
+    - advanced-delegation:model-routing
     - airtable
     - arxiv
     - baoyu-infographic
@@ -398,11 +411,14 @@ Lemon Pairing registers the `/pair` command and a `post_gateway_admission` hook 
 
 Better Chat puts one reaction on the first message of each thread, the one the channel shows, so a glance down the channel tells which threads he is busy in: ⏳ while he works, ✅ once the answer is in the thread, ❌ if he could not finish and ❓ while he waits for an answer, either to a `clarify` question or because his reply ends with a question. When he hands work to sub-agents it posts a list under his reply, in small text, headed by "3 agentes trabalhando" with each agent numbered, ticks each one off as it finishes and keeps the lines, with the total time in the header, when all are done. ✅ waits until he has written up what the sub-agents found. The list shows the first line of each sub-agent's task, which his SOUL tells him to write as a short title. It is installed from a pinned commit (`hermes -p lemon plugins install Petri-Hub/hermes-better-chat --ref <commit> --enable --yes-deps`) and updated by running the same command with `--force` and a new commit. It needs sub-agents to run in the background, which is Hermes' default on Discord, and it uses Hermes' private Discord reaction methods, so check a message after each Hermes upgrade.
 
+Advanced Delegation is the official plugin from Nous Research, installed from a pinned commit of `hermes-official-plugins` (`hermes -p lemon plugins install advanced-delegation --ref <commit> --enable --yes-deps`) after reading its code: its Python makes no network or model calls and writes no files, and only the scripts of its bundled skill, which is disabled, start processes. Its routes live under Delegation. A chat keeps the delegation mode it started with, so a change applies from `/new`.
+
 | Plugin | What it gives the agent | Link |
 |---|---|---|
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
 | `lemon-pairing` | `/pair` and `$pair` handlers for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
 | `better-chat` | A status reaction on the message he is answering and a live sub-agent list, on Discord | [Better Chat](https://github.com/Petri-Hub/hermes-better-chat) |
+| `advanced-delegation` | An optional per-task model route for sub-agents; only `swarm` is offered | [Advanced Delegation](https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation) |
 
 ```yaml
 plugins:
@@ -410,6 +426,7 @@ plugins:
     - langfuse
     - lemon-pairing
     - better-chat
+    - advanced-delegation
   entries:
     better-chat:
       settings:
