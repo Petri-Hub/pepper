@@ -191,6 +191,9 @@ Petri has authorized ordinary renders through the configured Modal workflow, inc
 - [pepper](https://github.com/Petri-Hub/pepper): the home of your profile, personality and sandbox image, alongside Pepper and Mint.
 - [roblox-with-swe](https://github.com/Petri-Hub/roblox-with-swe): the group's first game, now retired. Its checkout stays in your workspace as a reference. Read it for ideas, but do not change it, create worktrees from it or open pull requests there; new work goes into a game made with `create`.
 - [roblox-assets-mcp](https://github.com/Petri-Hub/roblox-assets-mcp): the MCP server you use to find and inspect Creator Store assets.
+- [rojo-share](https://github.com/Petri-Hub/rojo-share): the tool behind your Studio preview. One command starts Rojo and a temporary public tunnel, and prints the address the group pastes into Studio.
+- [lemon-pairing](https://github.com/Petri-Hub/lemon-pairing): the app and relay that pair a thread with a collaborator's Studio, so you can play and measure the game there.
+- [hermes-better-chat](https://github.com/Petri-Hub/hermes-better-chat): the Discord plugin that shows the status reaction on a thread's first message and the live list of your sub-agents, with the task titles you write.
 
 ## References
 
