@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · A free model for swarms
+
+> *"I want to test a swarm skill on him. By default his sub-agents should use the same model he uses, but when I use the swarm skill I'll instruct him to call only one specific model."*
+
+Lemon gets the official Advanced Delegation plugin and one named route, `swarm`, that runs `subq-savant-1.4-free` on OpenCode Go. Delegation stays as it was: a task without the new `option` field inherits his model, because no `default` route is set. The swarm skill, still to be written, will tell him to pass `option: swarm`, and the list holds only that name. The plugin's own `model-routing` skill is disabled, since it would have him send ordinary tasks to the cheapest route.
+
+Checked before applying: the plugin's code, which makes no network calls and writes no files; and, on the live config, Hermes' own route resolver. A task with no option keeps his model, `option: swarm` resolves to `subq-savant-1.4-free` on `opencode-go` with its key found, and an invented name is refused. `option` is not required in the tool schema. No sub-agent was run on the free model yet.
+
+Ten at once for swarms, three for the rest: `delegation.max_concurrent_children` goes from 3 to 10, and his SOUL says to hand out at most three sub-agents at a time unless a skill, such as the swarm one, says to run more, up to ten. Hermes has one cap for every delegation, so the three is a rule he follows and not one it enforces. He also declines, politely, a request for more than three standard sub-agents.
+
+Applied to the live profile on 2026-12-18 with no restart and no active agents, after a backup of the config and SOUL. Chats already open keep the old delegation mode until `/new`. The free model has failed before on tool results that carry images, and a free model may train on its input, so the first swarm run needs watching.
+
 ### 2026-12-17 · An hour and a half per run
 
 > *"Can you open a PR to raise the budget to two hours?"* Then, after the trade-offs: *"Let's go with 1:30."*
