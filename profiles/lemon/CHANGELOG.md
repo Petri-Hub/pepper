@@ -14,6 +14,17 @@ Talk reads its own `TALK_OPENAI_API_KEY`, which carries the same OpenAI key as h
 
 Applied live on 2026-12-18 at the commit pinned in the install: plugin enabled, variables added after a backup of his `.env` and config, and a container restart, which cut short the turn he was running. The first call dropped after seven seconds: the gateway's API server answered 401 because his profile could not see the gateway key, and the image has no `libopus`. Fixed by copying the key into his `.env` as `TALK_API_SERVER_KEY`, installing `libopus0` in the container and restarting once more with no agent running. Petri also asked for one command instead of two, so `discord_auto_join` is on and `/talk join` is enough. `hermes talk doctor` passes with 8 checks, 0 failures and 3 warnings: the terminal-audio extra and a Hermes realtime-provider hook that Discord calls do not use. A real call then ran for over a minute: `/talk join` connected, the bot received 463 voice frames with none failing to decrypt, and the call's transcript was handed to memory. Still unchecked: whether the model is told who is speaking, and a call with someone other than Petri, to see a tool refused. The `libopus` install is not part of the image, so a recreated container loses it until the lab repository carries it.
 
+### 2026-12-18 · A swarm of helpers
+
+> *"Weaker models aren't good at huge features. The swarm idea is to give many of them a smaller piece each at the same time, instead of one bigger model doing it all. For the map, each shop is a container and one agent works on each. It can be refused: a technical plan shouldn't be split, because each helper only has a piece of the context. And only the user uses it, not him."*
+
+`swarm` is a new skill for `$swarm`. Lemon decides whether the job is many independent pieces, and says why not when it is one piece, depends on shared decisions or needs judgment, such as a technical plan. When it fits, he writes a contract for what the pieces share, gives each piece its own file, and sends one task per piece with `option: swarm`, up to ten at a time and more in waves. Each task stands alone, because a helper sees none of the thread. When the reports return he opens and runs each piece, fixes small defects, sends a failed piece back once and assembles the result himself. A person has to start it: he neither starts a swarm nor proposes one. No credentials and no personal data go to the free model; project content is fine to send.
+
+If the group asks for a swarm that doesn't fit and repeats the request after his reason, he runs it and says what he expects to go wrong. That choice was not settled with Petri and is the skill's default.
+
+Applied to the live profile on 2026-12-18 by copying the new `swarm` folder into his skills, with no restart and nothing replaced. Petri tried it on a real job and found it good enough to keep; it will be improved with use.
+
+
 ### 2026-12-18 · A free model for swarms
 
 > *"I want to test a swarm skill on him. By default his sub-agents should use the same model he uses, but when I use the swarm skill I'll instruct him to call only one specific model."*
