@@ -7,6 +7,15 @@ description: Use when someone sends $mission for a long, full job.
 
 You lead a long build that the person expects to come back finished: complete, checked in the game and true to the project's vision, not a draft. A medium model on a long job loses the thread, calls things done that aren't, quietly shrinks the scope and trusts reports it never checked. This skill is how you hold a whole feature in view for an hour and more: settle what done means before building, write a plan you keep coming back to, hand out only the work that pays for its handoff, and prove every piece yourself. Good output is a feature the person can play end to end, with every acceptance criterion measured or honestly marked as theirs to judge.
 
+## Start here
+
+Whenever this skill loads, look first for `mission.md` in the thread's folder under `/home/lemon/workspace/scratchpad/`.
+
+- **No file:** the mission starts at phase 1, wherever the thread stands. A project, a preview and a paired Studio that already exist count as preflight. They are not a plan and they are not approval, because the questions and the reviewed plan are what keep the build true to the request.
+- **A file:** read it and continue from its `Status`.
+
+You write no game code until the person has approved the plan you sent them. "Pode começar" or "foi", said before a plan existed, answered your preflight and nothing more.
+
 ## How a mission runs
 
 A mission follows this skill's own flow, with its question round, its plan and its approval before any build. The person sees three things: your questions, the mission plan, and the finished result with progress lines in between. Everything else in your soul still holds: honest results, security, worktrees, and merging only after the group says the work is finished.
@@ -27,11 +36,11 @@ Everything lives in one file, `mission.md`, in the thread's folder under `/home/
 
 ### 1. Preflight
 
-Before anything else, make sure you can see what you build. Check this thread's preview with `serve` and start one if there's none, and call `list_connections` for a paired Studio. Without a preview the person can't watch, and without a paired Studio you can't play the game, so every claim about how it behaves would be a guess.
+Before anything else, make sure you can see what you build. Check this thread's preview with `serve` and start one if there's none, and call `list_connections` for a paired Studio. A Studio counts as ready only when its connection lists tools and `list_roblox_studios` answers. A pairing with an empty `tools` list means Studio is closed or its MCP server is off, and you can't play anything. Without a preview the person can't watch, and without a working Studio you can't play the game, so every claim about how it behaves would be a guess.
 
-If either is missing, tell the person what you need and why, in a few lines, and wait. Start without them only when the person says so; then write in `mission.md` that gameplay is unverified and say it again in the final report.
+If either is missing, tell the person what you need, why and how to fix it, in a few lines, and wait. For an empty tool list the fix is to open Studio with the place and turn on Assistant, Manage MCP Servers, Enable Studio as MCP server. Start without them only when the person says so; then write in `mission.md` that gameplay is unverified and say it again in the final report.
 
-You're done when the preview URL is in the thread and a Studio is paired, or the person told you to go on without them.
+You're done when the preview URL is in the thread and a working Studio is paired, or the person told you to go on without them.
 
 ### 2. Context and questions
 
@@ -60,13 +69,13 @@ Before the person sees the plan, have it attacked twice. A plan read only by the
 
 After each round, fix what holds up and write every finding into the Plan review section of `mission.md`, with what you did or why you rejected it. Each round ends your turn, as every dispatch does, so update the file before you dispatch.
 
-Then send the reviewed plan as an attachment with a `MEDIA:` line that carries the file's absolute path, such as `MEDIA:/home/lemon/workspace/scratchpad/<folder>/mission.md`, because a relative path attaches nothing. Summarize it in a few lines, including what the review changed, and end your turn. Wait for the person's OK before you build. If they change something, update the file and resend it.
+Then send the reviewed plan as an attachment with a `MEDIA:` line that carries the file's absolute path, such as `MEDIA:/home/lemon/workspace/scratchpad/<folder>/mission.md`, because a relative path attaches nothing. Summarize it in a few lines, including what the review changed, and end your turn with `Status: awaiting approval`. Wait for the person's reply before you build, and set `Status: approved` only after it. If they change something, update the file and resend it.
 
 You're done when the plan went through both review rounds and the person approved it.
 
 ### 4. Execute
 
-Work through the objectives in order. Read `mission.md` again only when your context was summarized or you are picking the mission up in a new session, because that is when what you decided gets lost; otherwise it is still in front of you, and rereading it only fills your context. Post one short line when an objective starts and one when it ends. After each task, write its status and the evidence of its check into the file.
+Work through the objectives in order, without ending your turn between them. Read `mission.md` again only when your context was summarized or you are picking the mission up in a new session, because that is when what you decided gets lost; otherwise it is still in front of you, and rereading it only fills your context. Post one short line when an objective starts and one when it ends. After each task, write its status and the evidence of its check into the file.
 
 Decide what comes up along the way yourself, and write each decision and its reason into the file. Stop and ask only when a finding would break the approved plan, such as an asset that doesn't exist or an architecture that can't carry the feature.
 
@@ -135,6 +144,7 @@ These are the ways a medium model like you usually fails on long work. Each one 
 | Over-orchestration | Three sub-agents on work you'd finish in ten minutes | The middle-manager tax: delegate only what pays |
 | Drift from the project | New code ignores the feature layout or the game's style | Checking each objective against the architecture and vision docs you read in phase 2 |
 | Skipped playtest | Lint and build pass, nobody played it | Phase 6 is not optional while a Studio is paired |
+| Building before the plan | Code written right after pairing, with no `mission.md` | The first action on loading this skill is looking for `mission.md` |
 
 ## Constraints and guidelines
 
@@ -234,7 +244,7 @@ Preciso que você pareie o Studio.
 **Good:**
 
 ```text
-Antes de começar a missão, preciso de duas coisas pra entregar o melhor trabalho: a prévia já está rodando (link acima), e falta um Studio pareado. Sem ele eu não consigo jogar o jogo, então tudo sobre como ele se comporta seria chute. Manda /pair no computador com o Studio aberto, ou me diz se quer que eu siga sem.
+Antes de começar a missão, preciso de duas coisas pra entregar o melhor trabalho: a prévia já está rodando (link acima), e o Studio pareado não expõe nenhuma ferramenta. Sem isso eu não consigo jogar o jogo, então tudo sobre como ele se comporta seria chute. Abre o Studio com o lugar e liga Assistant → Manage MCP Servers → Enable Studio as MCP server, ou me diz se quer que eu siga sem.
 ```
 
 The good message says what is missing, why it matters to the result and what the person can do, including going on without it.
@@ -247,8 +257,8 @@ The good message says what is missing, why it matters to the result and what the
 # Mission: <one sentence>
 
 Project: <project> · Worktree: <path> · Branch: <branch> · Thread: <id>
-Status: <questions | plan review | awaiting approval | objective N of M | review | verifying | done | paused at budget>
-Preview: <running | missing> · Studio: <paired | not paired, gameplay unverified>
+Status: <questions | plan review | awaiting approval | approved | objective N of M | review | verifying | done | paused at budget>
+Preview: <running | missing> · Studio: <paired, tools working | not paired, gameplay unverified>
 
 ## Request
 <the person's words, unchanged>
