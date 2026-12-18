@@ -65,7 +65,7 @@ Games made before the feature layout keep flat modules directly in `src/server`,
 2. Create the folders and files under `src/server/<family>/<feature>/`, `src/client/<family>/<feature>/` and `src/shared/<family>/<feature>/`, only for the parts it needs. Copy the shape of the nearest feature in the example, not the whole example.
 3. `make check-architecture`, then `make build`.
 4. Add specs for any shared `Resolve.luau` under `tests/specs/` (see the example specs) and add the feature to the table in `AGENTS.md`.
-5. If the preview is running and Studio does not show the new folders, check that `rojo serve` is still alive with the `serve` skill, and restart it if not. In one session a large move of files left the Rojo preview half-synced, with some new modules present and their folders missing. Ask the group to disconnect and reconnect the Rojo plugin.
+5. If the preview is running and Studio does not show the new folders, check that it is still alive with the `serve` skill, and leave a live preview running. In one session a large move of files left the Rojo preview half-synced, with some new modules present and their folders missing. Ask the group to disconnect and reconnect the Rojo plugin to the same address.
 
 ## Per-character setup
 

@@ -268,7 +268,7 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`texture-answering`](skills/texture-answering/SKILL.md) | Present texture previews and material choices. | — |
 | [`texture-search-in-ambientcg`](skills/texture-search-in-ambientcg/SKILL.md) | Find ambientCG texture maps. | — |
 | [`texture-search-in-polyhaven`](skills/texture-search-in-polyhaven/SKILL.md) | Find Poly Haven texture maps. | — |
-| [`serve`](skills/serve/SKILL.md) | Manage a game's Studio preview. | — |
+| [`serve`](skills/serve/SKILL.md) | Manage a game's Studio preview, keeping one address for the whole thread. | — |
 | [`test`](skills/test/SKILL.md) | Check changes and coordinate Studio playtesting. | — |
 | [`playtest`](skills/playtest/SKILL.md) | Play the game in a Studio paired with Lemon Pairing: connection states, routine and what counts as verified. | — |
 | [`devex`](skills/devex/SKILL.md) | Build and audit a game's Studio-only dev controls, each owned by the feature it changes. | — |
