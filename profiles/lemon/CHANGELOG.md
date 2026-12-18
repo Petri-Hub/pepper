@@ -22,6 +22,8 @@ The `implement` skill is deleted: Petri wants no implementation workflow for him
 
 Applied to the live profile on 2026-12-18 by copying the new `SOUL.md` and the changed skills into his profile, after a backup of the live soul (`SOUL.md.bak-20261218-no-rhythm`) and of every skill it replaced (`skill-backups/20261218-no-rhythm`), and removing the live `implement` folder by hand, because the sync script never deletes a skill that exists only in the destination. No restart. Every live file matches the repository by checksum and Hermes no longer lists `implement`. A session that was already open keeps the old soul until it starts fresh with `/new`.
 
+The `mission` gate and preflight fix were copied in afterwards the same way, with the previous live `mission` saved in `skill-backups/20261218-no-rhythm-gate`.
+
 ### 2026-12-18 · A reviewed mission plan
 
 > *"Make a two-round review with three sub-agents, three adversarial reviews over the mission file he produced; make the agents judge the mission. He performs the adversarial review before delivering the file to the user."*
