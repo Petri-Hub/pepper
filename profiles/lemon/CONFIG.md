@@ -218,13 +218,13 @@ image_gen:
 
 ### 🤝 Delegation
 
-A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. Three children at a time leaves room for one more while the two reviewers of the `modelling` skill are running. Each child keeps Hermes' 250 steps and is stopped after an hour without progress, so a slow job isn't cut short. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
+A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. Three children at a time is the working limit, set in his SOUL, and leaves room for one more while the two reviewers of the `modelling` skill are running; Hermes' own cap is set to ten, so a swarm skill can ask for more than three. Each child keeps Hermes' 250 steps and is stopped after an hour without progress, so a slow job isn't cut short. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
 
 A sub-agent inherits his model unless a task asks for a named route. The official [Advanced Delegation](https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation) plugin adds an optional `option` field to each task of `delegate_task`, and the only option offered is `swarm`: `subq-savant-1.4-free` on OpenCode Go, a free model that is weaker than his own but better than none. A task that leaves `option` out, which is every ordinary delegation, runs exactly as before. No `default` is set for that reason. A swarm skill tells him to pass `option: swarm` on every task; the list holds only that name, so he cannot pick any other model, and an invented name is refused before a sub-agent starts. If he forgets the option, the task runs on his own model, which costs more but breaks nothing. A free model may train on what it receives, so a swarm task should carry no private project content.
 
 ```yaml
 delegation:
-  max_concurrent_children: 3
+  max_concurrent_children: 10
   child_timeout_seconds: 3600
   backend: model_map
   backends:
@@ -236,7 +236,7 @@ delegation:
           model: subq-savant-1.4-free
 ```
 
-The `delegation.backend: model_map` mode makes `delegation.model` and `delegation.provider` inactive, which is harmless here because neither is set. The limit of three at a time is one number for every delegation, so a swarm of more than three runs in waves; Hermes has no separate limit per route or per skill.
+The `delegation.backend: model_map` mode makes `delegation.model` and `delegation.provider` inactive, which is harmless here because neither is set. Hermes' cap is one number for every delegation, and it has no limit per route or per skill, so the three-at-a-time rule for ordinary work lives in his SOUL and is a rule he follows, not one Hermes enforces. If he ignores it, an ordinary task can start up to ten paid sub-agents.
 
 ### 📚 Skills
 
