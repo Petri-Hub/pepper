@@ -419,7 +419,7 @@ Hermes Talk is the community plugin that lets Lemon hold a live conversation in 
 
 The voice channel is shared by the group, so the plugin's operator list matters. Anyone in the channel can talk to Lemon and ask questions, but only the Discord users listed in `TALK_DISCORD_OPERATOR_USER_IDS` can make him run tools that change something, and the plugin tells speakers apart by the audio stream, not by the model's guess. The list holds Petri alone, and the real ID lives only in the live profile. It is read when the gateway starts, so changing it needs a restart. The microphone is open with server-side turn detection and there is no wake word, so everyone in the channel is heard.
 
-Talk uses its own key variable, `TALK_OPENAI_API_KEY`, which holds the same OpenAI key Lemon already uses for voice messages. Realtime is billed by audio tokens, so a call costs more than a voice message, and the key's spending limit in the OpenAI project is the ceiling. The voice is `ballad`, the one Lemon already has for text-to-speech, so he sounds the same in both. Realtime offers ten voices (`alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, `cedar`) and all of them also exist in OpenAI TTS, which has a few more. The language is set to Portuguese so the call does not guess it from short phrases.
+Talk uses its own key variable, `TALK_OPENAI_API_KEY`, which holds the same OpenAI key Lemon already uses for voice messages. Realtime is billed by audio tokens, so a call costs more than a voice message, and the key's spending limit in the OpenAI project is the ceiling. The model is `gpt-realtime-2.1-mini`, about a third of the full model's audio price ($10 against $32 per million input tokens, and $20 against $64 output), because the call only needs to talk and hand work to Lemon himself; switch `TALK_MODEL` to `gpt-realtime-2.1` if the mini's replies feel too thin. The voice is `ballad`, the one Lemon already has for text-to-speech, so he sounds the same in both. Realtime offers ten voices (`alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, `cedar`) and all of them also exist in OpenAI TTS, which has a few more. The language is set to Portuguese so the call does not guess it from short phrases.
 
 | Plugin | What it gives the agent | Link |
 |---|---|---|
@@ -462,6 +462,7 @@ LEMON_PAIRING_RELAY_TOKEN=…
 TALK_OPENAI_API_KEY=…
 TALK_DISCORD_OPERATOR_USER_IDS=…
 TALK_VOICE=ballad
+TALK_MODEL=gpt-realtime-2.1-mini
 ```
 
 ### ⏱️ Wakapi

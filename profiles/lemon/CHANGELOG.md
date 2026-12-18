@@ -8,11 +8,11 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 Lemon gets the Hermes Talk plugin, pinned to one commit. In a Discord voice channel, `/voice join` and then `/talk join` start a live call where OpenAI Realtime listens and answers as speech, and `/talk leave` ends it. His voice messages and spoken replies in text chats keep using Whisper and OpenAI TTS.
 
-The plugin does tell speakers apart: it follows each person's audio stream, so the operator list works per speaker. Only Petri is on it, through `TALK_DISCORD_OPERATOR_USER_IDS`, so everyone in the channel can talk to Lemon and ask for answers, while tools that change something run only for Petri's voice. The real ID lives only in the live profile. The voice is `ballad`, the same as his TTS voice; all ten Realtime voices also exist in OpenAI TTS, so the choice was about sound and not about availability. The language is Portuguese.
+The plugin does tell speakers apart: it follows each person's audio stream, so the operator list works per speaker. Only Petri is on it, through `TALK_DISCORD_OPERATOR_USER_IDS`, so everyone in the channel can talk to Lemon and ask for answers, while tools that change something run only for Petri's voice. The real ID lives only in the live profile. The model is `gpt-realtime-2.1-mini`, asked for as the cheap option, at about a third of the full model's audio price. The voice is `ballad`, the same as his TTS voice; all ten Realtime voices also exist in OpenAI TTS, so the choice was about sound and not about availability. The language is Portuguese.
 
 Talk reads its own `TALK_OPENAI_API_KEY`, which carries the same OpenAI key as his voice messages, so the cost shows up on the same OpenAI project, billed by audio tokens. The microphone is open with no wake word. Known limit from the plugin: if the bot leaves and rejoins the channel, the call goes silent until `/talk join` runs again.
 
-Not verified yet: a real call, and whether the model is told who is speaking or only the plugin knows. The gateway needs one restart for the operator list to load.
+Applied live on 2026-12-18 at the commit pinned in the install: plugin enabled, variables added after a backup of his `.env` and config, and one container restart, which cut short the turn he was running. `hermes talk doctor` passes with 8 checks, 0 failures and 3 warnings: the terminal-audio extra and a Hermes realtime-provider hook that Discord calls do not use. Not verified yet: a real call, and whether the model is told who is speaking or only the plugin knows.
 
 ### 2026-12-18 · A free model for swarms
 
