@@ -236,7 +236,7 @@ delegation:
           model: subq-savant-1.4-free
 ```
 
-The `delegation.backend: model_map` mode makes `delegation.model` and `delegation.provider` inactive, which is harmless here because neither is set. Hermes' cap is one number for every delegation, and it has no limit per route or per skill, so the three-at-a-time rule for ordinary work lives in his SOUL and is a rule he follows, not one Hermes enforces. If he ignores it, an ordinary task can start up to ten paid sub-agents.
+The `delegation.backend: model_map` mode makes `delegation.model` and `delegation.provider` inactive, which is harmless here because neither is set. Hermes' cap is one number for every delegation, and it has no limit per route or per skill, so the three-at-a-time rule for ordinary work lives in his SOUL and is a rule he follows, not one Hermes enforces: his SOUL also has him politely decline a request for more than three standard sub-agents. If he ignores it, an ordinary task can start up to ten paid sub-agents.
 
 ### 📚 Skills
 

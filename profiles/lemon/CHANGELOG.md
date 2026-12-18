@@ -10,7 +10,7 @@ Lemon gets the official Advanced Delegation plugin and one named route, `swarm`,
 
 Checked before applying: the plugin's code, which makes no network calls and writes no files; and, on the live config, Hermes' own route resolver. A task with no option keeps his model, `option: swarm` resolves to `subq-savant-1.4-free` on `opencode-go` with its key found, and an invented name is refused. `option` is not required in the tool schema. No sub-agent was run on the free model yet.
 
-Ten at once for swarms, three for the rest: `delegation.max_concurrent_children` goes from 3 to 10, and his SOUL says to hand out at most three sub-agents at a time unless a skill, such as the swarm one, says to run more, up to ten. Hermes has one cap for every delegation, so the three is a rule he follows and not one it enforces.
+Ten at once for swarms, three for the rest: `delegation.max_concurrent_children` goes from 3 to 10, and his SOUL says to hand out at most three sub-agents at a time unless a skill, such as the swarm one, says to run more, up to ten. Hermes has one cap for every delegation, so the three is a rule he follows and not one it enforces. He also declines, politely, a request for more than three standard sub-agents.
 
 Applied to the live profile on 2026-12-18 with no restart and no active agents, after a backup of the config and SOUL. Chats already open keep the old delegation mode until `/new`. The free model has failed before on tool results that carry images, and a free model may train on its input, so the first swarm run needs watching.
 
