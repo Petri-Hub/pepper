@@ -161,7 +161,7 @@ hermes -p lemon cron create "0 5,18 * * *" \
 
 ### 📡 Messaging
 
-Lemon's Discord bot accepts messages from an 18-person allowlist, with IDs and token in his private `.env`. Gateway restart notices remain on; his home channel is Pepper's Discord channel, though this Hermes version sends home-channel notices only for the default profile.
+Lemon's Discord bot accepts messages from a 20-person allowlist, with IDs and token in his private `.env`. Gateway restart notices remain on; his home channel is Pepper's Discord channel, though this Hermes version sends home-channel notices only for the default profile.
 
 On Discord, Hermes' own 👀 and ✅ reactions are off. It marks a message ✅ as soon as a turn ends, and a turn that hands work to sub-agents ends right away, so the group saw "done" ten minutes before the work was. The Better Chat plugin reacts instead, described under Plugins.
 
