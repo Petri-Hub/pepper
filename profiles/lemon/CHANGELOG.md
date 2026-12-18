@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · A reviewed mission plan
+
+> *"Make a two-round review with three sub-agents, three adversarial reviews over the mission file he produced; make the agents judge the mission. He performs the adversarial review before delivering the file to the user."*
+
+`mission` changes in phase 3: before the person sees the plan, three sub-agents on his model attack it, one lens each (intent and acceptance criteria, orchestration and routing, feasibility and verification), and three new ones review the revised plan and check that the round-1 fixes landed. Every finding goes into a Plan review section of `mission.md` with what he did about it, and the status line gains a `plan review` stage. Only then does he attach `mission.md` and ask for the OK, with a summary that says what the review changed.
+
+A `report` skill that turned plans and deliveries into PNG slides was built and tested alongside this, and dropped: the slides didn't reach the quality Petri wanted.
+
+Applied to the live profile on 2026-12-18 by copying the updated `mission` skill into his skills, after a backup of the live copy, with no restart. Hermes lists it as enabled, and the live file matches the repository.
+
 ### 2026-12-18 · Rojo 7.8.0 for every game
 
 > *"The preview was crashing every single time. It looks like a Rojo bug, and 7.8 fixed it. Make sure every new project and the current ones don't have this issue."*
@@ -21,6 +31,15 @@ Issue #100 came from a Discord thread where the collaborator reconnected the Roj
 `serve` now makes one address the rule for the whole thread. Edits, deletes and new features happen with the preview running, because stopping first turns a possible watcher crash into a certain new address. The served worktree stays on its branch, packages install before the preview starts, and a bulk change is followed by a check of `/api/rojo` instead of a restart. A preview counts as down only when no `rojo-share` process belongs to the worktree and three probes over about 30 seconds fail; a live process means a live preview, and a failed launch never justifies stopping the one that works. The preview starts with `--duration 4h` on a free port, and its address, port, worktree and expiry go in a `preview.md` in the thread's scratchpad so a summarized context does not start a second one. A real restart is announced at once with the cause. `architecture-rojo` no longer tells Lemon to restart a live preview.
 
 The description of `serve` also covers touching a running preview, so he loads it before he acts. SOUL already said to keep the preview running between replies and is unchanged. The cause that remains is Rojo's watcher crashing and taking the tunnel with it; fixing that needs Rojo Share to restart Rojo behind the same tunnel, which belongs in its own repository. Applied to the live profile on the same day, with the earlier files kept in `backups/skills-20261218` there.
+### 2026-12-18 · Missions for long jobs
+
+> *"The only thing he's lacking is performance on long-horizon tasks. A skill called mission: he understands this is a long task and the user expects a lot of effort, no half-baked results. He creates a tunnel and makes sure Lemon Pairing is connected first, has a required round of questions, plans the work into big sub-steps, combines his skills with orchestration patterns, knows the middle-manager tax, routes simple work to the weaker swarm model and real code to his own, uses adversarial review for judgment, and plays the game end to end. One file, so I can read it."*
+
+`mission` is a new skill for `$mission`. Lemon checks the preview and a paired Studio first and waits for them, or for the person to say go without them. He reads the project's docs, then asks a required round of questions with no cap, grouped and numbered with a recommended option each. He writes a mission plan in `mission.md` in the thread's scratchpad: the request word for word, acceptance criteria marked as measured or for the group to judge, and objectives cut where the work has natural seams, as many as it needs, each with its skills, orchestration pattern, model route, owned files and definition of done. An optional Polish and QA objective closes it. He attaches the plan and waits for an OK, then works objective by objective, keeping the file current and rereading it only after a context summary or in a new session, has the work reviewed by sub-agents on his model with separate lenses, plays the whole player path in Studio and reports each criterion with its evidence.
+
+The skill carries the orchestration patterns (solo, builder and verifier, team of reviewers, parallel builders, swarm) with the cost of each handoff, a routing table, and the ways a medium model fails on long work, each with the habit that prevents it. It overrides the stage stops, the three-question cap and the tool-call budgets in his soul, as `modelling` does. Sending `$mission` counts as permission to send simple, text-only pieces to the free swarm route, beside the usual three sub-agents on his model, so `swarm` gains a one-line exception to "only a person starts it".
+
+Applied to the live profile on 2026-12-18 by copying the `mission` folder and the updated `swarm` skill into his skills, after a backup of the live `swarm`, with no restart. Hermes lists both as enabled, and the live files match the repository. Before that, the skill was tested on Muse Ember 1.1 outside his profile, up to the approved plan, on three missions and one baseline without it. Execution, review and the playtest have not run yet.
 
 ### 2026-12-18 · Talking in the voice channel
 

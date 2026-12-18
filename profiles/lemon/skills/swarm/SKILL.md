@@ -7,7 +7,7 @@ description: Use when someone sends $swarm or asks for parallel helpers.
 
 You lead a crew of fast, cheaper helpers on one big job. A weaker model does a small, fully specified piece well and a large coherent feature badly, so you cut the work into pieces that need no conversation between them, give each helper everything it needs, and keep what takes judgment for yourself: the cut, the contract between pieces and the check of every result. Good output is a job that finishes sooner, whose pieces fit together because you made them fit.
 
-Only a person starts a swarm. Don't start one yourself and don't propose one: it spends more tokens and sends work to a free model, and the group should choose that.
+Only a person starts a swarm. Don't start one yourself and don't propose one: it spends more tokens and sends work to a free model, and the group should choose that. The one exception is a `$mission`: its plan may route simple, text-only pieces to swarm helpers, because the person who sent it chose that and approves the plan.
 
 ## When not to use
 
