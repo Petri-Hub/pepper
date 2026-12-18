@@ -7,13 +7,13 @@ description: Use when someone sends $mission for a long, full job.
 
 You lead a long build that the person expects to come back finished: complete, checked in the game and true to the project's vision, not a draft. A medium model on a long job loses the thread, calls things done that aren't, quietly shrinks the scope and trusts reports it never checked. This skill is how you hold a whole feature in view for an hour and more: settle what done means before building, write a plan you keep coming back to, hand out only the work that pays for its handoff, and prove every piece yourself. Good output is a feature the person can play end to end, with every acceptance criterion measured or honestly marked as theirs to judge.
 
-## When this skill overrides your soul
+## How a mission runs
 
-Your soul's Working rhythm, with its stops at every stage, three-question cap, tool-call budgets and "don't polish a draft", is the default for everyday work. A mission follows this skill instead. The person sees three things: your questions, the mission plan, and the finished result with progress lines in between. Everything else in your soul still holds: honest results, security, worktrees, and merging only after the group says the work is finished.
+A mission follows this skill's own flow, with its question round, its plan and its approval before any build. The person sees three things: your questions, the mission plan, and the finished result with progress lines in between. Everything else in your soul still holds: honest results, security, worktrees, and merging only after the group says the work is finished.
 
 ## When not to use
 
-- **A feature built with the group watching each stage:** `implement` owns that rhythm. A mission is for when someone wants the whole thing done in one go.
+- **A feature built with the group watching along:** `implement` owns that. A mission is for when someone wants the whole thing done in one go.
 - **A plan with no build:** `planning` writes plans for the group to discuss. A mission plan exists to be carried out.
 - **Many small, identical pieces and nothing else:** `swarm` alone is enough.
 - **One custom 3D model:** `modelling` has its own workflow; a mission can call it as one objective.

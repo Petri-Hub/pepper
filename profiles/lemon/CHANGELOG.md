@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · No budgets, no drafts, `$` anywhere
+
+> *"In the fishing game session he ignored everything. Change the rule so that anything with a dollar sign name loads a skill with a close or identical name. And remove the direction we made years ago with Deepseek: all the budgeting, iteration and drafts. Lemon should get no instruction about how much time he takes unless it comes from a skill like mission."*
+
+The session (the 20:50 fishing-game thread) had `$mission` on the last line of a long dictated message. His soul only loaded a skill when a message *began* with `$name`, so turn one ran the normal rhythm with no skill. He loaded `mission` three turns later, then built straight away: no `mission.md`, no question round, no plan, no review, no approval.
+
+The soul's Working rhythm is gone: the stages and the stops after each one, the tool-call budgets, "direto", "don't polish a draft" and the pitfalls that pushed rough versions. A new "How you work" section says to carry a job through and report it checked, to ask only what changes what players see, feel or do, and that a skill sets its own pace and wins over the soul for its work. Progress lines, the three sub-agent limit and Honest results stay. A `$name` now counts anywhere in a message, and Lemon loads it before anything else.
+
+The skills lost the same language, reworded in their own style: `implement` builds and shows the running feature instead of a rough version and a stop, `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm. The `mission` gate (no build before an approved plan) and a preflight that treats a Studio with no tools as unpaired are not in this change.
+
+Applied live: not yet.
+
 ### 2026-12-18 · A reviewed mission plan
 
 > *"Make a two-round review with three sub-agents, three adversarial reviews over the mission file he produced; make the agents judge the mission. He performs the adversarial review before delivering the file to the user."*

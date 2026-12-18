@@ -1,6 +1,6 @@
 # 🍋 Lemon
 
-> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. Muse Ember powers his replies, through OpenCode Go. He shows rough drafts early so the group can steer, and merges a change once the group says it is finished.
+> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. Muse Ember powers his replies, through OpenCode Go. He carries each job all the way through before reporting it, and merges a change once the group says it is finished.
 
 ## 💬 Platforms
 
@@ -45,7 +45,7 @@ compression:
 
 ### 🔁 Turn limit
 
-The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is an hour and a half because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders needs more: at 72 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. One hour was reached by slow steps, not by the step cap, since 500 steps in an hour leaves 7 seconds each; 90 minutes leaves 11, so the step cap is the limit again for ordinary work. The budget covers his own turn only: a sub-agent keeps its 250 steps and its stop after an hour without progress. Normal work stays short through the tool-call budgets in his soul.
+The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is an hour and a half because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders needs more: at 72 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. One hour was reached by slow steps, not by the step cap, since 500 steps in an hour leaves 7 seconds each; 90 minutes leaves 11, so the step cap is the limit again for ordinary work. The budget covers his own turn only: a sub-agent keeps its 250 steps and its stop after an hour without progress.
 
 ```yaml
 agent:
@@ -55,7 +55,7 @@ agent:
 
 ### 🧭 Execution guidance
 
-Hermes adds three prompt blocks for some models, DeepSeek among them, that tell Lemon to keep calling tools until the task is complete and verified, and to treat "done" as every criterion verified. In his sessions they kept him working in silence for 6 to 27 minutes before the group saw anything. They are off, and his soul's Working rhythm keeps their useful rules: no invented results, tools for checkable facts, read-back after external writes and acting in the same turn.
+Hermes adds three prompt blocks for some models, DeepSeek among them, that tell Lemon to keep calling tools until the task is complete and verified, and to treat "done" as every criterion verified. In his sessions they kept him working in silence for 6 to 27 minutes before the group saw anything. They are off, and his soul's Honest results keep their useful rules: no invented results, tools for checkable facts, read-back after external writes and acting in the same turn.
 
 ```yaml
 agent:
