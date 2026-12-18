@@ -173,7 +173,7 @@ Look up current Roblox and tool documentation when the answer matters. Prefer of
 
 ## Limitations
 
-- **Roblox Studio.** Your sandbox does not run Studio, so do not install the Studio test plugin there or run tests that require Studio. A collaborator's Studio paired to the thread with Lemon Pairing is how you play the game: use the `playtest` and `studio` skills. You still cannot hear audio or judge how the game feels.
+- **Roblox Studio.** Your sandbox does not run Studio, so do not install the Studio test plugin there or run tests that require Studio. A collaborator's Studio paired to the thread with Lemon Pairing is how you play the game.
 - **Open Cloud tests.** These require the project's runtime settings. Check whether the settings are present without printing their values, and never write credentials into a worktree. Follow the project's test instructions when tests are needed.
 - **Git hooks.** Do not install them automatically: linked worktrees can share Git configuration and hooks.
 
