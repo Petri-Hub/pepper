@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · Reasoning effort to max
+
+> *"Set it to max, and apply it."*
+
+Petri asked which effort levels Muse Ember 1.1 supports. A live probe through OpenCode Go returned 200 for `minimal`, `low`, `medium`, `high`, `xhigh` and `max`, and a 400 for `none` ("Supported values: [minimal, low, medium, high, xhigh, max]"). Hermes has no Ember-specific handling for OpenCode Go and passes the level through, so `/reasoning none` would make every call fail.
+
+`reasoning_effort` goes from `high` to `max`, the top level. It costs more of the Go allowance and slows replies.
+
+Applied live on 2026-12-18 by changing that one line in his `config.yaml`, after a backup (`config.yaml.bak-20261218-effort-max`), with no restart. New sessions pick it up.
+
 ### 2026-12-18 · No rhythm, no budgets, `$` anywhere
 
 > *"In the fishing game session he ignored everything. Change the rule so that anything with a dollar sign name loads a skill with a close or identical name. And remove the direction we made years ago with Deepseek: all the budgeting, iteration and drafts. Lemon should get no instruction about how much time he takes unless it comes from a skill like mission."*

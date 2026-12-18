@@ -27,11 +27,11 @@ model:
 
 ### 🤔 Reasoning
 
-High effort gives Lemon more room to think through Roblox code and playtest failures by default. It spends more of the Go allowance and makes replies slower, which the subscription makes affordable.
+Max is the top level Muse Ember 1.1 accepts through OpenCode Go, which takes `minimal`, `low`, `medium`, `high`, `xhigh` and `max` and rejects `none`. It gives Lemon the most room to think through Roblox code, long missions and playtest failures. It spends more of the Go allowance and makes replies slower, which the subscription makes affordable.
 
 ```yaml
 agent:
-  reasoning_effort: high
+  reasoning_effort: max
 ```
 
 ### 🗜️ Context compression
