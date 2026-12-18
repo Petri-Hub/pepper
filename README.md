@@ -254,6 +254,8 @@ Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░
 - ✅ Planning skill that attaches a Markdown file in chat.
 - ✅ Evaluated public Creator Store listing management through MCP.
 - ✅ Pair with remote Roblox Studio instances over the lab relay.
+- ✅ Live Discord voice conversation with OpenAI Realtime.
+- ✅ Tools that change things limited to an operator in voice calls.
 
 ## References
 
@@ -288,3 +290,4 @@ Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░
 - [Roblox Assets MCP](https://github.com/Petri-Hub/roblox-assets-mcp): Creator Store search and asset delivery
 - [Lemon Pairing](https://github.com/Petri-Hub/lemon-pairing): relay, companion and Hermes plugin for remote Roblox Studio pairing
 - [Better Chat](https://github.com/Petri-Hub/hermes-better-chat): Hermes plugin for status reactions and a live sub-agent list on Discord
+- [Hermes Talk](https://github.com/TheSmokeDev/hermes-talk): Hermes plugin for live voice calls with OpenAI Realtime
