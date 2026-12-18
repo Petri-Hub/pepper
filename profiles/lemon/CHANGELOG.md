@@ -12,6 +12,25 @@ A `report` skill that turned plans and deliveries into PNG slides was built and 
 
 Applied to the live profile on 2026-12-18 by copying the updated `mission` skill into his skills, after a backup of the live copy, with no restart. Hermes lists it as enabled, and the live file matches the repository.
 
+### 2026-12-18 · Rojo 7.8.0 for every game
+
+> *"The preview was crashing every single time. It looks like a Rojo bug, and 7.8 fixed it. Make sure every new project and the current ones don't have this issue."*
+
+His previews died with `called Result::unwrap() on an Err value: NotFound … src/change_processor.rs line 179`, which Rojo 7.7.1 hits when a folder is deleted together with its contents. Rojo 7.8.0 rewrote that code (rojo-rbx/rojo#1381). In a clean Debian container, 7.7.1 crashed on the first nested-folder deletion with the same error, and 7.8.0 stayed up through 40 deletions in each of three runs. Rojo Share still works with it, since 7.8.0 keeps the `--address`, `--port` and `--allowed-hosts` flags it passes.
+
+The `create` template now pins `rojo-rbx/rojo@7.8.0`, so new games start on it. The Studio plugin doesn't need to change for the fix: both versions speak protocol 5, so a 7.7 plugin connects to a 7.8 server. The 7.8 plugin adds a sound preload fix and a newer property database.
+
+Applied to the live profile on 2026-12-18 by copying the template's `rokit.toml` into his `create` skill, with no restart. His existing games moved to 7.8.0 in the sandbox the same day, outside this repository. Each local game got a `chore(deps): bump Rojo to 7.8.0` commit on `main`, and so did the 12 worktrees with work from the last two days. `rokit install` added 7.8.0 to his tool store. Five older worktrees stay on 7.7.1 until their branch takes `main`. The retired roblox-with-swe also stays on 7.7.1, and so does the backrooms lobby thread, which Petri deleted. A preview that was already running keeps 7.7.1 until it restarts.
+
+### 2026-12-18 · One preview link per thread
+
+> *"A session where I wasn't even coding: Lemon keeps sending a new preview link and it's driving me nuts. He should never do this. The only causes are a branch or worktree change that makes Rojo fall. He doesn't need to restart it and he shouldn't. A tunnel he deletes or stops is a disconnection and more manual work for the user."*
+
+Issue #100 came from a Discord thread where the collaborator reconnected the Rojo plugin five times in one afternoon. The session log shows three of the five new addresses came from Lemon stopping a healthy preview before ordinary edits, because `serve` told him to stop it before commands that create or remove many files and he applied that to every edit. The other two came from one failed `curl` read as a dead preview, then a relaunch on the busy default port that printed a tunnel address that never worked. It was not rate limiting, and Rojo Share behaved as designed.
+
+`serve` now makes one address the rule for the whole thread. Edits, deletes and new features happen with the preview running, because stopping first turns a possible watcher crash into a certain new address. The served worktree stays on its branch, packages install before the preview starts, and a bulk change is followed by a check of `/api/rojo` instead of a restart. A preview counts as down only when no `rojo-share` process belongs to the worktree and three probes over about 30 seconds fail; a live process means a live preview, and a failed launch never justifies stopping the one that works. The preview starts with `--duration 4h` on a free port, and its address, port, worktree and expiry go in a `preview.md` in the thread's scratchpad so a summarized context does not start a second one. A real restart is announced at once with the cause. `architecture-rojo` no longer tells Lemon to restart a live preview.
+
+The description of `serve` also covers touching a running preview, so he loads it before he acts. SOUL already said to keep the preview running between replies and is unchanged. The cause that remains is Rojo's watcher crashing and taking the tunnel with it; fixing that needs Rojo Share to restart Rojo behind the same tunnel, which belongs in its own repository. Applied to the live profile on the same day, with the earlier files kept in `backups/skills-20261218` there.
 ### 2026-12-18 · Missions for long jobs
 
 > *"The only thing he's lacking is performance on long-horizon tasks. A skill called mission: he understands this is a long task and the user expects a lot of effort, no half-baked results. He creates a tunnel and makes sure Lemon Pairing is connected first, has a required round of questions, plans the work into big sub-steps, combines his skills with orchestration patterns, knows the middle-manager tax, routes simple work to the weaker swarm model and real code to his own, uses adversarial review for judgment, and plays the game end to end. One file, so I can read it."*
