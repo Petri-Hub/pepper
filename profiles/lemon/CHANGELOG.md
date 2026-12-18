@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · Rojo 7.8.0 for every game
+
+> *"The preview was crashing every single time. It looks like a Rojo bug, and 7.8 fixed it. Make sure every new project and the current ones don't have this issue."*
+
+His previews died with `called Result::unwrap() on an Err value: NotFound … src/change_processor.rs line 179`, which Rojo 7.7.1 hits when a folder is deleted together with its contents. Rojo 7.8.0 rewrote that code (rojo-rbx/rojo#1381). In a clean Debian container, 7.7.1 crashed on the first nested-folder deletion with the same error, and 7.8.0 stayed up through 40 deletions in each of three runs. Rojo Share still works with it, since 7.8.0 keeps the `--address`, `--port` and `--allowed-hosts` flags it passes.
+
+The `create` template now pins `rojo-rbx/rojo@7.8.0`, so new games start on it. The Studio plugin doesn't need to change for the fix: both versions speak protocol 5, so a 7.7 plugin connects to a 7.8 server. The 7.8 plugin adds a sound preload fix and a newer property database.
+
+Applied to the live profile on 2026-12-18 by copying the template's `rokit.toml` into his `create` skill, with no restart. His existing games moved to 7.8.0 in the sandbox the same day, outside this repository. Each local game got a `chore(deps): bump Rojo to 7.8.0` commit on `main`, and so did the 12 worktrees with work from the last two days. `rokit install` added 7.8.0 to his tool store. Five older worktrees stay on 7.7.1 until their branch takes `main`. The retired roblox-with-swe also stays on 7.7.1, and so does the backrooms lobby thread, which Petri deleted. A preview that was already running keeps 7.7.1 until it restarts.
+
 ### 2026-12-18 · One preview link per thread
 
 > *"A session where I wasn't even coding: Lemon keeps sending a new preview link and it's driving me nuts. He should never do this. The only causes are a branch or worktree change that makes Rojo fall. He doesn't need to restart it and he shouldn't. A tunnel he deletes or stops is a disconnection and more manual work for the user."*
