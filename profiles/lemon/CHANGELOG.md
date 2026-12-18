@@ -12,7 +12,7 @@ The soul's Working rhythm is gone, and nothing replaces it: the stages and the s
 
 His Related Projects list gains `rojo-share`, `lemon-pairing` and `hermes-better-chat`, the three projects his own work runs on besides `roblox-assets-mcp`.
 
-The skills lost the same language, reworded in their own style: `implement` builds and shows the running feature instead of a rough version and a stop, `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm. The `mission` gate (no build before an approved plan) and a preflight that treats a Studio with no tools as unpaired are not in this change.
+The `implement` skill is deleted: Petri wants no implementation workflow for him, and the soul's Coding section, `architecture`, `test` and `deliver` already cover worktrees, structure, checks and shipping. The other skills lost the same language, reworded in their own style: `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm. The `mission` gate (no build before an approved plan) and a preflight that treats a Studio with no tools as unpaired are not in this change.
 
 Applied live: not yet.
 

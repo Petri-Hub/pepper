@@ -12,7 +12,6 @@ Only a person starts a swarm. Don't start one yourself and don't propose one: it
 ## When not to use
 
 - **Reviewing a 3D model:** `modelling` has its own two reviewers and their handoffs.
-- **One feature built start to finish:** `implement` owns that.
 - **Planning or choosing an architecture:** `planning` and `architecture` need one mind that holds every decision at once.
 
 ## Workflow

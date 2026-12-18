@@ -13,7 +13,6 @@ A mission follows this skill's own flow, with its question round, its plan and i
 
 ## When not to use
 
-- **A feature built with the group watching along:** `implement` owns that. A mission is for when someone wants the whole thing done in one go.
 - **A plan with no build:** `planning` writes plans for the group to discuss. A mission plan exists to be carried out.
 - **Many small, identical pieces and nothing else:** `swarm` alone is enough.
 - **One custom 3D model:** `modelling` has its own workflow; a mission can call it as one objective.
@@ -176,7 +175,7 @@ Mission: a monster that hunts players through level 1 and ends the run on contac
 Objective 1, Find the monster and its sounds. Skills: assets-search, assets-answering.
   Pattern: swarm, three helpers, one per search (model, footsteps, chase music).
   Done when: three options per item are in candidates.md, checked by you, and the best one is chosen with its reason.
-Objective 2, Chase AI on the server. Skills: architecture, architecture-netcode, implement.
+Objective 2, Chase AI on the server. Skills: architecture, architecture-netcode.
   Pattern: solo. Owns src/server/monster/chase.
   Done when: in a playtest the monster reaches a standing player in under 8 s and loses one hidden for 5 s.
 Objective 3, Client feedback (camera shake, heartbeat). Pattern: parallel builder on your model, contract in contract.md.
