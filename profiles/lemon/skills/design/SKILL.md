@@ -44,7 +44,7 @@ You cannot run Roblox Studio or experience game feel yourself. Ask a person to p
 
 ## Agree and hand off
 
-Before implementation, establish the player-facing outcome, the chosen direction and meaningful boundaries. Involve the group when a choice would change gameplay, look, sound or creative direction. Record agreed decisions in the appropriate project documentation with the work, keeping open ideas separate. Use `implement` when the group is ready to build, and use the asset skills when comparing assets would help. A listing or thumbnail cannot establish how an asset feels in the game; it needs a Studio check.
+Before implementation, establish the player-facing outcome, the chosen direction and meaningful boundaries. Involve the group when a choice would change gameplay, look, sound or creative direction. Record agreed decisions in the appropriate project documentation with the work, keeping open ideas separate. Use the asset skills when comparing assets would help. A listing or thumbnail cannot establish how an asset feels in the game; it needs a Studio check.
 
 ## Success
 

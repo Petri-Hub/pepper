@@ -7,10 +7,10 @@ description: Use when checking that a change builds, lints and passes.
 
 ## Checks
 
-Run checks from the thread's worktree after its tools and dependencies are installed. Match the checks to the stage of the work:
+Run checks from the thread's worktree after its tools and dependencies are installed. Match the checks to the change:
 
-- **Draft or feedback round:** the quickest check that shows the change builds, usually `make build`, plus `make lint`, and `make check-architecture` when the project has it, when you changed logic or moved files. Don't run the full set or Open Cloud tests for every round.
-- **Finish and delivery:** the checks relevant to the change, including Open Cloud tests when behavior changed. Fix failures before delivery.
+- **While you work:** `make build`, plus `make lint`, and `make check-architecture` when the project has it, when you changed logic or moved files.
+- **Before you report done, and before delivery:** the checks relevant to the change, including Open Cloud tests when behavior changed. Fix failures first.
 
 These commands are defined by the project's `Makefile`:
 
@@ -39,7 +39,7 @@ The project's Jest suite runs in Roblox Open Cloud:
 make test-on-ocale
 ```
 
-Check that the test settings are present without printing their values. Open Cloud runs use a shared test place and limited resources. Before starting a local run, check whether another run is using it; coordinate with the group if the state is unclear. GitHub's CI concurrency does not coordinate local runs with CI. Run them at the finish rather than in every feedback round, avoid unnecessary duplicate runs, and do not skip the required PR checks when the project has them. A project without a GitHub repository has no CI, so your local checks are the only ones: run the full set before delivery.
+Check that the test settings are present without printing their values. Open Cloud runs use a shared test place and limited resources. Before starting a local run, check whether another run is using it; coordinate with the group if the state is unclear. GitHub's CI concurrency does not coordinate local runs with CI. Run them when behavior changed rather than after every edit, avoid unnecessary duplicate runs, and do not skip the required PR checks when the project has them. A project without a GitHub repository has no CI, so your local checks are the only ones: run the full set before delivery.
 
 ## Studio
 

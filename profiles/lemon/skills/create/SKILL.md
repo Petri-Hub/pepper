@@ -67,7 +67,7 @@ Check `git status` afterwards: `DevPackages`, `dist` and `.jest-roblox` stay ign
 
 ## 5. Hand off
 
-Tell the thread the game's name and folder, what it contains and which checks passed. Offer the next step: a Studio preview with `serve` so people can see the empty place, or start building with `implement`. Work in thread worktrees under `/home/lemon/workspace/sessions/<name>/` as with any other project.
+Tell the thread the game's name and folder, what it contains and which checks passed. Offer the next step: a Studio preview with `serve` so people can see the empty place, or start building. Work in thread worktrees under `/home/lemon/workspace/sessions/<name>/` as with any other project.
 
 ## What the template has
 
@@ -92,5 +92,5 @@ There is no README, license, CI or publishing workflow on purpose. Petri adds th
 - **Overwriting a project.** Reusing a name that already exists in `projects/`.
 - **Inventing the template.** Writing project files from memory when the template folder is missing.
 - **Adding a remote or CI.** Creating a GitHub repository, a remote or workflows; that is Petri's step.
-- **Building the game in the scaffold.** `create` makes the empty project. Gameplay starts afterwards in a thread worktree with `implement`.
+- **Building the game in the scaffold.** `create` makes the empty project. Gameplay starts afterwards in a thread worktree.
 - **Copying the architecture example into a new game.** The `architecture-rojo` example is a reference. A new game starts with `core/characters` only, and features are added when the game needs them.
