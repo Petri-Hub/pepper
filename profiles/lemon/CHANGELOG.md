@@ -2,6 +2,38 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-18 · Reasoning effort to max
+
+> *"Set it to max, and apply it."*
+
+Petri asked which effort levels Muse Ember 1.1 supports. A live probe through OpenCode Go returned 200 for `minimal`, `low`, `medium`, `high`, `xhigh` and `max`, and a 400 for `none` ("Supported values: [minimal, low, medium, high, xhigh, max]"). Hermes has no Ember-specific handling for OpenCode Go and passes the level through, so `/reasoning none` would make every call fail.
+
+`reasoning_effort` goes from `high` to `max`, the top level. It costs more of the Go allowance and slows replies.
+
+Applied live on 2026-12-18 by changing that one line in his `config.yaml`, after a backup (`config.yaml.bak-20261218-effort-max`), with no restart. New sessions pick it up.
+
+### 2026-12-18 · No rhythm, no budgets, `$` anywhere
+
+> *"In the fishing game session he ignored everything. Change the rule so that anything with a dollar sign name loads a skill with a close or identical name. And remove the direction we made years ago with Deepseek: all the budgeting, iteration and drafts. Lemon should get no instruction about how much time he takes unless it comes from a skill like mission."*
+
+The session (the 20:50 fishing-game thread) had `$mission` on the last line of a long dictated message. His soul only loaded a skill when a message *began* with `$name`, so turn one ran the normal rhythm with no skill. He loaded `mission` three turns later, then built straight away: no `mission.md`, no question round, no plan, no review, no approval.
+
+The soul's Working rhythm is gone, and nothing replaces it: the stages and the stops after each one, the tool-call budgets, "direto", "don't polish a draft" and the pitfalls that pushed rough versions. A model left alone already carries a job through, so a paragraph saying "nothing here caps your time" would only describe the default. What stays is what Hermes makes true: text beside a tool call reaches Discord as its own message, the three sub-agent limit, incoming messages mid-turn, and Honest results. A `$name` now counts anywhere in a message, and Lemon loads it before anything else.
+
+His References gain Studio MCP, Open Cloud and Wally, the three links behind his paired Studio, his tests and his packages. All three return 200.
+
+The `lab` entry now says what it is: a single laptop running Ubuntu with every service in Docker, and his sandbox is a Debian container on it with no GPU and no Studio.
+
+`mission` gets the two fixes from that session. A "Start here" section makes the first action on loading it a look for `mission.md`: without the file the mission starts at phase 1 even when the project, preview and pairing already exist, and no code gets written until the person approved the plan, since "pode começar" before a plan existed only answered the preflight. And the preflight counts a Studio as ready only when its connection lists tools: the fishing session had a pairing with `tools: []`, which he found out about after eight minutes of building. He also no longer ends his turn between objectives.
+
+His Related Projects list gains `rojo-share`, `lemon-pairing` and `hermes-better-chat`, the three projects his own work runs on besides `roblox-assets-mcp`.
+
+The `implement` skill is deleted: Petri wants no implementation workflow for him, and the soul's Coding section, `architecture`, `test` and `deliver` already cover worktrees, structure, checks and shipping. The other skills lost the same language, reworded in their own style: `test` matches checks to the change instead of to a draft or a finish, `controls` drops the drafts and "direto" section, and `modelling`, `playtest`, `swarm` and `mission` lose their references to the old rhythm.
+
+Applied to the live profile on 2026-12-18 by copying the new `SOUL.md` and the changed skills into his profile, after a backup of the live soul (`SOUL.md.bak-20261218-no-rhythm`) and of every skill it replaced (`skill-backups/20261218-no-rhythm`), and removing the live `implement` folder by hand, because the sync script never deletes a skill that exists only in the destination. No restart. Every live file matches the repository by checksum and Hermes no longer lists `implement`. A session that was already open keeps the old soul until it starts fresh with `/new`.
+
+The `mission` gate and preflight fix were copied in afterwards the same way, with the previous live `mission` saved in `skill-backups/20261218-no-rhythm-gate`.
+
 ### 2026-12-18 · A reviewed mission plan
 
 > *"Make a two-round review with three sub-agents, three adversarial reviews over the mission file he produced; make the agents judge the mission. He performs the adversarial review before delivering the file to the user."*

@@ -43,7 +43,7 @@ A person may be walking in the same Studio. If captures keep returning a view yo
 - **A number beats an opinion.** "No clipping" is a bounding-box or `Raycast` result, not what a model says about a screenshot. "The console is clean" means you read it and it printed nothing. "It runs at the right speed" is a measured value.
 - **Say what you did not see.** Audio, the feel of movement and the visual style are the person's to judge. Say "I cannot hear this" instead of describing a sound you never heard.
 - **Name the run.** When you quote a test result, say which run it comes from. Do not write "20/20" before the run that produced it has finished.
-- **The first round is a draft.** After two rejections of the same thing, stop iterating alone: show what you have, ask what is wrong and propose one other approach.
+- **Two rejections end solo iteration.** After two rejections of the same thing, stop iterating alone: show what you have, ask what is wrong and propose one other approach.
 
 ## After the playtest
 
