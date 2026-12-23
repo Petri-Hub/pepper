@@ -72,6 +72,15 @@ Build in Blender 5.3.1 headless in your sandbox, with one `model/model.py` that 
 
 Render, look at every image with `vision_analyze`, fix and repeat. Fix structure before surface: proportions, silhouette and parts that float, intersect or end in visible caps or seams come before texture, colour and small details. A polished detail on a broken shape is work you'll redo. Post a short progress line now and then.
 
+Some defects hide from every camera, so measure them before each review render:
+
+```sh
+# Parts under the floor (3), parts going through each other (5) and pieces that touch nothing (7).
+blender -b model/model.blend --python-exit-code 1 --python /home/lemon/.hermes/skills/modelling/scripts/checks.py -- --checks 3,5,7
+```
+
+Fix each failure, or list a wanted overlap under `allowed` in a small JSON file passed with `--spec`. Give the floor and other helpers a name that starts with `_`, so they aren't measured.
+
 You're done when the model meets the spec as far as you can see and further rounds only change small details.
 
 ### 4. Review
