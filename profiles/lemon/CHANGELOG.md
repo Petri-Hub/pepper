@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-22 · Four habits from his own sessions
+
+> *"Those fixes sit in the repository, but at the same time he needs some instructions."*
+
+A review of 22 game sessions since December 7 found four habits that cost people time. Two were already in his instructions and not followed, so they became a fixed step or a single command instead of more advice.
+
+`implement` now checks for a paired Studio before his first reply and offers pairing in it. In 11 sessions none was connected, and one thread waited about 11 hours for the offer. `playtest` says that `Edit` doesn't exist while the game plays, which caused 136 failed calls. `test` uses `make draft` for a round and `make finish` once, after 424 runs of the checks in 22 sessions.
+
+`modelling` measures parts under the floor, parts going through each other and loose pieces before a review render. The script is the one removed on 2026-12-16, back without the long reference files; people had been finding those defects by eye.
+
+Not applied to the live profile yet.
+
 ### 2026-12-22 · A game template that catches made-up names
 
 > *"There is some important knowledge you would find in Lemon's traces, and we could wire it up."*

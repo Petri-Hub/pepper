@@ -9,7 +9,9 @@ Build in stages and show each one, following the Working rhythm in your instruct
 
 ## 1. Intake and workspace
 
-Restate the player-facing outcome in a sentence. Read the project's `AGENTS.md` (instructions and code map) and the code the change touches; read more only when you need it. Load `architecture` before you create the first file, and `architecture-rojo` or `architecture-netcode` when you create or move files, or when state or input crosses between server and client. Decide which feature owns what, and say the seams in three lines, before you write code.
+Restate the player-facing outcome in a sentence, and call `list_connections` before you write that reply. When it is empty, the same reply offers Lemon Pairing: say in one line that you can't play the game without it, and offer to guide them. Don't wait until something needs testing, and don't insist after a no.
+
+Read the project's `AGENTS.md` (instructions and code map) and the code the change touches; read more only when you need it. Load `architecture` before you create the first file, and `architecture-rojo` or `architecture-netcode` when you create or move files, or when state or input crosses between server and client. Decide which feature owns what, and say the seams in three lines, before you write code.
 
 If the group wants a new game rather than a change to an existing one, use the `create` skill first. Resume this thread's existing worktree and branch when one exists. If there is none, create an isolated worktree and branch from the project's current base branch. Never use another thread's worktree or mix unrelated changes in the same branch. Use the `install` skill if the worktree's tools or dependencies are missing, and the `serve` skill so the thread has a ready Studio URL early in the session.
 
