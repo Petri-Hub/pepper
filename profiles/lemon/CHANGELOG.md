@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-22 · A game template that catches made-up names
+
+> *"There is some important knowledge you would find in Lemon's traces, and we could wire it up."*
+
+A review of 22 game sessions found him calling Roblox members that don't exist, such as a bounding box on a mesh, in 9 of them. Twelve of those mistakes were run through luau-lsp in strict mode, and it reported all twelve. The `create` template now has that check as `make typecheck`.
+
+It also gains two commands, because he ran every check in almost every round although the `test` skill says not to: `make draft` for each round, and `make finish` once before delivery, which includes the Open Cloud test.
+
+The template's ground sat 10 studs higher than its project file says in a built place, since Studio drops a part's `Position` when it opens one. In a trial, a game built by his model from height 0 ended up buried. The position is now a `CFrame`.
+
+Not applied to the live profile yet. Games he already created keep the old template.
+
 ### 2026-12-18 · A reviewed mission plan
 
 > *"Make a two-round review with three sub-agents, three adversarial reviews over the mission file he produced; make the agents judge the mission. He performs the adversarial review before delivering the file to the user."*
