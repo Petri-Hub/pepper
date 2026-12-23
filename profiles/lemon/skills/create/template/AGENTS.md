@@ -29,6 +29,15 @@ Rojo maps `src/server`, `src/client` and `src/shared` to `ServerScriptService.Se
 - **Modules stay under 200 lines.** Split by responsibility.
 - **`require` takes a plain instance path**, so it can be checked.
 
+## Checks
+
+- `make draft` after every change: formats, lints, checks types and builds, in a few seconds.
+- `make finish` once, before delivery: adds the architecture check and the tests on Roblox's cloud.
+
+Every file is type checked in strict mode. "Key 'X' not found" means X doesn't exist in Roblox: look the right name up, and don't hide it with `any` or `pcall`.
+
+The ground's top is at height 0.
+
 ## Features
 
 Keep this table current when a feature is added, or when what it owns, exposes or listens to changes.

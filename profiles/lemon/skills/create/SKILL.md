@@ -39,16 +39,13 @@ From the new project's root:
 ```sh
 # Install the pinned tools and the test packages, which creates wally.lock.
 rokit install --no-trust-check
-wally install
+make packages
 
-# Check that the empty game formats, lints, builds and keeps its architecture.
-make format-check
-make lint
-make check-architecture
-make build
+# Check that the empty game passes everything, with its test on Open Cloud.
+make finish
 ```
 
-Run the Jest test on Open Cloud with `make test-on-ocale` once, so the group knows the test flow works. It uses the shared test place configured in your sandbox; see the `test` skill. If Open Cloud answers `Server is busy`, wait two minutes and run it once more. If a step fails, report the error; don't leave a half-made project behind without saying so.
+`make finish` runs the Jest test on Open Cloud once, so the group knows the test flow works. It uses the shared test place configured in your sandbox; see the `test` skill. If Open Cloud answers `Server is busy`, wait two minutes and run it once more. If a step fails, report the error; don't leave a half-made project behind without saying so.
 
 **Tell the thread as you go.** Creating a project takes several minutes, mostly in the tool and package downloads, and the group sees nothing until the end unless you speak. The steps are fixed, so send one short line when each of steps 1, 3 and 4 starts and when the whole thing is done, for example "Instalando as ferramentas e os pacotes do projeto (uns 2 minutos)" and "Rodando as verificações". Each line says what is happening now and, when you know it, how long it usually takes. Do not narrate every command.
 
@@ -79,9 +76,9 @@ Tell the thread the game's name and folder, what it contains and which checks pa
 | `architecture.toml`, `scripts/architecture/` | The architecture rules and the checker behind `make check-architecture` and `make test-architecture`. |
 | `AGENTS.md` | The game's code map for agents: layout, rules and a table of features. Keep it current. `docs/` stays free for the game's own documentation. |
 | `test.project.json`, `jest.config.toml`, `tests/specs/` | The test place and the Jest specs. |
-| `rokit.toml`, `wally.toml` | Pinned tools (Rojo, StyLua, Selene, Wally, jest-roblox-cli, rojo-share), the `sleitnick/signal` package and the test packages. |
-| `Makefile` | `build`, `serve`, `format-check`, `format-apply`, `lint`, `check-architecture`, `test-architecture`, `test-on-ocale` and `test-on-system`. |
-| `.stylua.toml`, `selene.toml`, `.pre-commit-config.yaml` | Formatting and linting rules. |
+| `rokit.toml`, `wally.toml` | Pinned tools (Rojo, StyLua, Selene, luau-lsp, Wally, wally-package-types, jest-roblox-cli, rojo-share), the `sleitnick/signal` package and the test packages. |
+| `Makefile` | `draft` for every round, `finish` before delivery, and the steps they run: `packages`, `typecheck`, `build`, `serve`, `format-check`, `format-apply`, `lint`, `check-architecture`, `test-architecture`, `test-on-ocale` and `test-on-system`. |
+| `.stylua.toml`, `selene.toml`, `.luaurc`, `.pre-commit-config.yaml` | Formatting, linting and strict type rules. |
 | `scripts/` | Run the Jest tests in Studio on Linux through Vinegar, for people developing on their own computer. |
 | `.env.example` | The variables for running tests on Open Cloud from a computer without your sandbox's settings. |
 
