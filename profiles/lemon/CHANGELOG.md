@@ -2,6 +2,52 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-27 · The rhythm change meets the newer fixes
+
+> *"Can you apply 106, like merge it."*
+
+The 2026-12-18 changes waited unmerged while the template and habit fixes of 2026-12-22 landed. `implement` stays deleted, so its new step, checking for a paired Studio before the first reply, moves to the Lemon Pairing section of his soul. `test` keeps `make draft` and `make finish`, worded without rounds or drafts.
+
+### 2026-12-27 · No old memory in voice calls
+
+> *"Remove the content of the two of them or delete them."*
+
+His built-in memory has been off since 2026-11-02, but Hermes Talk still read `MEMORY.md` and `USER.md` from disk, so voice calls got notes from early November. Both files were deleted from the live profile after a private backup. The voice now starts from his soul alone.
+
+### 2026-12-27 · Voice work runs as Lemon
+
+> *"When he was delegating anything, like reading a single file, he was not coming back to me."*
+
+Talk sent delegated work to the gateway's default address, so Pepper's profile did it, in a sandbox without Lemon's projects, and the call's memory review wrote to Pepper's memory. `TALK_API_SERVER_URL` now points at `/p/lemon`, with Lemon's own `API_SERVER_KEY`.
+
+Applied live on 2026-12-27 without a restart. A voice call the same day confirmed it: the delegated job ran as Lemon and listed his projects in 8 seconds.
+
+`libopus0` had been added to the running container by hand. It stays a runtime install, so a recreated container needs it again.
+
+### 2026-12-22 · Four habits from his own sessions
+
+> *"Those fixes sit in the repository, but at the same time he needs some instructions."*
+
+A review of 22 game sessions since December 7 found four habits that cost people time. Two were already in his instructions and not followed, so they became a fixed step or a single command instead of more advice.
+
+`implement` now checks for a paired Studio before his first reply and offers pairing in it. In 11 sessions none was connected, and one thread waited about 11 hours for the offer. `playtest` says that `Edit` doesn't exist while the game plays, which caused 136 failed calls. `test` uses `make draft` for a round and `make finish` once, after 424 runs of the checks in 22 sessions.
+
+`modelling` measures parts under the floor, parts going through each other and loose pieces before a review render. The script is the one removed on 2026-12-16, back without the long reference files; people had been finding those defects by eye.
+
+Not applied to the live profile yet.
+
+### 2026-12-22 · A game template that catches made-up names
+
+> *"There is some important knowledge you would find in Lemon's traces, and we could wire it up."*
+
+A review of 22 game sessions found him calling Roblox members that don't exist, such as a bounding box on a mesh, in 9 of them. Twelve of those mistakes were run through luau-lsp in strict mode, and it reported all twelve. The `create` template now has that check as `make typecheck`.
+
+It also gains two commands, because he ran every check in almost every round although the `test` skill says not to: `make draft` for each round, and `make finish` once before delivery, which includes the Open Cloud test.
+
+The template's ground sat 10 studs higher than its project file says in a built place, since Studio drops a part's `Position` when it opens one. In a trial, a game built by his model from height 0 ended up buried. The position is now a `CFrame`.
+
+Not applied to the live profile yet. Games he already created keep the old template.
+
 ### 2026-12-18 · Reasoning effort to max
 
 > *"Set it to max, and apply it."*

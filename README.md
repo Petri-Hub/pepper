@@ -102,11 +102,10 @@ Each agent reports to a separate Wakapi user in the lab. These cards show Wakapi
 <!--START_SECTION:pepper-->
 
 ```rust
-Total Time: 0 hrs 27 mins
+Total Time: 0 hrs 31 mins
 
-Unknown    0 hrs 18 mins   ████████████████▓░░░░░░░░   66.54 %
-Python     0 hrs 6 mins    █████▓░░░░░░░░░░░░░░░░░░░   22.96 %
-Markdown   0 hrs 3 mins    ██▓░░░░░░░░░░░░░░░░░░░░░░   10.50 %
+Unknown   0 hrs 21 mins   █████████████████░░░░░░░░   68.21 %
+Python    0 hrs 10 mins   ████████░░░░░░░░░░░░░░░░░   31.79 %
 ```
 
 <!--END_SECTION:pepper-->
@@ -116,10 +115,9 @@ Markdown   0 hrs 3 mins    ██▓░░░░░░░░░░░░░░�
 <!--START_SECTION:mint-->
 
 ```rust
-Total Time: 0 hrs 3 mins
+Total Time: 0 hrs 0 mins
 
-Markdown   0 hrs 3 mins    ██████████████████████▓░░   90.27 %
-Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░░░░░░░░░   09.73 %
+No activity tracked
 ```
 
 <!--END_SECTION:mint-->
@@ -129,15 +127,15 @@ Unknown    0 hrs 0 mins    ██▒░░░░░░░░░░░░░░�
 <!--START_SECTION:lemon-->
 
 ```rust
-Total Time: 19 hrs 50 mins
+Total Time: 27 hrs 30 mins
 
-Python       7 hrs 56 mins   ██████████░░░░░░░░░░░░░░░   40.04 %
-Luau         6 hrs 4 mins    ███████▓░░░░░░░░░░░░░░░░░   30.58 %
-Markdown     3 hrs 2 mins    ███▓░░░░░░░░░░░░░░░░░░░░░   15.27 %
-Unknown      0 hrs 57 mins   █▒░░░░░░░░░░░░░░░░░░░░░░░   04.77 %
-Html         0 hrs 46 mins   █░░░░░░░░░░░░░░░░░░░░░░░░   03.87 %
-Json         0 hrs 35 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.92 %
-Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.94 %
+Luau         10 hrs 51 mins  ██████████░░░░░░░░░░░░░░░   39.48 %
+Python       9 hrs 0 mins    ████████▒░░░░░░░░░░░░░░░░   32.72 %
+Markdown     4 hrs 16 mins   ████░░░░░░░░░░░░░░░░░░░░░   15.54 %
+Unknown      1 hrs 9 mins    █░░░░░░░░░░░░░░░░░░░░░░░░   04.18 %
+Json         0 hrs 48 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.89 %
+Html         0 hrs 46 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.77 %
+Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.40 %
 ```
 
 <!--END_SECTION:lemon-->

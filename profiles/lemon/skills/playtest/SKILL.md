@@ -31,7 +31,7 @@ Pairing needs the person's own computer, so on a phone or a shared machine it ma
 1. `get_studio_state` and pick the mode: Test (F5) for anything with a character, the camera or input; Run (F8) only for server logic.
 2. `start_stop_play`.
 3. **Wait for readiness, not for time.** Poll with `execute_luau` in the `Client` DataModel until `Players.LocalPlayer.Character` and the part you test exist, with a short wait between polls and a limit of about 30 seconds. Fixed sleeps of 12 to 20 seconds were the main source of wasted minutes in real sessions.
-4. **Measure.** Read values with `execute_luau`, move the character with `character_navigation`, and capture with `screen_capture` when the look matters. Pass a camera position and a look-at point, so the capture does not depend on where the person's own camera is.
+4. **Measure, in `Client` or `Server` only.** `Edit` doesn't exist while the game plays, and every call to it fails until you stop Play. Read values with `execute_luau`, move the character with `character_navigation`, and capture with `screen_capture` when the look matters. Pass a camera position and a look-at point, so the capture does not depend on where the person's own camera is.
 5. `get_console_output`, every time. Report warnings as warnings.
 6. `start_stop_play` to stop. Remember that stopping resets everything the playtest changed.
 7. Write down what you saw, with the numbers.

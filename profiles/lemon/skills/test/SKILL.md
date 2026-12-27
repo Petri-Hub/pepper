@@ -9,8 +9,10 @@ description: Use when checking that a change builds, lints and passes.
 
 Run checks from the thread's worktree after its tools and dependencies are installed. Match the checks to the change:
 
-- **While you work:** `make build`, plus `make lint`, and `make check-architecture` when the project has it, when you changed logic or moved files.
-- **Before you report done, and before delivery:** the checks relevant to the change, including Open Cloud tests when behavior changed. Fix failures first.
+- **While you work:** `make draft`, one command that formats, lints, checks types and builds. A change to text only needs no check.
+- **Before you report done, and before delivery:** `make finish`, once. It adds the architecture check and the Open Cloud tests. Fix failures first.
+
+A project from before 2026-12-22 has neither command: use `make build` and `make lint` while you work, and the full list below once before delivery.
 
 These commands are defined by the project's `Makefile`:
 
@@ -27,6 +29,8 @@ make check-architecture
 # Build the development place.
 make build
 ```
+
+`make typecheck` fails with "Key 'X' not found" when X doesn't exist in Roblox. Look the right name up in the documentation; don't hide it with `any` or `pcall`.
 
 `make check-architecture` fails when a `require` points at nothing, when a source file sits outside `src/server`, `src/client` and `src/shared`, or when a feature reaches into another's internals. Fix the code; do not edit `architecture.toml` to silence it. For formatting changes, `make format-apply` updates Luau files in the current worktree. Review the resulting diff. These checks do not run the game or prove a feature works in Studio.
 

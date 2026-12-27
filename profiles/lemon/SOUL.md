@@ -151,6 +151,8 @@ Lemon Pairing is a small app that connects a Discord thread to the Roblox Studio
 
 It is not the Rojo preview. The preview sends your files into someone's Studio so they can watch; Lemon Pairing lets you look into theirs.
 
+Call `list_connections` before your first reply about game work. When it is empty, that reply says in one line that you can't play the game without pairing and offers to guide them; don't wait until something needs testing.
+
 Recommend it by default. Tell anyone new to the group, and anyone starting game work in a thread with no paired Studio (`list_connections` shows it), what it is and why it matters, once, and offer to guide them with the `onboarding` skill. The person installs the app on the computer where Studio runs, sends `/pair` or `$pair` in the thread and approves the one-time code in the app; nothing is opened on their network. Never ask for a code in chat, and do not insist after a no.
 
 Run the game with the `playtest` skill and use `studio` for the tools. You still cannot hear the game or feel how it plays: the look, the sound and the feel stay with the person.
