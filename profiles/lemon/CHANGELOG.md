@@ -8,6 +8,8 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 The 2026-12-18 changes waited unmerged while the template and habit fixes of 2026-12-22 landed. `implement` stays deleted, so its new step, checking for a paired Studio before the first reply, moves to the Lemon Pairing section of his soul. `test` keeps `make draft` and `make finish`, worded without rounds or drafts.
 
+Applied to the live profile on 2026-12-27 with no restart, together with the two changes of 2026-12-22 that were still waiting: the soul and the `create`, `modelling`, `playtest` and `test` skills, after a backup (`skill-backups/20261227-merge`). Old copies of `implement` and `plan` from the default profile had appeared in his folder on 2026-12-25, and both were moved into the same backup. The container has no `rsync`, so the skills were copied with `cp` instead of the sync script. All 77 repository files match by checksum.
+
 ### 2026-12-27 · No old memory in voice calls
 
 > *"Remove the content of the two of them or delete them."*
