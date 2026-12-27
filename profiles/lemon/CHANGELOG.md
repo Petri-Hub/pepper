@@ -8,7 +8,9 @@ Newest first. Each entry is the ask in plain words, and what it became.
 
 Talk sent delegated work to the gateway's default address, so Pepper's profile did it, in a sandbox without Lemon's projects, and the call's memory review wrote to Pepper's memory. `TALK_API_SERVER_URL` now points at `/p/lemon`, with Lemon's own `API_SERVER_KEY`.
 
-Not applied to the live profile yet.
+Applied live on 2026-12-27 without a restart. A voice call the same day confirmed it: the delegated job ran as Lemon and listed his projects in 8 seconds.
+
+The lab's Hermes image now installs `libopus0`, which had been added to the running container by hand. It takes effect when the container is recreated.
 
 ### 2026-12-22 · Four habits from his own sessions
 
