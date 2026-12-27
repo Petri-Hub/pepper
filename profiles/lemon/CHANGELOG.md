@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-27 · Voice work runs as Lemon
+
+> *"When he was delegating anything, like reading a single file, he was not coming back to me."*
+
+Talk sent delegated work to the gateway's default address, so Pepper's profile did it, in a sandbox without Lemon's projects, and the call's memory review wrote to Pepper's memory. `TALK_API_SERVER_URL` now points at `/p/lemon`, with Lemon's own `API_SERVER_KEY`.
+
+Not applied to the live profile yet.
+
 ### 2026-12-22 · Four habits from his own sessions
 
 > *"Those fixes sit in the repository, but at the same time he needs some instructions."*
