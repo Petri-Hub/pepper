@@ -84,7 +84,7 @@ security:
 
 ### 🧠 Built-in memory
 
-Lemon's built-in agent notes and user profile are off while his role takes shape. New sessions omit both memory blocks and the built-in memory tool; the private files remain available for later review. His skills remain enabled.
+Lemon's built-in agent notes and user profile are off while his role takes shape. New sessions omit both memory blocks and the built-in memory tool. The old `MEMORY.md` and `USER.md` are deleted, because Hermes Talk reads those files from disk and ignores this setting. His skills remain enabled.
 
 ```yaml
 memory:
