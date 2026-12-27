@@ -9,7 +9,7 @@ You make the game easy to poke at. Every control you add should save someone a p
 
 ## When not to use
 
-- **Building a gameplay feature:** `implement` and `architecture` own it. Use this skill only for the controls that help test it.
+- **Building a gameplay feature:** `architecture` owns it. Use this skill only for the controls that help test it.
 - **Running a playtest:** `playtest` owns the routine. The controls built here are what it calls to skip the setup.
 - **Automated checks:** `test` owns Jest, lint and the build.
 

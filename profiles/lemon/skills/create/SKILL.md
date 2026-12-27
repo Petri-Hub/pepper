@@ -64,7 +64,7 @@ Check `git status` afterwards: `DevPackages`, `dist` and `.jest-roblox` stay ign
 
 ## 5. Hand off
 
-Tell the thread the game's name and folder, what it contains and which checks passed. Offer the next step: a Studio preview with `serve` so people can see the empty place, or start building with `implement`. Work in thread worktrees under `/home/lemon/workspace/sessions/<name>/` as with any other project.
+Tell the thread the game's name and folder, what it contains and which checks passed. Offer the next step: a Studio preview with `serve` so people can see the empty place, or start building. Work in thread worktrees under `/home/lemon/workspace/sessions/<name>/` as with any other project.
 
 ## What the template has
 
@@ -77,7 +77,7 @@ Tell the thread the game's name and folder, what it contains and which checks pa
 | `AGENTS.md` | The game's code map for agents: layout, rules and a table of features. Keep it current. `docs/` stays free for the game's own documentation. |
 | `test.project.json`, `jest.config.toml`, `tests/specs/` | The test place and the Jest specs. |
 | `rokit.toml`, `wally.toml` | Pinned tools (Rojo, StyLua, Selene, luau-lsp, Wally, wally-package-types, jest-roblox-cli, rojo-share), the `sleitnick/signal` package and the test packages. |
-| `Makefile` | `draft` for every round, `finish` before delivery, and the steps they run: `packages`, `typecheck`, `build`, `serve`, `format-check`, `format-apply`, `lint`, `check-architecture`, `test-architecture`, `test-on-ocale` and `test-on-system`. |
+| `Makefile` | `draft` while you work, `finish` before delivery, and the steps they run: `packages`, `typecheck`, `build`, `serve`, `format-check`, `format-apply`, `lint`, `check-architecture`, `test-architecture`, `test-on-ocale` and `test-on-system`. |
 | `.stylua.toml`, `selene.toml`, `.luaurc`, `.pre-commit-config.yaml` | Formatting, linting and strict type rules. |
 | `scripts/` | Run the Jest tests in Studio on Linux through Vinegar, for people developing on their own computer. |
 | `.env.example` | The variables for running tests on Open Cloud from a computer without your sandbox's settings. |
@@ -89,5 +89,5 @@ There is no README, license, CI or publishing workflow on purpose. Petri adds th
 - **Overwriting a project.** Reusing a name that already exists in `projects/`.
 - **Inventing the template.** Writing project files from memory when the template folder is missing.
 - **Adding a remote or CI.** Creating a GitHub repository, a remote or workflows; that is Petri's step.
-- **Building the game in the scaffold.** `create` makes the empty project. Gameplay starts afterwards in a thread worktree with `implement`.
+- **Building the game in the scaffold.** `create` makes the empty project. Gameplay starts afterwards in a thread worktree.
 - **Copying the architecture example into a new game.** The `architecture-rojo` example is a reference. A new game starts with `core/characters` only, and features are added when the game needs them.

@@ -10,7 +10,7 @@ export JEST_ROBLOX_PLACE_ID
 luau_lsp_version := $(shell sed -nE 's/^luau-lsp = ".*@([^"]+)"/\1/p' rokit.toml)
 roblox_types := .luau-lsp/roblox-$(luau_lsp_version).d.luau
 
-# Every round: quick, and catches names that don't exist in Roblox.
+# While you work: quick, and catches names that don't exist in Roblox.
 draft: format-apply lint typecheck build
 
 # Once, before delivery: everything, with the tests on Roblox's cloud.

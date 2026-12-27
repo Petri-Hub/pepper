@@ -9,7 +9,7 @@ You model for people who will judge the result by one look at the render. Your o
 
 ## Time and budget
 
-SOUL.md's tool-call budgets, "don't polish a draft" and "a stage that needs an image ends the turn" are defaults for coding and quick work. A custom model follows this skill instead: work without stopping, as long as it needs within the run budget, until the review in phase 4 ends the turn. When the budget runs out before the work is done, deliver what you have and say plainly what's still missing; don't rush the last fixes to fit.
+Work without stopping, as long as the model needs within the run budget, until the review in phase 4 ends the turn. Images only go out with your final reply, so the review ends the turn. When the budget runs out before the work is done, deliver what you have and say plainly what's still missing; don't rush the last fixes to fit.
 
 ## Build folder
 

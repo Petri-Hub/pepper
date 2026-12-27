@@ -1,6 +1,6 @@
 # 🍋 Lemon
 
-> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. Muse Ember powers his replies, through OpenCode Go. He shows rough drafts early so the group can steer, and merges a change once the group says it is finished.
+> Lemon helps a Discord group build Roblox games. He speaks plainly with coders and non-coders, researches ideas and assets, and works on the game's code in his own SSH workspace. Muse Ember powers his replies, through OpenCode Go. He carries each job all the way through before reporting it, and merges a change once the group says it is finished.
 
 ## 💬 Platforms
 
@@ -27,11 +27,11 @@ model:
 
 ### 🤔 Reasoning
 
-High effort gives Lemon more room to think through Roblox code and playtest failures by default. It spends more of the Go allowance and makes replies slower, which the subscription makes affordable.
+Max is the top level Muse Ember 1.1 accepts through OpenCode Go, which takes `minimal`, `low`, `medium`, `high`, `xhigh` and `max` and rejects `none`. It gives Lemon the most room to think through Roblox code, long missions and playtest failures. It spends more of the Go allowance and makes replies slower, which the subscription makes affordable.
 
 ```yaml
 agent:
-  reasoning_effort: high
+  reasoning_effort: max
 ```
 
 ### 🗜️ Context compression
@@ -45,7 +45,7 @@ compression:
 
 ### 🔁 Turn limit
 
-The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is an hour and a half because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders needs more: at 72 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. One hour was reached by slow steps, not by the step cap, since 500 steps in an hour leaves 7 seconds each; 90 minutes leaves 11, so the step cap is the limit again for ordinary work. The budget covers his own turn only: a sub-agent keeps its 250 steps and its stop after an hour without progress. Normal work stays short through the tool-call budgets in his soul.
+The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is an hour and a half because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders needs more: at 72 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. One hour was reached by slow steps, not by the step cap, since 500 steps in an hour leaves 7 seconds each; 90 minutes leaves 11, so the step cap is the limit again for ordinary work. The budget covers his own turn only: a sub-agent keeps its 250 steps and its stop after an hour without progress.
 
 ```yaml
 agent:
@@ -55,7 +55,7 @@ agent:
 
 ### 🧭 Execution guidance
 
-Hermes adds three prompt blocks for some models, DeepSeek among them, that tell Lemon to keep calling tools until the task is complete and verified, and to treat "done" as every criterion verified. In his sessions they kept him working in silence for 6 to 27 minutes before the group saw anything. They are off, and his soul's Working rhythm keeps their useful rules: no invented results, tools for checkable facts, read-back after external writes and acting in the same turn.
+Hermes adds three prompt blocks for some models, DeepSeek among them, that tell Lemon to keep calling tools until the task is complete and verified, and to treat "done" as every criterion verified. In his sessions they kept him working in silence for 6 to 27 minutes before the group saw anything. They are off, and his soul's Honest results keep their useful rules: no invented results, tools for checkable facts, read-back after external writes and acting in the same turn.
 
 ```yaml
 agent:
@@ -161,7 +161,7 @@ hermes -p lemon cron create "0 5,18 * * *" \
 
 ### 📡 Messaging
 
-Lemon's Discord bot accepts messages from an 18-person allowlist, with IDs and token in his private `.env`. Gateway restart notices remain on; his home channel is Pepper's Discord channel, though this Hermes version sends home-channel notices only for the default profile.
+Lemon's Discord bot accepts messages from a 20-person allowlist, with IDs and token in his private `.env`. Gateway restart notices remain on; his home channel is Pepper's Discord channel, though this Hermes version sends home-channel notices only for the default profile.
 
 On Discord, Hermes' own 👀 and ✅ reactions are off. It marks a message ✅ as soon as a turn ends, and a turn that hands work to sub-agents ends right away, so the group saw "done" ten minutes before the work was. The Better Chat plugin reacts instead, described under Plugins.
 
@@ -255,7 +255,6 @@ Lemon keeps skills for game development, research, creative work, media and docu
 | [`design`](skills/design/SKILL.md) | Explore gameplay and creative decisions with the group. | — |
 | [`planning`](skills/planning/SKILL.md) | Prepare a group plan and a technical handoff. | — |
 | [`create`](skills/create/SKILL.md) | Scaffold a new, empty game as a local Git repository. | — |
-| [`implement`](skills/implement/SKILL.md) | Implement an agreed feature or fix. | — |
 | [`mission`](skills/mission/SKILL.md) | Run one long, full-effort job: preflight, a required question round, a mission plan in `mission.md` attacked by two rounds of three reviewers before he sends it, routed sub-agents and an end-to-end playtest. | — |
 | [`swarm`](skills/swarm/SKILL.md) | Split a big job into independent pieces for up to ten helpers on the free swarm model, then integrate and check every result. Only a person starts it. | — |
 | [`architecture`](skills/architecture/SKILL.md) | Decide who owns what and how features connect, when planning and before building. | — |
@@ -423,7 +422,7 @@ The voice channel is shared by the group, so the plugin's operator list matters.
 
 Talk uses its own key variable, `TALK_OPENAI_API_KEY`, which holds the same OpenAI key Lemon already uses for voice messages. It also calls the gateway's API server to have Lemon work during the call. The lab runs one gateway for all profiles, which answers for each under `/p/<profile>/`, so `TALK_API_SERVER_URL` points at `/p/lemon`. Without it the work runs as the default profile, Pepper, in her sandbox and with her memory. A profile's address only accepts that profile's own `API_SERVER_KEY`, so Lemon has one and `TALK_API_SERVER_KEY` carries the same value. Realtime is billed by audio tokens, so a call costs more than a voice message, and the key's spending limit in the OpenAI project is the ceiling. The model is `gpt-realtime-2.1-mini`, about a third of the full model's audio price ($10 against $32 per million input tokens, and $20 against $64 output), because the call only needs to talk and hand work to Lemon himself; switch `TALK_MODEL` to `gpt-realtime-2.1` if the mini's replies feel too thin. The voice is `ballad`, the one Lemon already has for text-to-speech, so he sounds the same in both. Realtime offers ten voices (`alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, `cedar`) and all of them also exist in OpenAI TTS, which has a few more. The language is set to Portuguese so the call does not guess it from short phrases.
 
-Discord voice also needs the system `libopus` library, which the upstream Hermes image does not include: without it Hermes logs "Opus codec not found" and the bot can neither encode nor decode voice. It was installed by hand in the running container. [Lab PR #76](https://github.com/Petri-Hub/lab/pull/76) builds it into the image; until that is applied, a recreated container loses it.
+Discord voice also needs the system `libopus` library, which the upstream Hermes image does not include: without it Hermes logs "Opus codec not found" and the bot can neither encode nor decode voice. It is installed by hand in the running container (`apt-get install libopus0`) and is lost when the container is recreated, so check it after any recreation.
 
 | Plugin | What it gives the agent | Link |
 |---|---|---|

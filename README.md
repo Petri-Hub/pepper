@@ -241,7 +241,7 @@ Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░
 - ✅ Cron replies without Hermes wrappers.
 - ✅ Gateway shutdown and restart notices left on.
 - ✅ Home channel set to Pepper's Discord channel.
-- ✅ Show rough drafts in stages so the group can steer early.
+- ✅ No stages, drafts or tool-call budgets in his soul.
 - ✅ Merge only after the group says a change is finished.
 - ✅ Hermes completion guidance and background skill reviews off.
 - ✅ A one-hour run budget that asks him to wrap up.

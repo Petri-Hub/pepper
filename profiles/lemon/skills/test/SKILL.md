@@ -7,12 +7,12 @@ description: Use when checking that a change builds, lints and passes.
 
 ## Checks
 
-Run checks from the thread's worktree after its tools and dependencies are installed. Match the checks to the stage of the work:
+Run checks from the thread's worktree after its tools and dependencies are installed. Match the checks to the change:
 
-- **Draft or feedback round:** `make draft`, one command that formats, lints, checks types and builds. Nothing else runs in a round, and a change to text only needs none.
-- **Finish and delivery:** `make finish`, once, when the group says the work is done. It adds the architecture check and the Open Cloud tests. Fix failures before delivery.
+- **While you work:** `make draft`, one command that formats, lints, checks types and builds. A change to text only needs no check.
+- **Before you report done, and before delivery:** `make finish`, once. It adds the architecture check and the Open Cloud tests. Fix failures first.
 
-A project from before 2026-12-22 has neither command: use `make build` and `make lint` for a round, and the full list below once at the finish.
+A project from before 2026-12-22 has neither command: use `make build` and `make lint` while you work, and the full list below once before delivery.
 
 These commands are defined by the project's `Makefile`:
 
@@ -43,7 +43,7 @@ The project's Jest suite runs in Roblox Open Cloud:
 make test-on-ocale
 ```
 
-Check that the test settings are present without printing their values. Open Cloud runs use a shared test place and limited resources. Before starting a local run, check whether another run is using it; coordinate with the group if the state is unclear. GitHub's CI concurrency does not coordinate local runs with CI. Run them at the finish rather than in every feedback round, avoid unnecessary duplicate runs, and do not skip the required PR checks when the project has them. A project without a GitHub repository has no CI, so your local checks are the only ones: run the full set before delivery.
+Check that the test settings are present without printing their values. Open Cloud runs use a shared test place and limited resources. Before starting a local run, check whether another run is using it; coordinate with the group if the state is unclear. GitHub's CI concurrency does not coordinate local runs with CI. Run them when behavior changed rather than after every edit, avoid unnecessary duplicate runs, and do not skip the required PR checks when the project has them. A project without a GitHub repository has no CI, so your local checks are the only ones: run the full set before delivery.
 
 ## Studio
 

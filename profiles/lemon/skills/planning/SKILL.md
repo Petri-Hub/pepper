@@ -7,7 +7,7 @@ description: Use when asked to plan a feature or change.
 
 Help the group decide what to build and give yourself enough grounded detail to pick the work up later. Create two linked Markdown files: a **group plan** that explains the player experience and decisions, and an **implementation plan** that preserves the technical investigation. Attach the group plan to your reply. Write for the people and the task, not for a template.
 
-Planning is not permission to implement. If asked only for a plan, investigate and write the plans, but do not change game code, create a preview or deliver the feature. If the same request also asks you to build, use the plan and continue according to the agreed scope and the `implement` skill; pause for genuinely unresolved creative decisions.
+Planning is not permission to implement. If asked only for a plan, investigate and write the plans, but do not change game code, create a preview or deliver the feature. If the same request also asks you to build, use the plan and continue according to the agreed scope; pause for genuinely unresolved creative decisions.
 
 Write the two files when someone asks for a plan or the work will span several sessions. When a short plan is just the first step of a build, three to five lines in the chat are enough: what you will build first, what you are assuming and what you need the group to decide.
 
@@ -61,7 +61,7 @@ Use the actual path, not the example. The directive requests a native attachment
 
 When the group changes a decision, update both files consistently, mark the new status and resend the updated group plan as an attachment. Do not silently overwrite a different task's plan. Before continuing after compaction or a later session, locate and read both plans and relevant project instructions, check the actual branch and current files, and revalidate stale paths, decisions and progress. A scratchpad can preserve files, but it does not guarantee the next session will automatically discover or load them.
 
-Use `implement` for an agreed build, and `document` to record durable project decisions with the work. A temporary scratchpad plan is not a substitute for project documentation. Do not commit or publish the plans unless asked or required by the project's instructions.
+Use `document` to record durable project decisions with the work. A temporary scratchpad plan is not a substitute for project documentation. Do not commit or publish the plans unless asked or required by the project's instructions.
 
 ## Success
 

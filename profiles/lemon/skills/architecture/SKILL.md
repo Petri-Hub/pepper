@@ -5,7 +5,7 @@ description: Use when deciding where new feature code lives.
 
 # Architecture for game features
 
-You decide how the code is organized. The group decides how the game feels. Read this skill at two moments: **when you plan a feature**, before you write the implementation plan, and **when you implement one**, before you create the first file. Features that are built without it tangle: a weapon that owns the character's speed, a rule that exists once on the server and once on the client, one module that grows to five hundred lines. This skill keeps a stamina bar, a sword and a swimming state able to work together without any of them knowing the others' insides.
+You decide how the code is organized. The group decides how the game feels. Read this skill at two moments: **when you plan a feature**, before you write the implementation plan, and **when you build one**, before you create the first file. Features that are built without it tangle: a weapon that owns the character's speed, a rule that exists once on the server and once on the client, one module that grows to five hundred lines. This skill keeps a stamina bar, a sword and a swimming state able to work together without any of them knowing the others' insides.
 
 Load `architecture-rojo` when you create, move or connect files, and `architecture-netcode` when state or input crosses between server and client. When planning you only need this skill.
 
