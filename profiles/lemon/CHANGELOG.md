@@ -2,6 +2,12 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-27 · No old memory in voice calls
+
+> *"Remove the content of the two of them or delete them."*
+
+His built-in memory has been off since 2026-11-02, but Hermes Talk still read `MEMORY.md` and `USER.md` from disk, so voice calls got notes from early November. Both files were deleted from the live profile after a private backup. The voice now starts from his soul alone.
+
 ### 2026-12-27 · Voice work runs as Lemon
 
 > *"When he was delegating anything, like reading a single file, he was not coming back to me."*
