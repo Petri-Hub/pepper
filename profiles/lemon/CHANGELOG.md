@@ -10,7 +10,7 @@ Talk sent delegated work to the gateway's default address, so Pepper's profile d
 
 Applied live on 2026-12-27 without a restart. A voice call the same day confirmed it: the delegated job ran as Lemon and listed his projects in 8 seconds.
 
-The lab's Hermes image now installs `libopus0`, which had been added to the running container by hand. It takes effect when the container is recreated.
+`libopus0` had been added to the running container by hand. Lab PR #76 builds it into the Hermes image and has not been applied yet.
 
 ### 2026-12-22 · Four habits from his own sessions
 
