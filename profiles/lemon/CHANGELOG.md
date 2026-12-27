@@ -2,6 +2,14 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-27 · A new swarm model
+
+> *"The swarm model that we're using, I think it is not on OpenCode Go anymore."*
+
+`subq-savant-1.4-free` is no longer on OpenCode Go's model list, so the `swarm` route now runs `beam-contributor`. Of the two free models listed, it has a named maker (Reflection) and a stated 30-day retention; `iceman-contributor-free` is an undisclosed model with no stated retention. Neither takes images or has independent coding results. Both use what they receive for training, so the rule against sending credentials or personal data matters more than before.
+
+Applied to the live profile on 2026-12-27 with no restart, after a config backup (`backups/config/config.yaml.20261227-swarm`). One test delegation with `option: swarm` ran on `beam-contributor` and returned its answer. Hermes refuses a `-contributor` model as a one-off startup override without acknowledgement; the delegation route is not affected, so no security setting was changed.
+
 ### 2026-12-27 · The rhythm change meets the newer fixes
 
 > *"Can you apply 106, like merge it."*
