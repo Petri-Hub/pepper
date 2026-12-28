@@ -53,9 +53,14 @@ compression:
 
 The 500-step cap stops a task that runs away from consuming credits indefinitely.
 
+Her sub-agents stop after 249 steps. Hermes v1 has no step cap for them, and its upgrade deletes a cap of exactly 250, which is why the number is 249.
+
 ```yaml
 agent:
   max_turns: 500
+
+delegation:
+  max_iterations: 249
 ```
 
 ### 🔒 Conversation search
@@ -90,14 +95,19 @@ display:
 
 Her scheduled reports arrive as she wrote them, without Hermes adding a cron title, job ID, separator or footer on any platform.
 
+Hermes can also suggest new scheduled jobs on its own. That is off, so she schedules only what someone asks for.
+
 ```yaml
 cron:
   wrap_response: false
+  proactive: false
 ```
 
 ### 🎙️ Voice
 
 OpenAI transcribes voice notes on Telegram and Discord and speaks Pepper's replies in *marin*, the voice Petri chose for both spoken replies and live conversations. GPT-Live and the *hey pepper* wake phrase work in supported CLI, TUI and desktop sessions, not in Telegram or Discord chats. Sherpa recognizes that phrase because it accepts custom text; the desktop app supplies the microphone when Hermes runs in the lab.
+
+The empty `instructions` keep the voice's own tone: Hermes otherwise asks OpenAI for a warm, relaxed delivery. GPT-Live uses the OpenAI API key, because Hermes otherwise tries a ChatGPT sign-in first.
 
 ```yaml
 stt:
@@ -111,11 +121,14 @@ tts:
   provider: openai
   openai:
     voice: marin
+    instructions: ""
 ```
 
 ```yaml
 voice:
   voice_chat_mode: gpt-live
+  gpt_live:
+    auth: api_key
 ```
 
 ```yaml
@@ -161,7 +174,7 @@ platform_toolsets:
 
 ### 📦 Modal
 
-Pepper runs shell and file work in a disposable Modal sandbox, isolated from the lab host and paid for by her own Modal account. Her [public image](sandbox/) supplies tools and libraries; Hermes copies only the listed private credential files into it. Work she wants to keep must reach a repository or chat before the sandbox ends. The lab applies a patch for sandbox file delivery, which was checked through Telegram after the Hermes upgrade.
+Pepper runs shell and file work in a disposable Modal sandbox, isolated from the lab host and paid for by her own Modal account. Her [public image](sandbox/) supplies tools and libraries; Hermes copies only the listed private credential files into it. Work she wants to keep must reach a repository or chat before the sandbox ends. The lab applies a patch for sandbox file delivery, so a file she makes there arrives as an attachment.
 
 ```yaml
 terminal:
@@ -272,14 +285,19 @@ ai-memory is Pepper's long-term wiki. The community plugin recalls context befor
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
 | `spotify` | Playback, search, queue, playlists and library tools | [Official Spotify plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify) |
 
+Plugins stay at the version installed by hand. Hermes updates them every day on its own otherwise, and an update could change an agent overnight. The second setting names the plugins Hermes now adds to every profile as already offered, so it doesn't install them.
+
 ```yaml
 memory:
   provider: ai-memory
 
 plugins:
+  auto_apply: false
   enabled:
     - langfuse
     - spotify
+
+_default_plugins_installed: [google, hermes-mobile-app-connector, qqbot, weixin]
 ```
 
 ```json

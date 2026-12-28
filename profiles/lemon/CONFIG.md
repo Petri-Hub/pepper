@@ -45,12 +45,12 @@ compression:
 
 ### 🔁 Turn limit
 
-The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is an hour and a half because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders needs more: at 72 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. One hour was reached by slow steps, not by the step cap, since 500 steps in an hour leaves 7 seconds each; 90 minutes leaves 11, so the step cap is the limit again for ordinary work. The budget covers his own turn only: a sub-agent keeps its 250 steps and its stop after an hour without progress.
+The 500-step cap stops a runaway task from consuming credits indefinitely. The run budget is three hours, because a detailed 3D model takes 30 to 60 minutes of building and looking at renders before its review, and a long task with several rounds of renders needs more. At 144 minutes Hermes tells him to stop discovery and verification and deliver what he has, without cutting the turn off. Three hours leaves about 22 seconds for each step, so the step cap is what limits ordinary work. The budget covers his own turn only: a sub-agent has its own 249 steps and stops after an hour without progress.
 
 ```yaml
 agent:
   max_turns: 500
-  run_budget_seconds: 5400
+  run_budget_seconds: 10800
 ```
 
 ### 🧭 Execution guidance
@@ -102,7 +102,7 @@ timezone: America/Sao_Paulo
 
 ### 💭 Replies
 
-Lemon hides reasoning and shows one short line per tool call, with the tool's name and a 10-character preview of its argument, so the group can follow what he is doing without reading the code and file contents he passes. On Discord those lines are deleted once his reply arrives, so the thread keeps only what people and Lemon said; a failed run keeps them. While they show, a second lab patch, [`hermes-discord-quote.patch`](https://github.com/Petri-Hub/lab/blob/main/services/apps/hermes/configuration/patches/hermes-discord-quote.patch), puts them in a block quote (`> `), so they read apart from what Lemon says; Hermes has no setting for that. The deletion needs the `delete_message` backport in the lab's Hermes patches until Hermes is v0.23.2 or later. A footer on final replies shows the model, the last model call's context-window percentage and how long the turn took.
+Lemon hides reasoning and shows one short line per tool call, with the tool's name and a 10-character preview of its argument, so the group can follow what he is doing without reading the code and file contents he passes. On Discord those lines are deleted once his reply arrives, so the thread keeps only what people and Lemon said; a failed run keeps them. While they show, the Better Chat plugin puts them in a block quote (`> `), so they read apart from what Lemon says. A footer on final replies shows the model, the last model call's context-window percentage and how long the turn took.
 
 ```yaml
 display:
@@ -119,7 +119,7 @@ display:
 
 ### 🎙️ Voice
 
-Lemon transcribes Telegram voice messages with OpenAI Whisper and replies in audio when asked, using OpenAI TTS. The language is fixed to Portuguese so Whisper does not misidentify short clips.
+Lemon transcribes Telegram voice messages with OpenAI Whisper and replies in audio when asked, using OpenAI TTS. The language is fixed to Portuguese so Whisper does not misidentify short clips. The empty `instructions` keep the voice's own tone: Hermes otherwise asks OpenAI for a warm, relaxed delivery. Voice chat in the desktop app and command line stays `chained`, so it goes through his own model instead of a live voice model.
 
 ```yaml
 stt:
@@ -130,6 +130,10 @@ tts:
   provider: openai
   openai:
     voice: ballad
+    instructions: ""
+
+voice:
+  voice_chat_mode: chained
 ```
 
 ```bash
@@ -142,9 +146,12 @@ Live conversation in a Discord voice channel is a separate path, handled by the 
 
 His scheduled replies arrive as he wrote them, without Hermes adding a cron title, job ID, separator or footer on any platform.
 
+Hermes can also suggest new scheduled jobs on its own. That is off, so he schedules only what someone asks for.
+
 ```yaml
 cron:
   wrap_response: false
+  proactive: false
 ```
 
 ### 📊 Usage report
@@ -220,12 +227,13 @@ image_gen:
 
 ### 🤝 Delegation
 
-A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. Three children at a time is the working limit, set in his SOUL, and leaves room for one more while the two reviewers of the `modelling` skill are running; Hermes' own cap is set to ten, so a swarm skill can ask for more than three. Each child keeps Hermes' 250 steps and is stopped after an hour without progress, so a slow job isn't cut short. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
+A sub-agent runs on Lemon's model with his tools and skills, minus delegation, `clarify`, memory, messaging and cron jobs, and sees only the task he writes for it. Three children at a time is the working limit, set in his SOUL, and leaves room for one more while the two reviewers of the `modelling` skill are running; Hermes' own cap is set to ten, so a swarm skill can ask for more than three. Each child gets 249 steps and is stopped after an hour without progress, so a slow job isn't cut short. Hermes v1 has no step cap for sub-agents, and its upgrade deletes a cap of exactly 250, which is why the number is 249. Hermes' defaults keep children from starting their own, and run them in the background: his turn ends when they start, and their reports come back together as a new message.
 
 A sub-agent inherits his model unless a task asks for a named route. The official [Advanced Delegation](https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation) plugin adds an optional `option` field to each task of `delegate_task`, and the only option offered is `swarm`: `beam-contributor` (Reflection's Beam) on OpenCode Go, a free text-only model that is weaker than his own but better than none. A task that leaves `option` out, which is every ordinary delegation, runs exactly as before. No `default` is set for that reason. A swarm skill tells him to pass `option: swarm` on every task; the list holds only that name, so he cannot pick any other model, and an invented name is refused before a sub-agent starts. If he forgets the option, the task runs on his own model, which costs more but breaks nothing. Beam is free in exchange for training on prompts and replies, which are kept for 30 days, and OpenCode Go only serves it while the workspace privacy setting **Allow paid endpoints that train on request data** is on. So a swarm task carries no credentials and no personal data; project files and code are fine to send, because nothing Lemon builds is critical.
 
 ```yaml
 delegation:
+  max_iterations: 249
   max_concurrent_children: 10
   child_timeout_seconds: 3600
   backend: model_map
@@ -414,6 +422,8 @@ Lemon Pairing registers the `/pair` command and a `post_gateway_admission` hook 
 
 Better Chat puts one reaction on the first message of each thread, the one the channel shows, so a glance down the channel tells which threads he is busy in: ⏳ while he works, ✅ once the answer is in the thread, ❌ if he could not finish and ❓ while he waits for an answer, either to a `clarify` question or because his reply ends with a question. When he hands work to sub-agents it posts a list under his reply, in small text, headed by "3 agentes trabalhando" with each agent numbered, ticks each one off as it finishes and keeps the lines, with the total time in the header, when all are done. ✅ waits until he has written up what the sub-agents found. The list shows the first line of each sub-agent's task, which his SOUL tells him to write as a short title. It is installed from a pinned commit (`hermes -p lemon plugins install Petri-Hub/hermes-better-chat --ref <commit> --enable --yes-deps`) and updated by running the same command with `--force` and a new commit. It needs sub-agents to run in the background, which is Hermes' default on Discord, and it uses Hermes' private Discord reaction methods, so check a message after each Hermes upgrade.
 
+Better Chat also tidies his replies. After a turn with at least 10 tool calls or 60 seconds, the comments he wrote between tools, his reasoning and the turn's statistics go into collapsed sections of the final reply, where the group can open them without them filling the thread. The footer gets icons and a readable model name.
+
 Advanced Delegation is the official plugin from Nous Research, installed from a pinned commit of `hermes-official-plugins` (`hermes -p lemon plugins install advanced-delegation --ref <commit> --enable --yes-deps`) after reading its code: its Python makes no network or model calls and writes no files, and only the scripts of its bundled skill, which is disabled, start processes. Its routes live under Delegation. A chat keeps the delegation mode it started with, so a change applies from `/new`.
 
 Hermes Talk is the community plugin that lets Lemon hold a live conversation in a Discord voice channel with OpenAI Realtime, instead of the chained speech-to-text, model and text-to-speech path that voice messages use. Realtime listens and answers as speech in one model, so replies start sooner and people can interrupt him. It is installed from a pinned commit (`hermes -p lemon plugins install TheSmokeDev/hermes-talk --ref <commit> --enable --yes-deps`), without the optional terminal-audio extra, after skimming the code: the network calls go to OpenAI, and the other providers it knows (xAI, Google, ElevenLabs, a phone service) stay unused unless their keys are set. A call starts with `/talk join` and ends with `/talk leave`. `discord_auto_join` is on, so `/talk join` also makes the bot join the voice channel the operator is in, and `/voice join` first is not needed.
@@ -422,18 +432,21 @@ The voice channel is shared by the group, so the plugin's operator list matters.
 
 Talk uses its own key variable, `TALK_OPENAI_API_KEY`, which holds the same OpenAI key Lemon already uses for voice messages. It also calls the gateway's API server to have Lemon work during the call. The lab runs one gateway for all profiles, which answers for each under `/p/<profile>/`, so `TALK_API_SERVER_URL` points at `/p/lemon`. Without it the work runs as the default profile, Pepper, in her sandbox and with her memory. A profile's address only accepts that profile's own `API_SERVER_KEY`, so Lemon has one and `TALK_API_SERVER_KEY` carries the same value. Realtime is billed by audio tokens, so a call costs more than a voice message, and the key's spending limit in the OpenAI project is the ceiling. The model is `gpt-realtime-2.1-mini`, about a third of the full model's audio price ($10 against $32 per million input tokens, and $20 against $64 output), because the call only needs to talk and hand work to Lemon himself; switch `TALK_MODEL` to `gpt-realtime-2.1` if the mini's replies feel too thin. The voice is `ballad`, the one Lemon already has for text-to-speech, so he sounds the same in both. Realtime offers ten voices (`alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin`, `cedar`) and all of them also exist in OpenAI TTS, which has a few more. The language is set to Portuguese so the call does not guess it from short phrases.
 
-Discord voice also needs the system `libopus` library, which the upstream Hermes image does not include: without it Hermes logs "Opus codec not found" and the bot can neither encode nor decode voice. It is installed by hand in the running container (`apt-get install libopus0`) and is lost when the container is recreated, so check it after any recreation.
+Discord voice also needs the system `libopus` library, which the Hermes image includes since v1.
 
 | Plugin | What it gives the agent | Link |
 |---|---|---|
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
 | `lemon-pairing` | `/pair` and `$pair` handlers for one-time codes and `_bridge` thread stamping on Studio calls | [Lemon Pairing plugin](https://github.com/Petri-Hub/lemon-pairing/tree/main/apps/plugin) |
-| `better-chat` | A status reaction on the message he is answering and a live sub-agent list, on Discord | [Better Chat](https://github.com/Petri-Hub/hermes-better-chat) |
+| `better-chat` | A status reaction, a live sub-agent list, quoted tool lines, collapsed sections and a cleaner footer, on Discord | [Better Chat](https://github.com/Petri-Hub/hermes-better-chat) |
 | `advanced-delegation` | An optional per-task model route for sub-agents; only `swarm` is offered | [Advanced Delegation](https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation) |
 | `hermes-talk` | Live voice conversation in Discord voice channels with OpenAI Realtime and an operator list for tools that change things | [Hermes Talk](https://github.com/TheSmokeDev/hermes-talk) |
 
+Plugins stay at the version installed by hand. Hermes updates them every day on its own otherwise, and an update could change an agent overnight. The second setting names the plugins Hermes now adds to every profile as already offered, so it doesn't install them.
+
 ```yaml
 plugins:
+  auto_apply: false
   enabled:
     - langfuse
     - lemon-pairing
@@ -444,10 +457,19 @@ plugins:
     better-chat:
       settings:
         language: pt-BR
+        quote_tool_progress: true
+        fold_interim_messages: true
+        show_thinking: true
+        show_turn_stats: true
+        pretty_footer: true
+        details_min_tool_calls: 10
+        details_min_seconds: 60
     hermes-talk:
       settings:
         voice_language: Portuguese
         discord_auto_join: true
+
+_default_plugins_installed: [google, hermes-mobile-app-connector, qqbot, weixin]
 ```
 
 ```bash

@@ -287,5 +287,5 @@ Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░
 - [roblox-with-swe](https://github.com/Petri-Hub/roblox-with-swe): the game Lemon helps build
 - [Roblox Assets MCP](https://github.com/Petri-Hub/roblox-assets-mcp): Creator Store search and asset delivery
 - [Lemon Pairing](https://github.com/Petri-Hub/lemon-pairing): relay, companion and Hermes plugin for remote Roblox Studio pairing
-- [Better Chat](https://github.com/Petri-Hub/hermes-better-chat): Hermes plugin for status reactions and a live sub-agent list on Discord
+- [Better Chat](https://github.com/Petri-Hub/hermes-better-chat): Hermes plugin for status reactions, a live sub-agent list and tidier replies on Discord
 - [Hermes Talk](https://github.com/TheSmokeDev/hermes-talk): Hermes plugin for live voice calls with OpenAI Realtime

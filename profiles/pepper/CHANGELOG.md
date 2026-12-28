@@ -2,6 +2,16 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-27 · Hermes v1.1.1
+
+> *"The plan here is to basically pivot to Hermes version 1.1, the most stable version that we have currently."*
+
+Hermes moved from v0.23.1 to v1.1.1. The new version changes several defaults on its own, so the settings that keep today's behavior are now written down: plugins update only by hand (`plugins.auto_apply`), no unasked suggestions of scheduled jobs (`cron.proactive`), a step cap for sub-agents (`delegation.max_iterations`), and the voice without Hermes' added tone (`tts.openai.instructions`). GPT-Live keeps using the API key (`voice.gpt_live.auth`).
+
+The lab's patch for files made in the sandbox was rewritten for v1.1.1.
+
+Applied to the live profile on 2026-12-27 after a full backup, with about seven minutes offline. Her health check ran on the new version, and Google, GitHub, Notion, Miro, Canva, Vercel and the notebooks answered. A file made in her sandbox reached Telegram as an attachment.
+
 ### 2026-12-15 · Stop describing the context window as matching Lemon's
 
 > *"Context goes up to 200k, only for Lemon."*

@@ -2,6 +2,18 @@
 
 Newest first. Each entry is the ask in plain words, and what it became.
 
+### 2026-12-27 · Hermes v1.1.1
+
+> *"The plan here is to basically pivot to Hermes version 1.1, the most stable version that we have currently."*
+
+Hermes moved from v0.23.1 to v1.1.1. The new version changes several defaults on its own, so the settings that keep today's behavior are now written down: plugins update only by hand (`plugins.auto_apply`), no unasked suggestions of scheduled jobs (`cron.proactive`), a step cap for sub-agents (`delegation.max_iterations`), and the voice without Hermes' added tone (`tts.openai.instructions`). Voice chat outside Discord stays `chained`.
+
+The lab's patch that lets him see his own renders was rewritten for v1.1.1, and Better Chat moved to a version that works on it. The image now includes `libopus`, so live voice no longer depends on a package installed by hand.
+
+The documents also catch up with what was already live: Better Chat replaced the two Discord patches and now folds comments, reasoning and statistics into collapsed sections, and the run budget is three hours instead of an hour and a half.
+
+Applied to the live profile on 2026-12-27 after a full backup, with about seven minutes offline. He described a generated image correctly from the picture itself, and a `swarm` helper ran on `beam-contributor`. A long reply on Discord arrived complete, with its collapsed sections. Still to check with real use: a live voice call.
+
 ### 2026-12-27 · A new swarm model
 
 > *"The swarm model that we're using, I think it is not on OpenCode Go anymore."*
