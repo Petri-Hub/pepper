@@ -52,9 +52,14 @@ compression:
 
 At most 500 steps per message, so a task that goes wrong cannot keep running indefinitely.
 
+His sub-agents stop after 249 steps. Hermes v1 has no step cap for them, and its upgrade deletes a cap of exactly 250, which is why the number is 249.
+
 ```yaml
 agent:
   max_turns: 500
+
+delegation:
+  max_iterations: 249
 ```
 
 ### 🔒 Conversation search
@@ -76,7 +81,7 @@ timezone: America/Sao_Paulo
 
 ### 💭 Replies
 
-Mint streams replies and can react without sending a full message. He hides reasoning, tool progress and long-running status updates, and sends no acknowledgment when busy. A lab patch makes the busy setting profile-specific in this Hermes version.
+Mint streams replies and can react without sending a full message. He hides reasoning, tool progress and long-running status updates, and sends no acknowledgment when busy.
 
 ```yaml
 display:
@@ -93,14 +98,19 @@ display:
 
 His scheduled replies arrive without Hermes adding a cron title, job ID, separator or footer on any platform.
 
+Hermes can also suggest new scheduled jobs on its own. That is off, so he schedules only what someone asks for.
+
 ```yaml
 cron:
   wrap_response: false
+  proactive: false
 ```
 
 ### 🎙️ Voice
 
 OpenAI transcribes Mint's voice notes and speaks his replies in Onyx, with a sincere, reassuring delivery. GPT-Live keeps Cedar, because Onyx is not one of its voices, and *hey mint* starts a session on supported clients; Telegram and Discord use voice notes instead. The voice at home speaks with the same Onyx voice, set in Home Assistant's OpenAI text-to-speech entry together with a short prompt for tone, pacing and a Brazilian accent. Hermes has no setting for that prompt, so it lives only in Home Assistant.
+
+The empty `instructions` keep the voice's own tone: Hermes otherwise asks OpenAI for a warm, relaxed delivery. GPT-Live uses the OpenAI API key, because Hermes otherwise tries a ChatGPT sign-in first.
 
 ```yaml
 stt:
@@ -114,6 +124,7 @@ tts:
   provider: openai
   openai:
     voice: onyx
+    instructions: ""
 ```
 
 ```yaml
@@ -121,6 +132,7 @@ voice:
   voice_chat_mode: gpt-live
   gpt_live:
     voice: cedar
+    auth: api_key
 ```
 
 ```yaml
@@ -255,11 +267,16 @@ Langfuse records Mint's turns, model calls and tool use in the shared Hermes pro
 | `langfuse` | Traces, sessions, usage and cost in the shared Hermes project | [Official Langfuse plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) |
 | `homeassistant` | The `ha_list_entities`, `ha_get_state`, `ha_list_services` and `ha_call_service` tools | [Official Home Assistant plugin](https://hermes-agent.nousresearch.com/docs/plugins/homeassistant) |
 
+Plugins stay at the version installed by hand. Hermes updates them every day on its own otherwise, and an update could change an agent overnight. The second setting names the plugins Hermes now adds to every profile as already offered, so it doesn't install them.
+
 ```yaml
 plugins:
+  auto_apply: false
   enabled:
     - langfuse
     - homeassistant
+
+_default_plugins_installed: [google, hermes-mobile-app-connector, qqbot, weixin]
 ```
 
 ```bash
