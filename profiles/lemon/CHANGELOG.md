@@ -12,7 +12,7 @@ The lab's patch that lets him see his own renders was rewritten for v1.1.1, and 
 
 The documents also catch up with what was already live: Better Chat replaced the two Discord patches and now folds comments, reasoning and statistics into collapsed sections, and the run budget is three hours instead of an hour and a half.
 
-Applied to the live profile on 2026-12-27 after a full backup, with about seven minutes offline. He described a generated image correctly from the picture itself, and a `swarm` helper ran on `beam-contributor`. Still to check with real use: a long reply on Discord with collapsed sections, and a live voice call.
+Applied to the live profile on 2026-12-27 after a full backup, with about seven minutes offline. He described a generated image correctly from the picture itself, and a `swarm` helper ran on `beam-contributor`. A long reply on Discord arrived complete, with its collapsed sections. Still to check with real use: a live voice call.
 
 ### 2026-12-27 · A new swarm model
 
