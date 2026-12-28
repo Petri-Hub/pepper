@@ -12,6 +12,8 @@ The plugin is now pinned to the author's fix, commit `b490c95` from [PR #284](ht
 
 Applied to the live profile on 2026-12-28 with one restart. Going back means installing commit `6772e9b102d60059aa703ba4b25effb7f73a6ddc` again. Still to check with real use: a call where he announces a finished result by himself.
 
+The voice operator list also has a second person now, someone who already uses Lemon in chat. That needed no restart, so the profile no longer says it does.
+
 ### 2026-12-27 · Hermes v1.1.1
 
 > *"The plan here is to basically pivot to Hermes version 1.1, the most stable version that we have currently."*
