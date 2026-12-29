@@ -127,14 +127,14 @@ No activity tracked
 <!--START_SECTION:lemon-->
 
 ```rust
-Total Time: 29 hrs 15 mins
+Total Time: 29 hrs 19 mins
 
-Luau         12 hrs 7 mins   ██████████▒░░░░░░░░░░░░░░   41.40 %
-Python       9 hrs 0 mins    ███████▓░░░░░░░░░░░░░░░░░   30.75 %
-Markdown     4 hrs 40 mins   ████░░░░░░░░░░░░░░░░░░░░░   15.95 %
-Unknown      1 hrs 14 mins   █░░░░░░░░░░░░░░░░░░░░░░░░   04.24 %
+Luau         12 hrs 10 mins  ██████████▒░░░░░░░░░░░░░░   41.52 %
+Python       9 hrs 0 mins    ███████▓░░░░░░░░░░░░░░░░░   30.69 %
+Markdown     4 hrs 40 mins   ████░░░░░░░░░░░░░░░░░░░░░   15.93 %
+Unknown      1 hrs 14 mins   █░░░░░░░░░░░░░░░░░░░░░░░░   04.23 %
 Json         0 hrs 48 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.71 %
-Html         0 hrs 46 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.60 %
+Html         0 hrs 46 mins   ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.59 %
 Javascript   0 hrs 23 mins   ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.31 %
 ```
 
